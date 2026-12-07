@@ -1,6 +1,6 @@
 export const SITE = {
   name: "Sculta",
-  title: "Sculta 中文站",
+  title: "Sculta",
   version: "0.4.6",
   repo: "https://github.com/wrong-nebula/sculta",
   npm: "https://www.npmjs.com/package/sculta-3d",

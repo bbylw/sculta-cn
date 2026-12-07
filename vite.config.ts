@@ -6,7 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 const port = Number(process.env.PORT) || undefined;
 const host = process.env.HOST || undefined;
 
-const ignorePatterns = [".upstream/**", "dist/**", "public/**", "src/generated/**"];
+const ignorePatterns = [".upstream/**", "dist/**", "public/**", "src/generated/**", "README.md"];
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],

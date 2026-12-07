@@ -18,7 +18,7 @@ const INDEX: Entry[] = [
   {
     id: "/",
     title: "首页",
-    subtitle: "Sculta 中文站：概览、对比与快速开始",
+    subtitle: "概览、对比与快速开始",
     path: "/",
     haystack: "首页 home 概览 对比 快速开始 sculta",
   },

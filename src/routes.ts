@@ -23,7 +23,7 @@ export const DOC_ROUTES: DocRoute[] = [
     group: "开始",
     nav: "文档索引",
     title: "文档索引",
-    description: "站内中文文档的导航，以及上游文档中心、Agent 入口与贡献者文档的对照入口。",
+    description: "站内文档导航，以及上游文档中心、Agent 入口与贡献者文档的对照入口。",
     keywords: ["文档", "索引", "导航", "上游", "docs"],
     toc: [
       { id: "site", label: "站内文档" },

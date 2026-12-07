@@ -6,9 +6,9 @@ export function Footer() {
     <footer className="mt-20 border-t border-line bg-panel/60">
       <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
         <div>
-          <p className="font-mono text-[13px] font-semibold tracking-[0.06em]">SCULTA 中文站</p>
+          <p className="font-mono text-[13px] font-semibold tracking-[0.06em]">SCULTA</p>
           <p className="mt-2 max-w-md text-[13px] leading-relaxed text-fg-muted">
-            第三方中文文档站，内容译自上游 README 与文档中心。Sculta 本体由 wrong-nebula 开发，采用{" "}
+            内容译自上游 README 与文档中心。Sculta 本体由 wrong-nebula 开发，采用{" "}
             <a
               href={SITE.licenseUrl}
               target="_blank"
@@ -96,7 +96,7 @@ export function Footer() {
 
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-4 font-mono text-[11px] text-fg-dim sm:px-6 lg:px-8">
-          <span>Sculta v{SITE.version} · 中文文档</span>
+          <span>Sculta v{SITE.version}</span>
           <span>本站与上游项目无隶属关系</span>
         </div>
       </div>

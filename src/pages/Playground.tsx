@@ -50,7 +50,7 @@ function download(data: Uint8Array | string, filename: string, mime: string) {
 
 export default function Playground() {
   useDocumentMeta(
-    "在线试玩 · Sculta 中文站",
+    "在线试玩 · Sculta",
     "在浏览器里直接运行 Sculta 的 WASM 引擎：编辑 Sculta-Pipe、实时渲染、查看不变量与 lint，并导出 GLB / STEP / 3MF / STL / OBJ。",
   );
 

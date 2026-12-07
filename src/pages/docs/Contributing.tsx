@@ -39,8 +39,8 @@ export default function Contributing() {
       </p>
 
       <Callout variant="note" title="关于本站">
-        本站是第三方中文文档站，内容译自上游 README 与文档中心，与上游项目无隶属关系。Sculta
-        本体的版权与许可归 wrong-nebula 所有。
+        本站内容译自上游 README 与文档中心，与上游项目无隶属关系。Sculta 本体的版权与许可归
+        wrong-nebula 所有。
       </Callout>
     </>
   );

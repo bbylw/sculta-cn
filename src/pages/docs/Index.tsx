@@ -7,9 +7,7 @@ export default function DocsIndex() {
   return (
     <>
       <h2 id="site">站内文档</h2>
-      <p>
-        下面这些页面把上游 README 的全部章节译成了中文，并补充了可以直接运行的示例与真实渲染结果。
-      </p>
+      <p>下面这些页面覆盖上游 README 的全部章节，并补充了可以直接运行的示例与真实渲染结果。</p>
       <div className="my-4 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
         {DOC_ROUTES.filter((route) => route.path !== "/docs").map((route) => (
           <Link

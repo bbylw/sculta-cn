@@ -486,7 +486,7 @@ function DocsTeaser() {
     <Section
       id="docs"
       eyebrow="文档"
-      title="中文文档"
+      title="文档"
       description="站内文档覆盖 README 的全部章节，并指向更深入的上游指南。"
     >
       <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
@@ -547,7 +547,7 @@ function Closing() {
 
 export function Home() {
   useDocumentMeta(
-    "Sculta 中文站 — 为 AI 智能体打造的无头 3D 多面体建模引擎",
+    "Sculta — 为 AI 智能体打造的无头 3D 多面体建模引擎",
     "原生 ~1.7 MB / WASM ~0.8 MB 的纯 Rust 无头 3D 多面体建模引擎，专为 AI 智能体打造：声明式 Sculta-Pipe 语言、严格流形 CSG 布尔、零 GPU 棚拍渲染与 MCP 服务器。",
   );
 

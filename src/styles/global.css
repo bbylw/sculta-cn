@@ -1,0 +1,378 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f7f7f4;
+  --panel: #ffffff;
+  --elevated: #f0efe9;
+  --line: #e2e0d8;
+  --line-strong: #cbc8bd;
+  --fg: #14181b;
+  --fg-muted: #576068;
+  --fg-dim: #858d94;
+  --accent: #128a41;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(18, 138, 65, 0.09);
+  --blue: #1f5fd0;
+  --amber: #96660a;
+  --grid: rgba(20, 24, 27, 0.055);
+  --shadow: 0 1px 0 rgba(20, 24, 27, 0.04), 0 12px 32px -18px rgba(20, 24, 27, 0.35);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0a0c0e;
+  --panel: #0f1215;
+  --elevated: #151a1f;
+  --line: #1e242a;
+  --line-strong: #2c343c;
+  --fg: #e8ecef;
+  --fg-muted: #9aa4ad;
+  --fg-dim: #6a747d;
+  --accent: #7ae08c;
+  --accent-ink: #05130a;
+  --accent-soft: rgba(122, 224, 140, 0.1);
+  --blue: #74b4ff;
+  --amber: #f2b84b;
+  --grid: rgba(255, 255, 255, 0.04);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 18px 40px -24px rgba(0, 0, 0, 0.9);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-elevated: var(--elevated);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-dim: var(--fg-dim);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-blue: var(--blue);
+  --color-amber: var(--amber);
+
+  --font-sans:
+    "IBM Plex Sans Variable", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI",
+    "Noto Sans SC", system-ui, sans-serif;
+  --font-mono:
+    "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-size: 15px;
+    line-height: 1.75;
+    font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer components {
+  /* ── 工程图纸底纹 ───────────────────────────────────────── */
+  .grid-surface {
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .grid-surface-fine {
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 12px 12px;
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
+
+  /* ── 数字排版 ───────────────────────────────────────────── */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── 文档正文 ───────────────────────────────────────────── */
+  .doc {
+    color: var(--fg);
+  }
+
+  .doc > * + * {
+    margin-top: 1rem;
+  }
+
+  .doc h2 {
+    margin-top: 2.75rem;
+    margin-bottom: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    font-size: 1.25rem;
+    line-height: 1.4;
+    scroll-margin-top: 5.5rem;
+  }
+
+  .doc h2:first-child {
+    margin-top: 0;
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .doc h3 {
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    scroll-margin-top: 5.5rem;
+  }
+
+  .doc p {
+    color: var(--fg-muted);
+  }
+
+  .doc strong {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .doc a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s;
+  }
+
+  .doc a:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  .doc ul,
+  .doc ol {
+    color: var(--fg-muted);
+    padding-left: 1.25rem;
+  }
+
+  .doc ul {
+    list-style: disc;
+  }
+
+  .doc ol {
+    list-style: decimal;
+  }
+
+  .doc li + li {
+    margin-top: 0.4rem;
+  }
+
+  .doc li::marker {
+    color: var(--fg-dim);
+  }
+
+  .doc :not(pre) > code {
+    font-size: 0.86em;
+    padding: 0.12em 0.4em;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--elevated);
+    color: var(--fg);
+    white-space: nowrap;
+  }
+
+  /* ── 数据表 ─────────────────────────────────────────────── */
+  .table-wrap {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow-x: auto;
+    background: var(--panel);
+  }
+
+  .table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .table-wrap th,
+  .table-wrap td {
+    padding: 0.55rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .table-wrap thead th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+    background: var(--elevated);
+    white-space: nowrap;
+  }
+
+  .table-wrap.dense table {
+    font-size: 12px;
+  }
+
+  .table-wrap.dense th,
+  .table-wrap.dense td {
+    padding: 0.45rem 0.55rem;
+  }
+
+  .table-wrap tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .table-wrap tbody tr:hover {
+    background: color-mix(in srgb, var(--accent) 4%, transparent);
+  }
+
+  .table-wrap td.num,
+  .table-wrap th.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+
+  .table-wrap td.win {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ── 代码块 ─────────────────────────────────────────────── */
+  .code-block {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    overflow: hidden;
+  }
+
+  .code-block pre {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    font-size: 12.5px;
+    line-height: 1.7;
+    tab-size: 2;
+  }
+
+  .code-block pre code {
+    font-family: var(--font-mono);
+    background: transparent;
+    border: 0;
+    padding: 0;
+    white-space: pre;
+  }
+
+  /* Shiki 双主题：浅色为默认，深色由 .dark 覆盖 */
+  .shiki,
+  .shiki span {
+    color: var(--shiki-light);
+    background-color: transparent;
+  }
+
+  .dark .shiki,
+  .dark .shiki span {
+    color: var(--shiki-dark);
+  }
+
+  /* Forma-Pipe 自定义着色 */
+  .tok-comment {
+    color: var(--fg-dim);
+    font-style: italic;
+  }
+  .tok-string {
+    color: var(--amber);
+  }
+  .tok-num {
+    color: var(--blue);
+  }
+  .tok-kw {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .tok-prim {
+    color: var(--accent);
+  }
+  .tok-op {
+    color: var(--fg);
+    font-weight: 600;
+  }
+  .tok-query {
+    color: var(--blue);
+    font-weight: 600;
+  }
+  .tok-sel {
+    color: var(--amber);
+  }
+  .tok-prop {
+    color: var(--fg-muted);
+  }
+  .tok-punct {
+    color: var(--fg-dim);
+  }
+  .tok-ident {
+    color: var(--fg);
+  }
+
+  /* ── 滚动条 ─────────────────────────────────────────────── */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  /* ── 细节 ───────────────────────────────────────────────── */
+  .kbd {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 0.05rem 0.35rem;
+    border: 1px solid var(--line-strong);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    color: var(--fg-muted);
+    background: var(--panel);
+  }
+}

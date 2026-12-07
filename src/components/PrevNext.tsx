@@ -1,0 +1,39 @@
+import { Link } from "react-router";
+import type { DocRoute } from "../routes";
+import { DOC_ROUTES } from "../routes";
+
+export function PrevNext({ route }: { route: DocRoute }) {
+  const index = DOC_ROUTES.findIndex((item) => item.path === route.path);
+  const prev = index > 0 ? DOC_ROUTES[index - 1] : undefined;
+  const next = index >= 0 && index < DOC_ROUTES.length - 1 ? DOC_ROUTES[index + 1] : undefined;
+
+  if (!prev && !next) return null;
+
+  return (
+    <nav
+      aria-label="上一页 / 下一页"
+      className="mt-12 grid gap-3 border-t border-line pt-6 sm:grid-cols-2"
+    >
+      {prev ? (
+        <Link
+          to={prev.path}
+          className="rounded-lg border border-line bg-panel px-4 py-3 transition-colors hover:border-accent"
+        >
+          <span className="font-mono text-[11px] text-fg-dim">上一页</span>
+          <span className="mt-1 block text-[15px] text-fg">{prev.title}</span>
+        </Link>
+      ) : (
+        <span />
+      )}
+      {next ? (
+        <Link
+          to={next.path}
+          className="rounded-lg border border-line bg-panel px-4 py-3 text-right transition-colors hover:border-accent"
+        >
+          <span className="font-mono text-[11px] text-fg-dim">下一页</span>
+          <span className="mt-1 block text-[15px] text-fg">{next.title}</span>
+        </Link>
+      ) : null}
+    </nav>
+  );
+}

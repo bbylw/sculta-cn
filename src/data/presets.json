@@ -1,0 +1,58 @@
+[
+  {
+    "id": "flange",
+    "title": "法兰盘",
+    "summary": "README 首页示例：一次布尔批量打孔 + 截面查询",
+    "unit": "m",
+    "code": "flange = box(4, 2, 0.4)\n  | mat(\"brushed_steel\", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)\n  | cut(cyl(0.5, 1))\n  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])\nsection(flange, 0.0)"
+  },
+  {
+    "id": "enclosure",
+    "title": "斜角外壳",
+    "summary": "竖边倒角 + 抽壳，环形保持倒角不塌陷",
+    "unit": "mm",
+    "code": "units(\"mm\")\n\nenclosure = box(80, 60, 40)\n  | bevel(vertical, 6, segs=3)\n  | shell(2.5)\n  | mat(\"abs_graphite\", color=(0.2, 0.23, 0.27), metallic=0.15, roughness=0.5)"
+  },
+  {
+    "id": "mug",
+    "title": "马克杯",
+    "summary": "抽壳杯体 + 环形把手 + 平滑着色",
+    "unit": "mm",
+    "code": "units(\"mm\")\n\n_body = cyl(40, 90, segs=48) | shell(4)\n_handle = torus(22, 5) | rot(90, 0, 0) | move(46, 0, 45)\nmug = _body | add(_handle) | smooth(40)\n  | mat(\"ceramic\", color=(0.84, 0.4, 0.26), metallic=0.0, roughness=0.35)"
+  },
+  {
+    "id": "hex-nut",
+    "title": "六角螺母",
+    "summary": "六边形柱体 + 顶缘倒角 + 通孔",
+    "unit": "mm",
+    "code": "units(\"mm\")\n\nnut = cyl(12, 10, segs=6)\n  | bevel(top_rim, 0.8)\n  | cut(cyl(5, 20))\n  | mat(\"steel\", color=(0.72, 0.75, 0.79), metallic=0.95, roughness=0.3)"
+  },
+  {
+    "id": "gear",
+    "title": "直齿轮",
+    "summary": "gear() 原语：齿数、模数、厚度与中心孔",
+    "unit": "mm",
+    "code": "units(\"mm\")\n\ngear = gear(24, m=2, h=10, bore=8)\n  | mat(\"brass\", color=(0.86, 0.67, 0.3), metallic=0.9, roughness=0.35)"
+  },
+  {
+    "id": "pipe-tee",
+    "title": "管道三通",
+    "summary": "pipe() 原语 + 布尔并集/差集，打通两条流道",
+    "unit": "mm",
+    "code": "units(\"mm\")\n\ntee = pipe(12, 9, 60)\n  | add(cyl(12, 44) | rot(0, 90, 0))\n  | cut(cyl(9, 80))\n  | cut(cyl(9, 44) | rot(0, 90, 0))\n  | mat(\"pvc\", color=(0.3, 0.62, 0.78), metallic=0.1, roughness=0.45)"
+  },
+  {
+    "id": "assembly",
+    "title": "两零件装配",
+    "summary": "命名零件 + 接触图（CONTACT / INTERSECTING）",
+    "unit": "mm",
+    "code": "units(\"mm\")\n\nbase = box(60, 40, 8)\n  | cut(cyl(6, 20))\n  | mat(\"alu\", color=(0.7, 0.73, 0.76), metallic=0.9, roughness=0.35)\n\npin = cyl(6, 24) | move(0, 0, 8)\n  | mat(\"steel_blue\", color=(0.36, 0.52, 0.82), metallic=0.9, roughness=0.3)"
+  },
+  {
+    "id": "thread-bolt",
+    "title": "螺纹螺栓",
+    "summary": "thread() 螺旋螺纹 + 六角头",
+    "unit": "mm",
+    "code": "units(\"mm\")\n\nbolt = cyl(7, 5, segs=6)\n  | add(thread(3.2, 4, 1.5, 8) | move(0, 0, -14))\n  | mat(\"zinc\", color=(0.66, 0.69, 0.72), metallic=0.92, roughness=0.32)"
+  }
+]

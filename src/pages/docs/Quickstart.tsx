@@ -1,0 +1,83 @@
+import { CodeBlock } from "../../components/CodeBlock";
+import { Viewport } from "../../components/Viewport";
+import { Callout } from "../../components/Callout";
+import { CLI_QUICK } from "../../data/reference";
+import { QUICKSTART_NATIVE, QUICKSTART_NPM } from "../../data/snippets";
+import { renderUrl } from "../../data/presets";
+import { up } from "../../data/site";
+
+export default function Quickstart() {
+  return (
+    <>
+      <p>
+        下面两种方式都会执行同一段 <code>Forma-Pipe</code> 脚本：导出 <code>flange.glb</code>、渲染{" "}
+        <code>flange.png</code>、绘制 <code>flange.svg</code> 蓝图，并附带一次截面查询。
+      </p>
+
+      <h2 id="npm">方式一：npm 零安装（跨平台 WASM）</h2>
+      <p>不需要本地 Rust 工具链，macOS、Linux、Windows 都能直接跑：</p>
+      <CodeBlock code={QUICKSTART_NPM} lang="bash" title="终端" />
+
+      <h2 id="native">方式二：构建原生 Rust 二进制（~1.7–1.8 MB）</h2>
+      <p>需要本地 Rust 工具链，产物是静态二进制：</p>
+      <CodeBlock code={QUICKSTART_NATIVE} lang="bash" title="终端" />
+
+      <h2 id="output">输出预览</h2>
+      <p>
+        内置的 4 视图棚拍渲染器不需要 GPU，约 2.8 ms 出一张 ~20–75 KB 的 PNG；
+        <code>forma draw</code> 则输出带尺寸标注的 1200×900 矢量 SVG 工程蓝图。
+      </p>
+      <div className="my-4 grid gap-4 lg:grid-cols-2">
+        <Viewport
+          src={renderUrl("flange", "quad")}
+          alt="本站用 Forma 引擎渲染的法兰盘 4 视图"
+          meta="quad · 1024 px"
+          caption="本站构建时用 forma-3d（WASM）渲染的 4 视图结果。"
+        />
+        <Viewport
+          src="/upstream/quad-views.png"
+          alt="上游 README 中的 4 视图渲染示意图"
+          meta="上游 README 配图"
+          caption="上游 README 的配图：4 视图渲染、语义选择器、事务性保护与空间差异。"
+        />
+      </div>
+
+      <Callout variant="tip" title="严格模式">
+        <code>--strict</code> 会在流形 /
+        不变量检查失败时自动回滚这次求值，保证不会留下破损的网格。默认即严格。
+      </Callout>
+
+      <h2 id="cli">CLI 速查</h2>
+      <p>
+        除了 <code>eval</code>，CLI 还提供下面这些子命令：
+      </p>
+      <div className="table-wrap my-4">
+        <table>
+          <thead>
+            <tr>
+              <th>命令</th>
+              <th>作用</th>
+            </tr>
+          </thead>
+          <tbody>
+            {CLI_QUICK.map((item) => (
+              <tr key={item.cmd}>
+                <td>
+                  <code className="font-mono text-[12.5px]">{item.cmd}</code>
+                </td>
+                <td>{item.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        完整的参数、退出码与原生 / WASM 一致性说明见上游的{" "}
+        <a href={up("docs/reference/cli.md")} target="_blank" rel="noreferrer">
+          CLI 参考
+        </a>
+        。
+      </p>
+    </>
+  );
+}

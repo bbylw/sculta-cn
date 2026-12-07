@@ -1,0 +1,77 @@
+import { CodeBlock } from "../../components/CodeBlock";
+import { Callout } from "../../components/Callout";
+import { FORMA_NPM_VERSION, FORMA_SPEC } from "../../generated/forma-spec";
+import { up } from "../../data/site";
+
+const TOPICS = [
+  { id: "deform", label: "deform", note: "solidify、deform" },
+  { id: "curves", label: "curves", note: "bezier、nurbs、sweep" },
+  { id: "uv", label: "uv", note: "unwrap、decimate" },
+  { id: "remesh", label: "remesh", note: "remesh、bisect、load" },
+  { id: "scene", label: "scene", note: "group、inst" },
+];
+
+export default function Spec() {
+  return (
+    <>
+      <p>
+        <code>forma spec</code> 会输出一份约 485 token 的语言参考，足够塞进任何 Agent
+        的上下文。下面是本站构建时用 forma-3d {FORMA_NPM_VERSION} 生成的原文输出。
+      </p>
+
+      <h2 id="output">forma spec 输出</h2>
+      <CodeBlock code={FORMA_SPEC} lang="text" title="forma spec" />
+
+      <h2 id="usage">怎么用</h2>
+      <ul>
+        <li>
+          <code>forma spec</code> —— 紧凑语言参考（约 485 token）。
+        </li>
+        <li>
+          <code>forma spec --gbnf</code> —— 正式 GBNF 语法，用于本地 LLM 的受限解码；文件见{" "}
+          <a href={up("grammar/forma_pipe.gbnf")} target="_blank" rel="noreferrer">
+            grammar/forma_pipe.gbnf
+          </a>
+          。
+        </li>
+        <li>
+          通过 MCP 也可以直接取：<code>inspect</code> 与会话 API 都能返回 spec 与专题内容。
+        </li>
+      </ul>
+
+      <p>按需获取的专题（topic）：</p>
+      <div className="table-wrap my-4">
+        <table>
+          <thead>
+            <tr>
+              <th>专题</th>
+              <th>包含</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TOPICS.map((topic) => (
+              <tr key={topic.id}>
+                <td>
+                  <code className="font-mono text-[12.5px]">{topic.label}</code>
+                </td>
+                <td>{topic.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <Callout variant="note" title="更完整的语言文档">
+        语法、单位与格式矩阵的完整说明在上游的{" "}
+        <a href={up("docs/reference/language-and-formats.md")} target="_blank" rel="noreferrer">
+          语言、单位与格式参考
+        </a>
+        ；机器可读速查见{" "}
+        <a href={up("llms.txt")} target="_blank" rel="noreferrer">
+          llms.txt
+        </a>
+        。
+      </Callout>
+    </>
+  );
+}

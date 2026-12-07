@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import { ArrowRight } from "lucide-react";
 import { AGENT_ENTRY_POINTS, CONTRIBUTING, UPSTREAM_GUIDES } from "../../data/reference";
 import { up, upTree } from "../../data/site";
 import { DOC_ROUTES } from "../../routes";
@@ -17,13 +16,7 @@ export default function DocsIndex() {
             className="no-doc-link group flex flex-col justify-between rounded-lg border border-line bg-panel p-4 no-underline transition-colors hover:border-accent"
           >
             <div>
-              <div className="flex items-center justify-between gap-2">
-                <p className="font-mono text-[11px] text-accent">{route.group}</p>
-                <ArrowRight
-                  className="size-3.5 text-fg-dim transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
-                  aria-hidden="true"
-                />
-              </div>
+              <p className="font-mono text-[11px] text-accent">{route.group}</p>
               <p className="mt-1 text-[15px] font-medium text-fg transition-colors group-hover:text-accent">
                 {route.title}
               </p>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { ArrowUpRight, Box, Compass, LayoutGrid } from "lucide-react";
+import { Box, Compass, LayoutGrid } from "lucide-react";
 import { PRESETS, renderUrl } from "../../data/presets";
 
 const VIEWS = [
@@ -16,11 +16,11 @@ export function Gallery() {
 
   return (
     <div>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div
           role="group"
           aria-label="图库视图模式"
-          className="inline-flex items-center rounded-lg border border-line bg-panel p-1"
+          className="inline-flex items-center rounded-xl border border-line bg-panel p-1"
         >
           {VIEWS.map((item) => {
             const Icon = item.icon;
@@ -31,9 +31,9 @@ export function Gallery() {
                 type="button"
                 onClick={() => setView(item.id)}
                 aria-pressed={active}
-                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 font-mono text-[11.5px] transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[12px] transition-colors ${
                   active
-                    ? "bg-accent text-accent-ink"
+                    ? "bg-accent font-medium text-accent-ink"
                     : "text-fg-muted hover:bg-elevated hover:text-fg"
                 }`}
               >
@@ -43,44 +43,40 @@ export function Gallery() {
             );
           })}
         </div>
-        <p className="font-mono text-[11px] text-fg-dim">
-          点击任意零件，直接在浏览器 WASM 试玩中编辑
+        <p className="font-mono text-[11.5px] text-fg-dim">
+          点击任意零件，直接在浏览器 WASM 试玩中编辑源码
         </p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {PRESETS.map((preset) => (
           <Link
             key={preset.id}
             to={`/playground?preset=${preset.id}`}
-            className="group flex flex-col overflow-hidden rounded-lg border border-line bg-panel transition-colors hover:border-accent/60"
+            className="bento-card group flex flex-col overflow-hidden hover:-translate-y-0.5 hover:border-accent/55"
           >
             <div
-              className={`grid-surface-fine relative overflow-hidden ${
-                view === "svg" ? "drafting-stage-svg" : "drafting-stage-png"
+              className={`relative overflow-hidden ${
+                view === "svg" ? "studio-stage-svg cyanotype-enabled" : "studio-stage-png"
               }`}
             >
               <img
                 src={renderUrl(preset.id, view)}
                 alt={`${preset.title} · ${VIEWS.find((item) => item.id === view)?.label}`}
                 loading="lazy"
-                className="block aspect-square w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                className={`block aspect-square w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.04] ${
+                  view === "svg" ? "cyanotype-target" : ""
+                }`}
               />
-              <span className="absolute top-2.5 right-2.5 rounded border border-black/10 bg-white/85 px-1.5 py-0.5 font-mono text-[10px] text-slate-600 backdrop-blur-xs">
+              <span className="absolute top-3 right-3 rounded-md border border-line bg-panel/85 px-1.5 py-0.5 font-mono text-[10.5px] text-fg-muted backdrop-blur-xs">
                 {preset.unit}
               </span>
             </div>
-            <div className="flex flex-1 flex-col justify-between border-t border-line px-3.5 py-3">
+            <div className="flex flex-1 flex-col justify-between border-t border-line px-4 py-3.5">
               <div>
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-[14px] font-medium text-fg transition-colors group-hover:text-accent">
-                    {preset.title}
-                  </p>
-                  <ArrowUpRight
-                    className="size-3.5 shrink-0 text-fg-dim transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
-                    aria-hidden="true"
-                  />
-                </div>
+                <p className="text-[14.5px] font-semibold text-fg transition-colors group-hover:text-accent">
+                  {preset.title}
+                </p>
                 <p className="mt-1 text-[12.5px] leading-snug text-fg-dim">{preset.summary}</p>
               </div>
             </div>

@@ -27,7 +27,7 @@ export function Viewport({
         </span>
         {meta ? <span className="font-mono text-[11px] text-fg-dim">{meta}</span> : null}
       </div>
-      <div className="grid-surface-fine drafting-stage-png">
+      <div className="studio-stage-png">
         {src ? (
           <img src={src} alt={alt ?? ""} loading="lazy" className="block h-auto w-full" />
         ) : (

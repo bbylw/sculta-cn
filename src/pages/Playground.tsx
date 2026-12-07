@@ -62,6 +62,7 @@ export default function Playground() {
   const [code, setCode] = useState(activePreset.code);
   const [view, setView] = useState<View>("quad");
   const [mode, setMode] = useState<Mode>("png");
+  const [cyanotype, setCyanotype] = useState(true);
   const [status, setStatus] = useState<Status>("loading");
   const [rendering, setRendering] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -410,9 +411,16 @@ export default function Playground() {
                   ))}
                 </div>
               ) : (
-                <span className="ml-auto font-mono text-[11px] text-fg-dim">
-                  1200×900 · 尺寸标注
-                </span>
+                <div className="ml-auto flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setCyanotype((prev) => !prev)}
+                    className="hidden rounded border border-line bg-panel px-2 py-0.5 font-mono text-[10.5px] text-fg-muted transition-colors hover:border-line-strong hover:text-fg dark:inline-block"
+                  >
+                    {cyanotype ? "蓝晒深色" : "原色白纸"}
+                  </button>
+                  <span className="font-mono text-[11px] text-fg-dim">1200×900 · 尺寸标注</span>
+                </div>
               )}
               {hasRender ? (
                 <button
@@ -428,8 +436,10 @@ export default function Playground() {
             </div>
 
             <div
-              className={`grid-surface-fine relative flex max-h-[520px] min-h-[320px] items-center justify-center ${
-                mode === "svg" ? "drafting-stage-svg" : "drafting-stage-png"
+              className={`relative flex max-h-[520px] min-h-[320px] items-center justify-center ${
+                mode === "svg"
+                  ? `studio-stage-svg ${cyanotype ? "cyanotype-enabled" : ""}`
+                  : "studio-stage-png"
               }`}
             >
               {rendering ? (
@@ -456,7 +466,9 @@ export default function Playground() {
                 )
               ) : svg ? (
                 <div
-                  className="block max-h-[520px] w-full [&>svg]:mx-auto [&>svg]:max-h-[520px] [&>svg]:w-auto [&>svg]:max-w-full"
+                  className={`block max-h-[520px] w-full [&>svg]:mx-auto [&>svg]:max-h-[520px] [&>svg]:w-auto [&>svg]:max-w-full ${
+                    cyanotype ? "cyanotype-target" : ""
+                  }`}
                   dangerouslySetInnerHTML={{ __html: svg }}
                 />
               ) : (
@@ -690,8 +702,10 @@ export default function Playground() {
               </button>
             </div>
             <div
-              className={`grid-surface-fine flex flex-1 items-center justify-center overflow-auto p-4 ${
-                mode === "svg" ? "drafting-stage-svg" : "drafting-stage-png"
+              className={`flex flex-1 items-center justify-center overflow-auto p-4 ${
+                mode === "svg"
+                  ? `studio-stage-svg ${cyanotype ? "cyanotype-enabled" : ""}`
+                  : "studio-stage-png"
               }`}
             >
               {mode === "png" && pngUrl ? (
@@ -702,7 +716,9 @@ export default function Playground() {
                 />
               ) : svg ? (
                 <div
-                  className="w-full [&>svg]:mx-auto [&>svg]:max-h-[78vh] [&>svg]:w-auto [&>svg]:max-w-full"
+                  className={`w-full [&>svg]:mx-auto [&>svg]:max-h-[78vh] [&>svg]:w-auto [&>svg]:max-w-full ${
+                    cyanotype ? "cyanotype-target" : ""
+                  }`}
                   dangerouslySetInnerHTML={{ __html: svg }}
                 />
               ) : null}

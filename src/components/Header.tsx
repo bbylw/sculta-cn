@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router";
-import { ArrowUpRight, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import { SITE } from "../data/site";
 import { useTheme } from "../lib/use-theme";
 import { useSearch } from "./SearchDialog";
@@ -22,25 +22,25 @@ export function Mark({ className = "size-6" }: { className?: string }) {
         d="M16 4.5 26.5 10v12L16 27.5 5.5 22V10z"
         fill="none"
         stroke="currentColor"
-        className="text-accent"
-        strokeWidth="1.7"
+        className="text-cobalt"
+        strokeWidth="1.75"
         strokeLinejoin="round"
       />
       <path
         d="M16 4.5v9.5M16 14l10.5-4M16 14 5.5 10M16 14v13.5"
         fill="none"
         stroke="currentColor"
-        className="text-accent"
-        strokeWidth="1.1"
+        className="text-cobalt"
+        strokeWidth="1.15"
         strokeOpacity=".55"
       />
-      <circle cx="16" cy="14" r="2" className="fill-accent" />
+      <circle cx="16" cy="14" r="2.2" className="fill-accent" />
     </svg>
   );
 }
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `rounded-md px-2.5 py-1.5 text-[14px] transition-colors ${
+  `rounded-lg px-2.5 py-1.5 text-[14px] transition-colors ${
     isActive
       ? "bg-accent-soft font-medium text-accent"
       : "text-fg-muted hover:bg-elevated/70 hover:text-fg"
@@ -50,19 +50,33 @@ export function Header() {
   const { theme, toggle } = useTheme();
   const { open } = useSearch();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-3 px-4 sm:px-6 lg:px-8">
+    <header
+      className={`sticky top-0 z-40 transition-colors duration-200 ${
+        scrolled || menuOpen
+          ? "border-b border-line bg-bg/85 backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent"
+      }`}
+    >
+      <div className="mx-auto flex h-15 max-w-[1440px] items-center gap-3 px-4 sm:px-6 lg:px-8">
         <Link to="/" className="group flex items-center gap-2.5" aria-label="Sculta 首页">
           <Mark className="size-6 transition-transform duration-150 group-hover:scale-105" />
-          <span className="font-mono text-[15px] font-semibold tracking-[0.06em]">SCULTA</span>
-          <span className="hidden rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-[10px] text-fg-dim sm:inline-block">
+          <span className="font-mono text-[15px] font-semibold tracking-[0.08em]">SCULTA</span>
+          <span className="hidden rounded-md border border-line bg-panel/80 px-1.5 py-0.5 font-mono text-[10px] text-fg-dim sm:inline-block">
             v{SITE.version}
           </span>
         </Link>
 
-        <nav aria-label="主导航" className="ml-3 hidden items-center gap-1 md:flex">
+        <nav aria-label="主导航" className="ml-4 hidden items-center gap-1 md:flex">
           {INTERNAL.map((item) => (
             <NavLink key={item.to} to={item.to} className={navLinkClass}>
               {item.label}
@@ -75,10 +89,9 @@ export function Header() {
               href={item.href}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-[14px] text-fg-muted transition-colors hover:bg-elevated/70 hover:text-fg"
+              className="rounded-lg px-2.5 py-1.5 text-[14px] text-fg-muted transition-colors hover:bg-elevated/70 hover:text-fg"
             >
-              <span>{item.label}</span>
-              <ArrowUpRight className="size-3 text-fg-dim" aria-hidden="true" />
+              {item.label}
             </a>
           ))}
         </nav>
@@ -87,7 +100,7 @@ export function Header() {
           <button
             type="button"
             onClick={open}
-            className="flex items-center gap-2 rounded-lg border border-line bg-panel px-2.5 py-1.5 text-[13px] text-fg-dim transition-colors hover:border-line-strong hover:text-fg-muted"
+            className="flex items-center gap-2 rounded-lg border border-line bg-panel/90 px-2.5 py-1.5 text-[13px] text-fg-dim transition-colors hover:border-line-strong hover:text-fg-muted"
             aria-label="搜索文档"
           >
             <Search className="size-3.5" />
@@ -98,7 +111,7 @@ export function Header() {
           <button
             type="button"
             onClick={toggle}
-            className="rounded-lg border border-line bg-panel p-1.5 text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
+            className="rounded-lg border border-line bg-panel/90 p-1.5 text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
             aria-label={theme === "dark" ? "切换到浅色主题" : "切换到深色主题"}
           >
             {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
@@ -107,7 +120,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMenuOpen((value) => !value)}
-            className="rounded-lg border border-line bg-panel p-1.5 text-fg-muted transition-colors hover:border-line-strong hover:text-fg md:hidden"
+            className="rounded-lg border border-line bg-panel/90 p-1.5 text-fg-muted transition-colors hover:border-line-strong hover:text-fg md:hidden"
             aria-label="展开导航"
             aria-expanded={menuOpen}
           >
@@ -128,7 +141,7 @@ export function Header() {
                 <NavLink
                   to={item.to}
                   className={({ isActive }) =>
-                    `block rounded-md px-3 py-2.5 text-[14px] transition-colors ${
+                    `block rounded-lg px-3 py-2.5 text-[14px] transition-colors ${
                       isActive
                         ? "bg-accent-soft font-medium text-accent"
                         : "text-fg-muted hover:bg-elevated/70 hover:text-fg"
@@ -146,10 +159,9 @@ export function Header() {
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between rounded-md px-3 py-2.5 text-[14px] text-fg-muted transition-colors hover:bg-elevated/70 hover:text-fg"
+                  className="block rounded-lg px-3 py-2.5 text-[14px] text-fg-muted transition-colors hover:bg-elevated/70 hover:text-fg"
                 >
-                  <span>{item.label}</span>
-                  <ArrowUpRight className="size-3.5 text-fg-dim" aria-hidden="true" />
+                  {item.label}
                 </a>
               </li>
             ))}

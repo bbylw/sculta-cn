@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ArrowLeft, BookOpen } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { useDocumentMeta } from "../lib/use-document-meta";
 import { SITE } from "../data/site";
 
@@ -9,11 +9,11 @@ export function NotFound() {
   return (
     <div className="relative">
       <div
-        className="grid-surface mask-fade-b pointer-events-none absolute inset-x-0 top-0 h-80"
+        className="atelier-dots mask-fade-b pointer-events-none absolute inset-x-0 top-0 h-80"
         aria-hidden="true"
       />
       <div className="relative mx-auto w-full max-w-[1440px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="sheet mx-auto max-w-2xl">
+        <div className="bento-card mx-auto max-w-2xl overflow-hidden shadow-[var(--shadow)]">
           <div className="flex items-center justify-between border-b border-line bg-elevated/60 px-5 py-2.5">
             <span className="font-mono text-[11px] font-medium text-amber">
               DRAWING MISSING · 404
@@ -33,8 +33,7 @@ export function NotFound() {
                 <span>打开文档索引</span>
               </Link>
               <Link to="/" className="btn-secondary">
-                <ArrowLeft className="size-4" aria-hidden="true" />
-                <span>回到首页</span>
+                回到首页
               </Link>
             </div>
           </div>

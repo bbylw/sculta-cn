@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { DocRoute } from "../routes";
 import { DOC_ROUTES } from "../routes";
 
@@ -20,13 +19,7 @@ export function PrevNext({ route }: { route: DocRoute }) {
           to={prev.path}
           className="group rounded-lg border border-line bg-panel px-4 py-3.5 transition-colors hover:border-accent"
         >
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-fg-dim">
-            <ArrowLeft
-              className="size-3 transition-transform group-hover:-translate-x-0.5"
-              aria-hidden="true"
-            />
-            <span>上一页</span>
-          </span>
+          <span className="font-mono text-[11px] text-fg-dim">上一页</span>
           <span className="mt-1 block text-[15px] font-medium text-fg transition-colors group-hover:text-accent">
             {prev.title}
           </span>
@@ -39,13 +32,7 @@ export function PrevNext({ route }: { route: DocRoute }) {
           to={next.path}
           className="group rounded-lg border border-line bg-panel px-4 py-3.5 text-right transition-colors hover:border-accent"
         >
-          <span className="inline-flex items-center justify-end gap-1.5 font-mono text-[11px] text-fg-dim">
-            <span>下一页</span>
-            <ArrowRight
-              className="size-3 transition-transform group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </span>
+          <span className="font-mono text-[11px] text-fg-dim">下一页</span>
           <span className="mt-1 block text-[15px] font-medium text-fg transition-colors group-hover:text-accent">
             {next.title}
           </span>

@@ -1,4 +1,3 @@
-import { ArrowDownRight } from "lucide-react";
 import { Rich } from "../../components/Rich";
 import { FEATURES } from "../../data/features";
 
@@ -17,16 +16,10 @@ export default function Features() {
               href={`#${feature.id}`}
               className="no-doc-link group flex h-full flex-col justify-between rounded-lg border border-line bg-panel px-4 py-3.5 no-underline transition-colors hover:border-accent"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-medium text-fg transition-colors group-hover:text-accent">
-                  <span className="mr-2 font-mono text-[11px] text-accent">{feature.index}</span>
-                  {feature.title}
-                </span>
-                <ArrowDownRight
-                  className="size-3.5 text-fg-dim transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-accent"
-                  aria-hidden="true"
-                />
-              </div>
+              <span className="font-medium text-fg transition-colors group-hover:text-accent">
+                <span className="mr-2 font-mono text-[11px] text-accent">{feature.index}</span>
+                {feature.title}
+              </span>
               <span className="mt-1.5 block font-mono text-[11.5px] text-fg-dim">
                 {feature.tags.join(" · ")}
               </span>

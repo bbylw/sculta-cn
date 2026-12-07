@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { SITE, up } from "../data/site";
+import { SITE } from "../data/site";
 
 export function Footer() {
   return (
@@ -57,7 +57,7 @@ export function Footer() {
                 rel="noreferrer"
                 className="transition-colors hover:text-fg"
               >
-                GitHub 仓库
+                GitHub
               </a>
             </li>
             <li>
@@ -78,16 +78,6 @@ export function Footer() {
                 className="transition-colors hover:text-fg"
               >
                 GitHub Releases
-              </a>
-            </li>
-            <li>
-              <a
-                href={up("README.md")}
-                target="_blank"
-                rel="noreferrer"
-                className="transition-colors hover:text-fg"
-              >
-                上游 README
               </a>
             </li>
           </ul>

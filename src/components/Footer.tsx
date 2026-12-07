@@ -1,13 +1,25 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { SITE } from "../data/site";
 import { Mark } from "./Header";
 
 export function Footer() {
+  const location = useLocation();
+
   return (
     <footer className="mt-20 border-t border-line bg-panel/50">
       <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[0.8fr_1fr_1fr] lg:px-8">
         <div>
-          <Link to="/" className="inline-flex items-center gap-2.5">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2.5"
+            onClick={(event) => {
+              if (location.pathname === "/" && !location.hash) {
+                event.preventDefault();
+                const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" });
+              }
+            }}
+          >
             <Mark className="size-5" />
             <span className="font-mono text-[13px] font-semibold tracking-[0.08em]">SCULTA</span>
             <span className="rounded-md border border-line bg-panel px-1.5 py-0.5 font-mono text-[10px] text-fg-dim">

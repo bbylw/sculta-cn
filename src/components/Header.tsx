@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import { SITE } from "../data/site";
 import { useTheme } from "../lib/use-theme";
@@ -49,6 +49,7 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
 export function Header() {
   const { theme, toggle } = useTheme();
   const { open } = useSearch();
+  const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [stuck, setStuck] = useState(false);
 
@@ -64,7 +65,19 @@ export function Header() {
     <header className={`site-header ${stuck ? "is-stuck" : ""} ${menuOpen ? "menu-open" : ""}`}>
       <div className="site-header-bar">
         <div className="mx-auto flex h-15 max-w-[1440px] items-center gap-3 px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="group flex items-center gap-2.5" aria-label="Sculta 首页">
+          <Link
+            to="/"
+            className="group flex items-center gap-2.5"
+            aria-label="Sculta 首页"
+            onClick={(event) => {
+              setMenuOpen(false);
+              if (location.pathname === "/" && !location.hash) {
+                event.preventDefault();
+                const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" });
+              }
+            }}
+          >
             <Mark className="size-6 transition-transform duration-150 group-hover:scale-105" />
             <span className="font-mono text-[15px] font-semibold tracking-[0.08em]">SCULTA</span>
             <span className="hidden rounded-md border border-line bg-panel/80 px-1.5 py-0.5 font-mono text-[10px] text-fg-dim sm:inline-block">

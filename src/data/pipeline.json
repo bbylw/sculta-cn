@@ -1,0 +1,37 @@
+{
+  "id": "flange",
+  "unit": "m",
+  "lines": [
+    "flange = box(4, 2, 0.4)",
+    "  | mat(\"brushed_steel\", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)",
+    "  | cut(cyl(0.5, 1))",
+    "  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])",
+    "section(flange, 0.0)"
+  ],
+  "steps": [
+    {
+      "id": "base",
+      "label": "底板",
+      "upTo": 2,
+      "note": "一个 4 × 2 × 0.4 的板，附带材质。"
+    },
+    {
+      "id": "bore",
+      "label": "中心孔",
+      "upTo": 3,
+      "note": "布尔差集打出中心通孔。"
+    },
+    {
+      "id": "bolts",
+      "label": "安装孔",
+      "upTo": 4,
+      "note": "一次 cut 批量打四个孔。"
+    },
+    {
+      "id": "section",
+      "label": "截面查询",
+      "upTo": 5,
+      "note": "几何不变，返回 z = 0 处的环与面积。"
+    }
+  ]
+}

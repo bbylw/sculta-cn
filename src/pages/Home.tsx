@@ -1,205 +1,119 @@
-import { useState } from "react";
 import { Link } from "react-router";
-import { Cpu, Layers, Package, Server, ShieldCheck, Sparkles } from "lucide-react";
+import { BlueprintHero } from "../components/home/BlueprintHero";
+import { Zone } from "../components/home/Zone";
+import { BarRowList, type BarRow } from "../components/home/CompareBars";
+import { Gallery } from "../components/home/Gallery";
 import { CodeBlock } from "../components/CodeBlock";
 import { CopyButton } from "../components/CopyButton";
 import { DataTable } from "../components/DataTable";
 import { Rich } from "../components/Rich";
-import { Viewport } from "../components/Viewport";
-import { HERO_STATS, COMPARISON } from "../data/metrics";
+import { COMPARISON } from "../data/metrics";
 import { FEATURES } from "../data/features";
-import { ENVIRONMENTS, CLI_QUICK } from "../data/reference";
-import { PRESETS, PRESET_BY_ID, renderUrl } from "../data/presets";
-import {
-  AGENT_SETUP_PROMPT,
-  CLI_COMMANDS,
-  MCP_CONFIG,
-  NPM_INSTALL,
-  QUICKSTART_NATIVE,
-  QUICKSTART_NPM,
-} from "../data/snippets";
+import { AGENT_ENTRY_POINTS } from "../data/reference";
+import { RUNTIME_GROUPS, VOCABULARY } from "../data/runtimes";
+import { AGENT_SETUP_PROMPT, CLI_COMMANDS, FLANGE_SCRIPT, MCP_CONFIG } from "../data/snippets";
 import { SITE, up } from "../data/site";
-import { DOC_ROUTES } from "../routes";
 import { useDocumentMeta } from "../lib/use-document-meta";
 
-const HERO_TABS = [
-  { id: "quad", label: "4 视图" },
-  { id: "iso", label: "等轴测" },
-  { id: "svg", label: "SVG 蓝图" },
-] as const;
+const SHEET_INDEX = [
+  { letter: "A", label: "概览", href: "#overview" },
+  { letter: "B", label: "对比", href: "#compare" },
+  { letter: "C", label: "语言", href: "#language" },
+  { letter: "D", label: "能力", href: "#capabilities" },
+  { letter: "E", label: "接入", href: "#agents" },
+  { letter: "F", label: "运行", href: "#runtimes" },
+  { letter: "G", label: "示例", href: "#gallery" },
+  { letter: "H", label: "数据", href: "#benchmarks" },
+];
 
-function HeroShowcase() {
-  const [view, setView] = useState<(typeof HERO_TABS)[number]["id"]>("quad");
-  const flange = PRESET_BY_ID.get("flange");
+const COMPARE_ROWS: BarRow[] = [
+  {
+    label: "冷启动求值 + GLB 导出",
+    a: { value: 1306.8, text: "1,306.8 ms" },
+    b: { value: 15.3, text: "15.3 ms" },
+    gain: "快 ~77×–89×",
+  },
+  {
+    label: "完成 token（12 模型合计）",
+    a: { value: 294661, text: "294,661" },
+    b: { value: 84551, text: "84,551" },
+    gain: "少 3.49×",
+  },
+  {
+    label: "二进制 / 安装体积",
+    a: { value: 953, text: "953 MB" },
+    b: { value: 1.7, text: "~1.7 MB" },
+    gain: "小 ~530×",
+  },
+  {
+    label: "峰值内存 RSS",
+    a: { value: 223, text: "223 MB" },
+    b: { value: 10, text: "~6–14 MB" },
+    gain: "少 ~16×–36×",
+  },
+];
 
+const QUALITY_ROWS: BarRow[] = [
+  {
+    label: "通过率（12 模型 / 9 实验室）",
+    a: { value: 79.1, text: "79.1%" },
+    b: { value: 95.5, text: "95.5% – 100%" },
+    gain: "+16.4 个百分点",
+  },
+  {
+    label: "平均体积 IoU",
+    a: { value: 0.768, text: "0.768" },
+    b: { value: 0.944, text: "0.944" },
+    gain: "+0.176",
+  },
+];
+
+const BENCH_NUMBERS = [
+  { value: "3.49×", label: "完成 token 更少", note: "84,551 vs 294,661" },
+  { value: "5.60×", label: "代码 token 更短", note: "中位数 115 vs 644" },
+  { value: "12.77×", label: "Opus 5.5 的 token 降幅", note: "9,333 → 731" },
+  { value: "100 / 100", label: "压力矩阵通过", note: "原生 = WASM = trimesh" },
+];
+
+function SheetIndex() {
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-panel shadow-[var(--shadow)]">
-      <div className="flex flex-wrap items-center gap-2 border-b border-line bg-elevated/60 px-3 py-2">
-        <span className="font-mono text-[11px] tracking-wide text-fg-dim">VIEWPORT</span>
-        <span className="font-mono text-[11px] text-fg-dim">· 零 GPU · 1024 px</span>
-        <div className="ml-auto flex items-center gap-1">
-          {HERO_TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setView(tab.id)}
-              className={`rounded px-2 py-1 font-mono text-[11px] transition-colors ${
-                view === tab.id
-                  ? "bg-accent text-accent-ink"
-                  : "text-fg-dim hover:bg-elevated hover:text-fg"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid-surface-fine bg-[#e9e9e9]">
-        <img
-          src={renderUrl("flange", view)}
-          alt="Sculta 渲染的法兰盘示例"
-          className="block aspect-square w-full object-contain"
-        />
-      </div>
-
-      {flange ? (
-        <CodeBlock
-          code={flange.code}
-          lang="sculta"
-          title="flange.sculta · 5 行"
-          className="rounded-none border-x-0 border-b-0"
-        />
-      ) : null}
-
-      <div className="flex items-center justify-between gap-3 border-t border-line bg-elevated/40 px-3 py-2">
-        <span className="font-mono text-[11px] text-fg-dim">15.3 ms · WT=ok · NM=0</span>
-        <Link
-          to="/playground?preset=flange"
-          className="font-mono text-[11px] text-accent transition-opacity hover:opacity-80"
-        >
-          在试玩中打开
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-function Hero() {
-  return (
-    <section className="grid-surface border-b border-line">
-      <div className="mx-auto grid max-w-[1440px] items-start gap-10 px-4 pt-10 pb-14 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:px-8 lg:pt-14 lg:pb-20">
-        <div>
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-fg-dim">
-            <span className="rounded border border-accent/40 bg-accent-soft px-2 py-0.5 text-accent">
-              v{SITE.version}
-            </span>
-            <span>纯 Rust</span>
-            <span>·</span>
-            <span>零 GPU</span>
-            <span>·</span>
-            <span>CLI / WASM / MCP</span>
-          </div>
-
-          <h1 className="mt-5 text-[34px] leading-[1.18] font-semibold tracking-tight sm:text-[44px] lg:text-[50px]">
-            为 AI 智能体打造的
-            <br />
-            无头 3D 多面体建模引擎
-          </h1>
-
-          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-fg-muted">
-            原生 ~1.7 MB / WASM ~0.8 MB 的纯 Rust 引擎。Sculta 用单个二进制取代了 AI 智能体在无头
-            Blender 里的 3D 网格建模、布尔运算与棚拍预览工作流 —— 换来紧凑的声明式管道语言{" "}
-            <code className="rounded border border-line bg-elevated px-1.5 py-0.5 text-[13px] text-fg">
-              Sculta-Pipe
-            </code>
-            、语义化边 / 面选择器、默认严格的流形 CSG 布尔、事务性快照，以及内置的零 GPU
-            棚拍渲染器。
-          </p>
-
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Link
-              to="/docs/quickstart"
-              className="rounded-lg bg-accent px-4 py-2 text-[14px] font-medium text-accent-ink transition-opacity hover:opacity-90"
-            >
-              快速开始
-            </Link>
-            <Link
-              to="/playground"
-              className="rounded-lg border border-line-strong bg-panel px-4 py-2 text-[14px] text-fg transition-colors hover:border-accent"
-            >
-              在线试玩
-            </Link>
+    <nav aria-label="图纸索引" className="mx-auto max-w-[1440px] px-4 pt-4 sm:px-6 lg:px-8">
+      <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-line pb-4 font-mono text-[11px]">
+        {SHEET_INDEX.map((item) => (
+          <li key={item.href}>
             <a
-              href={SITE.repo}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-lg px-3 py-2 text-[14px] text-fg-muted transition-colors hover:text-fg"
+              href={item.href}
+              className="flex items-center gap-1.5 text-fg-muted transition-colors hover:text-fg"
             >
-              GitHub 仓库
+              <span className="text-fg-dim">{item.letter}</span>
+              <span>{item.label}</span>
             </a>
-          </div>
-
-          <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-4">
-            {HERO_STATS.map((stat) => (
-              <div key={stat.label} className="bg-panel px-4 py-3.5">
-                <dt className="text-[12px] text-fg-dim">{stat.label}</dt>
-                <dd className="tnum mt-1 font-mono text-[20px] font-medium text-accent">
-                  {stat.value}
-                </dd>
-                <p className="mt-0.5 font-mono text-[11px] text-fg-dim">{stat.note}</p>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <HeroShowcase />
-      </div>
-    </section>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 
-function Section({
-  id,
-  eyebrow,
-  title,
-  description,
-  children,
-}: {
-  id: string;
-  eyebrow: string;
-  title: string;
-  description?: string;
-  children: React.ReactNode;
-}) {
+function Compare() {
   return (
-    <section id={id} className="border-b border-line">
-      <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
-        <p className="font-mono text-[11px] tracking-wider text-fg-dim uppercase">{eyebrow}</p>
-        <h2 className="mt-2 text-[24px] font-semibold tracking-tight sm:text-[28px]">{title}</h2>
-        {description ? (
-          <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-fg-muted">{description}</p>
-        ) : null}
-        <div className="mt-8">{children}</div>
-      </div>
-    </section>
-  );
-}
-
-function Comparison() {
-  return (
-    <Section
+    <Zone
       id="compare"
-      eyebrow="对比"
+      letter="B"
       title="与原版无头 Blender 5.3 的正面对比"
-      description="同一组精确尺寸任务上的实测结果：更快、更省 token、更小、更省内存。"
+      lead="同一组精确尺寸任务上的实测结果：更快、更省 token、更小、更省内存。条形按线性比例绘制，越短越好。"
     >
-      <DataTable
-        columns={COMPARISON.columns}
-        rows={COMPARISON.rows}
-        emphasis={COMPARISON.emphasis}
-        caption={COMPARISON.caption}
-      />
+      <BarRowList rows={COMPARE_ROWS} aLabel="Blender" bLabel="Sculta" />
+
+      <div className="mt-6">
+        <DataTable
+          columns={COMPARISON.columns}
+          rows={COMPARISON.rows}
+          emphasis={COMPARISON.emphasis}
+          caption={COMPARISON.caption}
+        />
+      </div>
+
       <p className="mt-4 text-[13px] text-fg-dim">
         完整数据与试验方法见{" "}
         <Link
@@ -210,116 +124,120 @@ function Comparison() {
         </Link>
         。
       </p>
-    </Section>
+    </Zone>
   );
 }
 
-const FEATURE_ICONS = [Sparkles, Cpu, ShieldCheck, Layers, Package, Server];
-
-function Features() {
+function Language() {
   return (
-    <Section
-      id="features"
-      eyebrow="特性"
-      title="六项核心能力"
-      description="从语言到内核、从渲染到导出，全部由一个纯 Rust 二进制提供。"
+    <Zone
+      id="language"
+      letter="C"
+      title="一条管道，从基本体到水密零件"
+      lead="用 | 把基本体与操作串起来，用语义选择器指定边和面 —— 不再需要脆弱的整数顶点索引。"
     >
-      <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-2">
-        {FEATURES.map((feature, index) => {
-          const Icon = FEATURE_ICONS[index % FEATURE_ICONS.length]!;
-          return (
-            <article key={feature.id} className="flex flex-col bg-panel p-6">
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-[11px] text-fg-dim">{feature.index}</span>
-                <Icon className="size-4 text-accent" />
-                <h3 className="text-[17px] font-semibold">{feature.title}</h3>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {feature.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded border border-line bg-elevated/60 px-1.5 py-0.5 font-mono text-[11px] text-fg-dim"
-                  >
-                    {tag}
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
+        <div>
+          <CodeBlock code={FLANGE_SCRIPT} lang="sculta" title="flange.sculta · README 首页示例" />
+          <p className="mt-4 text-[13.5px] leading-relaxed text-fg-muted">
+            <code className="rounded border border-line bg-elevated px-1.5 py-0.5 text-[12.5px] text-fg">
+              sculta spec
+            </code>{" "}
+            会输出约 485 token 的完整语言参考，足够直接塞进任何 Agent 的上下文。
+          </p>
+          <Link
+            to="/docs/spec"
+            className="mt-3 inline-block font-mono text-[12px] text-accent transition-opacity hover:opacity-80"
+          >
+            查看语言速查
+          </Link>
+        </div>
+
+        <div className="space-y-5">
+          {VOCABULARY.map((group) => (
+            <div key={group.title}>
+              <p className="mb-2 font-mono text-[11px] text-fg-dim">{group.title}</p>
+              <div className="flex flex-wrap gap-1.5">
+                {group.items.map((item) => (
+                  <span key={item} className="chip">
+                    {item}
                   </span>
                 ))}
               </div>
-              <div className="mt-4 space-y-3 text-[14px] leading-relaxed text-fg-muted [&_code]:rounded [&_code]:border [&_code]:border-line [&_code]:bg-elevated [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-[12.5px] [&_code]:text-fg">
-                {feature.body.map((paragraph, paragraphIndex) => (
-                  <p key={paragraphIndex}>
-                    <Rich segments={paragraph} />
-                  </p>
-                ))}
-              </div>
-            </article>
-          );
-        })}
+            </div>
+          ))}
+        </div>
       </div>
-    </Section>
+    </Zone>
   );
 }
 
-function Quickstart() {
+function Capabilities() {
+  const items = FEATURES.slice(1);
   return (
-    <Section
-      id="quickstart"
-      eyebrow="快速开始"
-      title="两种上手方式"
-      description="一条命令即可跑通：导出 GLB、渲染 PNG、绘制 SVG 蓝图。"
+    <Zone
+      id="capabilities"
+      letter="D"
+      title="内核、约束、渲染与导出"
+      lead="除语言之外的五项核心能力，全部由同一个纯 Rust 二进制提供。"
     >
-      <div className="grid gap-6 lg:grid-cols-2">
-        <div>
-          <h3 className="mb-3 flex items-center gap-2 text-[15px] font-semibold">
-            <span className="font-mono text-[11px] text-accent">01</span>
-            npm 零安装（跨平台 WASM）
-          </h3>
-          <CodeBlock code={QUICKSTART_NPM} lang="bash" title="终端" />
-        </div>
-        <div>
-          <h3 className="mb-3 flex items-center gap-2 text-[15px] font-semibold">
-            <span className="font-mono text-[11px] text-accent">02</span>
-            构建原生 Rust 二进制（~1.7–1.8 MB）
-          </h3>
-          <CodeBlock code={QUICKSTART_NATIVE} lang="bash" title="终端" />
-        </div>
-      </div>
+      <div className="grid gap-px overflow-hidden rounded-lg border border-line bg-line lg:grid-cols-3">
+        {items.map((feature) => (
+          <article key={feature.id} className="flex flex-col bg-panel p-5">
+            <h3 className="text-[16px] font-semibold">{feature.title}</h3>
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {feature.tags.map((tag) => (
+                <span key={tag} className="chip">
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <div className="mt-3.5 space-y-3 text-[13.5px] leading-relaxed text-fg-muted [&_code]:rounded [&_code]:border [&_code]:border-line [&_code]:bg-elevated [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-[12px] [&_code]:text-fg">
+              {feature.body.map((paragraph, index) => (
+                <p key={index}>
+                  <Rich segments={paragraph} />
+                </p>
+              ))}
+            </div>
+          </article>
+        ))}
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:items-start">
-        <Viewport
-          src={renderUrl("flange", "quad")}
-          alt="Sculta 内置的 4 视图棚拍渲染"
-          meta="quad · 1024 px"
-          caption="内置的纯 Rust 4 视图棚拍渲染：无需 GPU，约 2.8 ms 出一张 ~20–75 KB 的 PNG。"
-        />
-        <div>
-          <h3 className="mb-3 text-[15px] font-semibold">
-            或者从任何能执行 shell 的 Agent 直接调用
-          </h3>
-          <CodeBlock code={CLI_COMMANDS} lang="bash" title="sculta CLI" />
-          <ul className="mt-4 space-y-2 text-[13px] text-fg-muted">
-            {CLI_QUICK.map((item) => (
-              <li key={item.cmd} className="flex flex-wrap gap-x-2">
-                <code className="font-mono text-[12px] text-fg">{item.cmd.split(" ")[0]}</code>
-                <span className="text-fg-dim">·</span>
-                <span>{item.note}</span>
+        <div className="flex flex-col justify-between gap-4 bg-panel p-5">
+          <div>
+            <h3 className="text-[16px] font-semibold">继续往下看</h3>
+            <p className="mt-2.5 text-[13.5px] leading-relaxed text-fg-muted">
+              每项能力都有独立文档页，配上可直接运行的示例与真实渲染结果。
+            </p>
+          </div>
+          <ul className="space-y-2 font-mono text-[12px]">
+            {[
+              { to: "/docs/features", label: "特性" },
+              { to: "/docs/spec", label: "语言速查" },
+              { to: "/docs/benchmarks", label: "基准测试" },
+              { to: "/playground", label: "在线试玩" },
+            ].map((item) => (
+              <li key={item.to}>
+                <Link to={item.to} className="text-accent transition-opacity hover:opacity-80">
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>
         </div>
       </div>
-    </Section>
+    </Zone>
   );
 }
 
 function Agents() {
   return (
-    <Section
+    <Zone
       id="agents"
-      eyebrow="AI 智能体"
+      letter="E"
       title="为 Agent 而生：MCP、CLI、Skills 与 GBNF"
-      description="Sculta 面向 AI 智能体设计，可通过 MCP、CLI、Agent Skills 或 GBNF 受限解码直接接入。"
+      lead="Sculta 面向 AI 智能体设计，可通过 MCP、CLI、Agent Skills 或 GBNF 受限解码直接接入。"
     >
-      <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
+      <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
         <div className="space-y-4">
           <div className="rounded-lg border border-line bg-panel p-5">
             <p className="text-[14px] font-medium text-fg">让你的编码 Agent 自己完成安装</p>
@@ -335,16 +253,10 @@ function Agents() {
           </div>
 
           <ul className="divide-y divide-line rounded-lg border border-line bg-panel">
-            {[
-              { label: "Agent 安装手册", path: "docs/agent-setup.md" },
-              { label: "LLM Agent Skill", path: "SKILL.md" },
-              { label: "机器可读索引", path: "llms.txt" },
-              { label: "完整 Agent 集成指南", path: "AGENTS.md" },
-              { label: "受限解码语法（sculta spec --gbnf）", path: "grammar/sculta_pipe.gbnf" },
-            ].map((item) => (
-              <li key={item.path}>
+            {AGENT_ENTRY_POINTS.map((item) => (
+              <li key={`${item.path}#${item.hash ?? ""}`}>
                 <a
-                  href={up(item.path)}
+                  href={up(item.path) + (item.hash ? `#${item.hash}` : "")}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center justify-between gap-4 px-4 py-2.5 text-[13.5px] text-fg-muted transition-colors hover:text-fg"
@@ -355,6 +267,22 @@ function Agents() {
               </li>
             ))}
           </ul>
+
+          <div className="rounded-lg border border-line bg-panel p-5">
+            <p className="text-[14px] font-medium text-fg">跨引擎目标规划器</p>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-fg-muted">
+              用单个 Sculta 生产者完成 CAD
+              导出，或把网格直接交给渲染器。规划器从目标输出反向推导，选择生产者并复用共享的前置步骤。
+            </p>
+            <a
+              href="https://github.com/wrong-nebula/sculta/blob/main/examples/goal-planner/README.md"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-block font-mono text-[12px] text-accent transition-opacity hover:opacity-80"
+            >
+              目标规划器指南
+            </a>
+          </div>
         </div>
 
         <div className="space-y-4">
@@ -365,7 +293,7 @@ function Agents() {
               4 个工具（<code className="font-mono text-[12px]">eval</code>、
               <code className="font-mono text-[12px]">inspect</code>、
               <code className="font-mono text-[12px]">tx</code>、
-              <code className="font-mono text-[12px]">export</code>）共 900 个 o200k
+              <code className="font-mono text-[12px]">export</code>）合计 900 个 o200k
               token，支持融合的 <code className="font-mono text-[12px]">eval(out=[])</code>、批量{" "}
               <code className="font-mono text-[12px]">export(paths=[])</code>、命名视图、增量优先的{" "}
               <code className="font-mono text-[12px]">observe()</code> 与可选的{" "}
@@ -374,29 +302,43 @@ function Agents() {
           </div>
 
           <div>
-            <h3 className="mb-3 text-[15px] font-semibold">npm 包（零依赖 WASM）</h3>
-            <CodeBlock code={NPM_INSTALL} lang="bash" title="终端" />
+            <h3 className="mb-3 text-[15px] font-semibold">或者直接调用 CLI</h3>
+            <CodeBlock code={CLI_COMMANDS} lang="bash" title="sculta CLI" />
           </div>
         </div>
       </div>
-    </Section>
+    </Zone>
   );
 }
 
 function Runtimes() {
   return (
-    <Section
+    <Zone
       id="runtimes"
-      eyebrow="运行环境"
-      title="边缘、云、Agent VM 与离线沙箱"
-      description={ENVIRONMENTS.intro}
+      letter="F"
+      title="几乎可以在任何地方运行"
+      lead="wasm/sculta.wasm 是 ~0.8 MB 的零导入 WebAssembly 模块（零 WASI、零顶层 node:* 导入）；静态 Linux 构建是 ~1.3 MB 的 LTO musl 二进制，无 GPU，~6–14 MB 内存。"
     >
-      <DataTable
-        columns={ENVIRONMENTS.columns}
-        rows={ENVIRONMENTS.rows}
-        numeric={ENVIRONMENTS.numeric}
-        emphasis={ENVIRONMENTS.emphasis}
-      />
+      <div className="divide-y divide-line rounded-lg border border-line bg-panel">
+        {RUNTIME_GROUPS.map((group) => (
+          <div
+            key={group.name}
+            className="grid gap-3 p-5 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-8"
+          >
+            <h3 className="text-[15px] font-semibold">{group.name}</h3>
+            <div>
+              <div className="flex flex-wrap gap-1.5">
+                {group.providers.map((provider) => (
+                  <span key={provider} className="chip">
+                    {provider}
+                  </span>
+                ))}
+              </div>
+              <p className="mt-3 text-[13.5px] leading-relaxed text-fg-muted">{group.how}</p>
+            </div>
+          </div>
+        ))}
+      </div>
       <p className="mt-4 text-[13px] text-fg-dim">
         部署细节见{" "}
         <Link
@@ -407,61 +349,20 @@ function Runtimes() {
         </Link>
         。
       </p>
-    </Section>
+    </Zone>
   );
 }
-
-function Gallery() {
-  return (
-    <Section
-      id="gallery"
-      eyebrow="示例"
-      title="全部由 Sculta 自己渲染"
-      description="下面每个零件都由本站的 WASM 引擎在构建时渲染，点击即可在试玩页里改代码。"
-    >
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {PRESETS.map((preset) => (
-          <Link
-            key={preset.id}
-            to={`/playground?preset=${preset.id}`}
-            className="group overflow-hidden rounded-lg border border-line bg-panel transition-colors hover:border-accent"
-          >
-            <div className="grid-surface-fine bg-[#e9e9e9]">
-              <img
-                src={renderUrl(preset.id, "iso")}
-                alt={`${preset.title} 渲染结果`}
-                loading="lazy"
-                className="block aspect-square w-full object-contain"
-              />
-            </div>
-            <div className="border-t border-line px-3 py-2.5">
-              <p className="text-[14px] font-medium text-fg">{preset.title}</p>
-              <p className="mt-0.5 text-[12.5px] leading-snug text-fg-dim">{preset.summary}</p>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
-const BENCH_HIGHLIGHTS = [
-  { value: "3.49×", label: "完成 token 更少", note: "12 模型合计 84,551 vs 294,661" },
-  { value: "+16.4 pp", label: "通过率提升", note: "95.5% vs 79.1%" },
-  { value: "5.60×", label: "代码 token 更短", note: "中位数 115 vs 644" },
-  { value: "100 / 100", label: "压力矩阵通过", note: "原生 = WASM = trimesh" },
-];
 
 function Benchmarks() {
   return (
-    <Section
+    <Zone
       id="benchmarks"
-      eyebrow="基准测试"
+      letter="H"
       title="12 个模型、9 个实验室、144 次试验"
-      description="所有模型都在原版无头 Blender 5.3.0（bpy）与 Sculta 之间做正面对比，并用 trimesh + scipy 独立验证。"
+      lead="所有模型都在原版无头 Blender 5.3.0（bpy）与 Sculta 之间做正面对比，并用 trimesh + scipy 独立验证。"
     >
-      <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-        {BENCH_HIGHLIGHTS.map((item) => (
+      <div className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        {BENCH_NUMBERS.map((item) => (
           <div key={item.label} className="bg-panel px-5 py-5">
             <p className="tnum font-mono text-[26px] font-medium text-accent">{item.value}</p>
             <p className="mt-1 text-[14px] text-fg">{item.label}</p>
@@ -469,52 +370,32 @@ function Benchmarks() {
           </div>
         ))}
       </div>
+
+      <div className="mt-6">
+        <BarRowList rows={QUALITY_ROWS} aLabel="bpy" bLabel="Sculta" />
+      </div>
+
       <div className="mt-6">
         <Link
           to="/docs/benchmarks"
-          className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-panel px-4 py-2 text-[14px] text-fg transition-colors hover:border-accent"
+          className="inline-block rounded-lg border border-line-strong bg-panel px-4 py-2 text-[14px] text-fg transition-colors hover:border-accent"
         >
           查看完整基准测试
         </Link>
       </div>
-    </Section>
-  );
-}
-
-function DocsTeaser() {
-  return (
-    <Section
-      id="docs"
-      eyebrow="文档"
-      title="文档"
-      description="站内文档覆盖 README 的全部章节，并指向更深入的上游指南。"
-    >
-      <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-        {DOC_ROUTES.map((route) => (
-          <Link
-            key={route.path}
-            to={route.path}
-            className="bg-panel p-5 transition-colors hover:bg-elevated/60"
-          >
-            <p className="font-mono text-[11px] text-fg-dim">{route.group}</p>
-            <p className="mt-1.5 text-[16px] font-medium text-fg">{route.title}</p>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-fg-muted">{route.description}</p>
-          </Link>
-        ))}
-      </div>
-    </Section>
+    </Zone>
   );
 }
 
 function Closing() {
   return (
-    <section className="grid-surface">
-      <div className="mx-auto flex max-w-[1440px] flex-col items-start gap-6 px-4 py-16 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+    <section className="border-t border-line">
+      <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:px-8">
         <div>
-          <h2 className="text-[26px] font-semibold tracking-tight sm:text-[30px]">
+          <h2 className="text-[28px] leading-[1.15] font-semibold tracking-tight sm:text-[38px]">
             用 5 行 Sculta-Pipe 换一个水密零件
           </h2>
-          <p className="mt-2 max-w-2xl text-[15px] text-fg-muted">
+          <p className="mt-3 max-w-2xl text-[15px] text-fg-muted">
             不需要 953 MB 的桌面技术栈，也不需要脆弱的 bpy 脚本。安装、渲染、导出、lint，一次到位。
           </p>
         </div>
@@ -553,15 +434,22 @@ export function Home() {
 
   return (
     <>
-      <Hero />
-      <Comparison />
-      <Features />
-      <Quickstart />
+      <BlueprintHero />
+      <SheetIndex />
+      <Compare />
+      <Language />
+      <Capabilities />
       <Agents />
       <Runtimes />
-      <Gallery />
+      <Zone
+        id="gallery"
+        letter="G"
+        title="全部由 Sculta 自己渲染"
+        lead="下面每个零件都由本站的 WASM 引擎在构建时渲染，点击即可在试玩页里改代码。"
+      >
+        <Gallery />
+      </Zone>
       <Benchmarks />
-      <DocsTeaser />
       <Closing />
     </>
   );

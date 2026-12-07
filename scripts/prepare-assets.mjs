@@ -48,7 +48,47 @@ for (const preset of presets) {
   }
 }
 
-// 3) 语言参考（`sculta spec` 原文输出）
+// 3) 首屏管道：按步骤求值，逐级生成蓝图 / 渲染与真实不变量
+const pipeline = JSON.parse(readFileSync(p("src/data/pipeline.json"), "utf8"));
+const pipelineStats = [];
+for (const step of pipeline.steps) {
+  const session = engine.createSession();
+  try {
+    const code = pipeline.lines.slice(0, step.upTo).join("\n");
+    const obs = session.eval(code, { strict: true });
+    if (!obs.ok) throw new Error(obs.text.split("\n")[0]);
+    const part = Object.values(obs.parts)[0];
+    writeFileSync(p(`public/renders/pipe-${step.id}.svg`), session.exportSceneSvg());
+    writeFileSync(
+      p(`public/renders/pipe-${step.id}-iso.png`),
+      session.exportScenePngBytes(768, "iso"),
+    );
+    const query = obs.text.split("\n").find((line) => line.startsWith("query:")) ?? null;
+    pipelineStats.push({
+      id: step.id,
+      elapsedMs: Number(obs.elapsed_ms.toFixed(1)),
+      verts: part.verts,
+      faces: part.faces,
+      watertight: part.watertight,
+      nonManifold: part.non_manifold_edges,
+      genus: part.genus,
+      volume: Number(part.volume.toFixed(3)),
+      size: part.size.map((value) => Number(value.toFixed(2))),
+      query,
+    });
+    process.stdout.write(`  ✓ pipe:${step.id.padEnd(8)} ${obs.elapsed_ms.toFixed(1)} ms\n`);
+  } catch (error) {
+    failed.push(`pipe:${step.id}: ${error instanceof Error ? error.message : String(error)}`);
+  } finally {
+    session.free();
+  }
+}
+writeFileSync(
+  p("src/generated/pipeline-stats.json"),
+  `${JSON.stringify(pipelineStats, null, 2)}\n`,
+);
+
+// 4) 语言参考（`sculta spec` 原文输出）
 const spec = engine.spec();
 writeFileSync(
   p("src/generated/sculta-spec.ts"),

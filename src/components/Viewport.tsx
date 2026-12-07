@@ -29,7 +29,13 @@ export function Viewport({
       </div>
       <div className="studio-stage-png">
         {src ? (
-          <img src={src} alt={alt ?? ""} loading="lazy" className="block h-auto w-full" />
+          <img
+            src={src}
+            alt={alt ?? ""}
+            loading="lazy"
+            decoding="async"
+            className="block h-auto w-full"
+          />
         ) : (
           children
         )}

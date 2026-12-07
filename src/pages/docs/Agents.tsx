@@ -83,22 +83,22 @@ export default function Agents() {
           目标规划器指南
         </a>
       </p>
-      <div className="table-wrap my-4">
+      <div className="table-wrap my-4" tabIndex={0} role="region" aria-label="跨引擎目标规划器">
         <table>
           <thead>
             <tr>
-              <th>引擎</th>
-              <th>职责</th>
+              <th scope="col">引擎</th>
+              <th scope="col">职责</th>
             </tr>
           </thead>
           <tbody>
             {ENGINES.map((engine) => (
               <tr key={engine.name}>
-                <td>
+                <th scope="row">
                   <a href={engine.href} target="_blank" rel="noreferrer">
                     {engine.name}
                   </a>
-                </td>
+                </th>
                 <td>{engine.role}</td>
               </tr>
             ))}

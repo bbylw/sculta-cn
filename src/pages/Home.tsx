@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import {
   ArrowRight,
@@ -127,8 +127,21 @@ function ImpactStrip() {
 
 function StickyNav() {
   const [activeId, setActiveId] = useState("overview");
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    // 原生 CSS scroll-target-group 支持时，仅在 scrollend 同步 aria-current（Modern Web Guidance: scrollspy）
+    if (CSS.supports("scroll-target-group", "auto")) {
+      const syncAria = () => {
+        const current = navRef.current?.querySelector("a:target-current");
+        const href = current?.getAttribute("href");
+        if (href?.startsWith("#")) setActiveId(href.slice(1));
+      };
+      syncAria();
+      document.addEventListener("scrollend", syncAria);
+      return () => document.removeEventListener("scrollend", syncAria);
+    }
+
     const sections = SHEET_INDEX.map((item) => document.getElementById(item.id)).filter(
       (element): element is HTMLElement => element !== null,
     );
@@ -150,10 +163,14 @@ function StickyNav() {
     return () => observer.disconnect();
   }, []);
 
+  const supportsNativeScrollSpy =
+    typeof CSS !== "undefined" && CSS.supports("scroll-target-group", "auto");
+
   return (
     <nav
+      ref={navRef}
       aria-label="页面导航"
-      className="sticky top-15 z-30 border-y border-line bg-bg/88 backdrop-blur-lg"
+      className="scrollspy-nav sticky top-15 z-30 border-y border-line bg-bg/88 backdrop-blur-lg"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <ul className="flex items-center gap-1 overflow-x-auto py-2 text-[12.5px]">
@@ -163,9 +180,10 @@ function StickyNav() {
               <li key={item.href} className="shrink-0">
                 <a
                   href={item.href}
+                  aria-current={active ? "true" : undefined}
                   className={`inline-block rounded-lg px-3 py-1 transition-colors ${
-                    active
-                      ? "bg-accent-soft font-medium text-accent"
+                    !supportsNativeScrollSpy && active
+                      ? "target-current"
                       : "text-fg-muted hover:bg-elevated/70 hover:text-fg"
                   }`}
                 >
@@ -182,7 +200,7 @@ function StickyNav() {
 
 function CompareSection() {
   return (
-    <section id="compare" className="py-16 lg:py-22">
+    <section id="compare" tabIndex={-1} className="py-16 lg:py-22">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
@@ -219,7 +237,11 @@ function LanguageSection() {
   const [focusKind, setFocusKind] = useState<VocabKind | null>(null);
 
   return (
-    <section id="language" className="border-t border-line bg-panel/45 py-16 lg:py-22">
+    <section
+      id="language"
+      tabIndex={-1}
+      className="border-t border-line bg-panel/45 py-16 lg:py-22"
+    >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
@@ -276,29 +298,33 @@ function LanguageSection() {
               };
               const focused = focusKind === meta.kind;
               return (
-                <div
+                <button
                   key={group.title}
+                  type="button"
+                  aria-pressed={focused}
                   onMouseEnter={() => setFocusKind(meta.kind)}
                   onMouseLeave={() => setFocusKind(null)}
+                  onFocus={() => setFocusKind(meta.kind)}
+                  onBlur={() => setFocusKind(null)}
                   onClick={() => setFocusKind((prev) => (prev === meta.kind ? null : meta.kind))}
-                  className={`cursor-pointer rounded-xl border p-3 transition-colors ${
+                  className={`block w-full cursor-pointer rounded-xl border p-3 text-left transition-colors ${
                     focused
                       ? "border-line-strong bg-elevated/70"
                       : "border-transparent hover:bg-elevated/40"
                   }`}
                 >
-                  <p className="mb-2 flex items-center gap-2 font-mono text-[11.5px] font-medium text-fg">
+                  <span className="mb-2 flex items-center gap-2 font-mono text-[11.5px] font-medium text-fg">
                     <span className={`size-2 rounded-full ${meta.dot}`} aria-hidden="true" />
                     <span>{group.title}</span>
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
+                  </span>
+                  <span className="flex flex-wrap gap-1.5">
                     {group.items.map((item) => (
                       <span key={item} className={meta.chip}>
                         {item}
                       </span>
                     ))}
-                  </div>
-                </div>
+                  </span>
+                </button>
               );
             })}
           </div>
@@ -312,7 +338,7 @@ function CapabilitiesBento() {
   const [, kernel, constraints, render, io, server] = FEATURES;
 
   return (
-    <section id="capabilities" className="border-t border-line py-16 lg:py-22">
+    <section id="capabilities" tabIndex={-1} className="border-t border-line py-16 lg:py-22">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <h2 className="text-[28px] leading-[1.18] font-semibold tracking-tight sm:text-[36px]">
@@ -451,7 +477,10 @@ function CapabilitiesBento() {
                   <img
                     src="/renders/flange-quad.png"
                     alt="4 视图棚拍渲染缩略图"
+                    width={1024}
+                    height={1024}
                     loading="lazy"
+                    decoding="async"
                     className="size-full object-contain"
                   />
                 </div>
@@ -536,7 +565,11 @@ function CapabilitiesBento() {
 
 function GallerySection() {
   return (
-    <section id="gallery" className="border-t border-line bg-panel/45 py-16 lg:py-22">
+    <section
+      id="gallery"
+      tabIndex={-1}
+      className="deferred-section border-t border-line bg-panel/45 py-16 lg:py-22"
+    >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <h2 className="text-[28px] leading-[1.18] font-semibold tracking-tight sm:text-[36px]">
@@ -557,11 +590,22 @@ function GallerySection() {
 
 type AgentTab = "prompt" | "mcp" | "cli";
 
+const AGENT_TABS: { id: AgentTab; label: string }[] = [
+  { id: "prompt", label: "Agent 自动安装" },
+  { id: "mcp", label: "MCP 配置" },
+  { id: "cli", label: "CLI 调用" },
+];
+
 function AgentsSection() {
   const [tab, setTab] = useState<AgentTab>("prompt");
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   return (
-    <section id="agents" className="border-t border-line py-16 lg:py-22">
+    <section
+      id="agents"
+      tabIndex={-1}
+      className="deferred-section border-t border-line py-16 lg:py-22"
+    >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
@@ -619,26 +663,49 @@ function AgentsSection() {
           <div className="bento-card overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-elevated/55 px-3 py-2">
               <div role="tablist" aria-label="Agent 接入方式" className="flex items-center gap-1">
-                {[
-                  { id: "prompt" as const, label: "Agent 自动安装" },
-                  { id: "mcp" as const, label: "MCP 配置" },
-                  { id: "cli" as const, label: "CLI 调用" },
-                ].map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={tab === item.id}
-                    onClick={() => setTab(item.id)}
-                    className={`rounded-lg px-2.5 py-1 font-mono text-[11.5px] transition-colors ${
-                      tab === item.id
-                        ? "bg-accent font-medium text-accent-ink"
-                        : "text-fg-muted hover:bg-panel hover:text-fg"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
+                {AGENT_TABS.map((item, idx) => {
+                  const selected = tab === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      id={`agent-tab-${item.id}`}
+                      ref={(el) => {
+                        tabRefs.current[idx] = el;
+                      }}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      aria-controls={`agent-panel-${item.id}`}
+                      tabIndex={selected ? 0 : -1}
+                      onClick={() => setTab(item.id)}
+                      onKeyDown={(event) => {
+                        let nextIdx: number | null = null;
+                        if (event.key === "ArrowRight") {
+                          nextIdx = (idx + 1) % AGENT_TABS.length;
+                        } else if (event.key === "ArrowLeft") {
+                          nextIdx = (idx - 1 + AGENT_TABS.length) % AGENT_TABS.length;
+                        } else if (event.key === "Home") {
+                          nextIdx = 0;
+                        } else if (event.key === "End") {
+                          nextIdx = AGENT_TABS.length - 1;
+                        }
+                        if (nextIdx !== null) {
+                          event.preventDefault();
+                          const next = AGENT_TABS[nextIdx]!;
+                          setTab(next.id);
+                          tabRefs.current[nextIdx]?.focus();
+                        }
+                      }}
+                      className={`rounded-lg px-2.5 py-1 font-mono text-[11.5px] transition-colors ${
+                        selected
+                          ? "bg-accent font-medium text-accent-ink"
+                          : "text-fg-muted hover:bg-panel hover:text-fg"
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
               </div>
               <span className="hidden font-mono text-[11px] text-fg-dim sm:inline">
                 4 工具 · 900 token
@@ -646,7 +713,12 @@ function AgentsSection() {
             </div>
 
             {tab === "prompt" ? (
-              <div className="p-5">
+              <div
+                id="agent-panel-prompt"
+                role="tabpanel"
+                aria-labelledby="agent-tab-prompt"
+                className="p-5"
+              >
                 <p className="text-[14px] font-medium text-fg">让你的编码 Agent 自己完成安装</p>
                 <p className="mt-1 text-[13px] text-fg-muted">
                   粘贴到 Claude Code、Codex、Cursor 或 Antigravity：
@@ -660,7 +732,12 @@ function AgentsSection() {
                 </div>
               </div>
             ) : tab === "mcp" ? (
-              <div className="p-4">
+              <div
+                id="agent-panel-mcp"
+                role="tabpanel"
+                aria-labelledby="agent-tab-mcp"
+                className="p-4"
+              >
                 <CodeBlock code={MCP_CONFIG} lang="json" title="mcp.json" />
                 <p className="mt-3 text-[12.5px] leading-relaxed text-fg-muted">
                   提供 <code className="font-mono">eval</code>、
@@ -670,7 +747,12 @@ function AgentsSection() {
                 </p>
               </div>
             ) : (
-              <div className="p-4">
+              <div
+                id="agent-panel-cli"
+                role="tabpanel"
+                aria-labelledby="agent-tab-cli"
+                className="p-4"
+              >
                 <CodeBlock code={CLI_COMMANDS} lang="bash" title="sculta CLI" />
               </div>
             )}
@@ -683,7 +765,11 @@ function AgentsSection() {
 
 function RuntimesSection() {
   return (
-    <section id="runtimes" className="border-t border-line bg-panel/45 py-16 lg:py-22">
+    <section
+      id="runtimes"
+      tabIndex={-1}
+      className="deferred-section border-t border-line bg-panel/45 py-16 lg:py-22"
+    >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
@@ -735,7 +821,11 @@ function RuntimesSection() {
 
 function BenchmarksSection() {
   return (
-    <section id="benchmarks" className="border-t border-line py-16 lg:py-22">
+    <section
+      id="benchmarks"
+      tabIndex={-1}
+      className="deferred-section border-t border-line py-16 lg:py-22"
+    >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
@@ -772,7 +862,7 @@ function BenchmarksSection() {
 
 function ClosingSection() {
   return (
-    <section className="mx-auto max-w-[1320px] px-4 pt-4 pb-8 sm:px-6 lg:px-8">
+    <section className="deferred-section mx-auto max-w-[1320px] px-4 pt-4 pb-8 sm:px-6 lg:px-8">
       <div className="relative overflow-hidden rounded-3xl border border-line-strong bg-[#0e121a] px-6 py-14 text-[#f0f3f8] shadow-[var(--shadow)] sm:px-12 sm:py-18">
         <div
           className="pointer-events-none absolute inset-0"
@@ -833,7 +923,7 @@ export function Home() {
   );
 
   return (
-    <>
+    <main id="main-content" tabIndex={-1}>
       <BlueprintHero />
       <ImpactStrip />
       <StickyNav />
@@ -845,6 +935,6 @@ export function Home() {
       <RuntimesSection />
       <BenchmarksSection />
       <ClosingSection />
-    </>
+    </main>
   );
 }

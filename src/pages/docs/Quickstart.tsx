@@ -51,20 +51,20 @@ export default function Quickstart() {
       <p>
         除了 <code>eval</code>，CLI 还提供下面这些子命令：
       </p>
-      <div className="table-wrap my-4">
+      <div className="table-wrap my-4" tabIndex={0} role="region" aria-label="CLI 子命令速查">
         <table>
           <thead>
             <tr>
-              <th>命令</th>
-              <th>作用</th>
+              <th scope="col">命令</th>
+              <th scope="col">作用</th>
             </tr>
           </thead>
           <tbody>
             {CLI_QUICK.map((item) => (
               <tr key={item.cmd}>
-                <td>
+                <th scope="row">
                   <code className="font-mono text-[12.5px]">{item.cmd}</code>
-                </td>
+                </th>
                 <td>{item.note}</td>
               </tr>
             ))}

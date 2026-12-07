@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -101,8 +102,10 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
+  const inputId = useId();
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -123,128 +126,155 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
   }, [query]);
 
   useEffect(() => setCursor(0), [query]);
-  useEffect(() => inputRef.current?.focus(), []);
+
+  // 使用原生 showModal() 打开顶层模态框，浏览器自动处理焦点锁定、页面惰性化与 Esc 退场
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
+
+    // 不支持 closedby="any" 的浏览器（如 Safari）回退为指针位置检测
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const outside = (event: PointerEvent) => {
+        const rect = dialog.getBoundingClientRect();
+        return (
+          event.clientX < rect.left ||
+          event.clientX > rect.right ||
+          event.clientY < rect.top ||
+          event.clientY > rect.bottom
+        );
+      };
+      const onPointerDown = (event: PointerEvent) => {
+        pressedOutside = outside(event);
+      };
+      const onPointerUp = (event: PointerEvent) => {
+        if (pressedOutside && outside(event)) dialog.close();
+      };
+      dialog.addEventListener("pointerdown", onPointerDown);
+      dialog.addEventListener("pointerup", onPointerUp);
+      return () => {
+        dialog.removeEventListener("pointerdown", onPointerDown);
+        dialog.removeEventListener("pointerup", onPointerUp);
+      };
+    }
+  }, []);
 
   useEffect(() => {
     const active = listRef.current?.children[cursor] as HTMLElement | undefined;
     active?.scrollIntoView({ block: "nearest" });
   }, [cursor]);
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        onClose();
-      } else if (event.key === "ArrowDown") {
-        event.preventDefault();
-        setCursor((value) => (results.length ? (value + 1) % results.length : 0));
-      } else if (event.key === "ArrowUp") {
-        event.preventDefault();
-        setCursor((value) => (results.length ? (value - 1 + results.length) % results.length : 0));
-      } else if (event.key === "Enter" && results[cursor]) {
-        event.preventDefault();
-        void navigate(results[cursor]!.path);
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [cursor, navigate, onClose, results]);
-
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/55 px-4 pt-[12vh] backdrop-blur-xs"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
+    <dialog
+      ref={dialogRef}
+      aria-label="搜索文档"
+      onClose={onClose}
+      {...({ closedby: "any" } as Record<string, string>)}
+      className="native-modal mt-[12vh] w-[min(36rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line-strong bg-panel shadow-2xl"
     >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="搜索文档"
-        className="dialog-enter w-full max-w-xl overflow-hidden rounded-xl border border-line-strong bg-panel shadow-2xl"
-      >
-        <div className="flex items-center gap-3 border-b border-line px-4">
-          <Search className="size-4 shrink-0 text-accent" />
-          <input
-            ref={inputRef}
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="搜索文档、章节或关键词"
-            className="h-12 w-full bg-transparent text-[15px] text-fg outline-none placeholder:text-fg-dim"
-          />
-          {query ? (
-            <button
-              type="button"
-              onClick={() => {
-                setQuery("");
-                inputRef.current?.focus();
-              }}
-              className="rounded px-1.5 py-0.5 font-mono text-[11px] text-fg-dim transition-colors hover:bg-elevated hover:text-fg"
-              aria-label="清空搜索"
-            >
-              清空
-            </button>
-          ) : null}
+      <div className="flex items-center gap-3 border-b border-line px-4">
+        <Search className="size-4 shrink-0 text-accent" aria-hidden="true" />
+        <label htmlFor={inputId} className="sr-only">
+          搜索文档、章节或关键词
+        </label>
+        <input
+          id={inputId}
+          ref={inputRef}
+          name="q"
+          type="search"
+          autoFocus
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowDown") {
+              event.preventDefault();
+              setCursor((value) => (results.length ? (value + 1) % results.length : 0));
+            } else if (event.key === "ArrowUp") {
+              event.preventDefault();
+              setCursor((value) =>
+                results.length ? (value - 1 + results.length) % results.length : 0,
+              );
+            } else if (event.key === "Enter" && results[cursor]) {
+              event.preventDefault();
+              void navigate(results[cursor]!.path);
+              dialogRef.current?.close();
+            }
+          }}
+          placeholder="搜索文档、章节或关键词"
+          className="h-12 w-full bg-transparent text-[15px] text-fg outline-none placeholder:text-fg-dim"
+        />
+        {query ? (
           <button
             type="button"
-            onClick={onClose}
-            className="rounded p-1 text-fg-dim transition-colors hover:bg-elevated hover:text-fg"
-            aria-label="关闭搜索"
+            onClick={() => {
+              setQuery("");
+              inputRef.current?.focus();
+            }}
+            className="rounded px-1.5 py-0.5 font-mono text-[11px] text-fg-dim transition-colors hover:bg-elevated hover:text-fg"
+            aria-label="清空搜索"
           >
-            <X className="size-4" />
+            清空
           </button>
-        </div>
-
-        <ul ref={listRef} className="max-h-[52vh] overflow-y-auto py-1.5">
-          {results.length === 0 ? (
-            <li className="px-4 py-8 text-center text-[14px] text-fg-dim">没有匹配的结果</li>
-          ) : (
-            results.map((entry, index) => {
-              const selected = index === cursor;
-              return (
-                <li key={entry.id}>
-                  <button
-                    type="button"
-                    onMouseEnter={() => setCursor(index)}
-                    onClick={() => {
-                      void navigate(entry.path);
-                      onClose();
-                    }}
-                    className={`flex w-full items-center justify-between gap-3 border-l-2 px-4 py-2.5 text-left transition-colors ${
-                      selected
-                        ? "border-accent bg-accent-soft"
-                        : "border-transparent hover:bg-elevated/50"
-                    }`}
-                  >
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[14px] font-medium text-fg">
-                        {entry.title}
-                      </span>
-                      <span className="mt-0.5 block truncate text-[12.5px] text-fg-dim">
-                        {entry.subtitle}
-                      </span>
-                    </span>
-                    <span className="flex shrink-0 items-center gap-2">
-                      <span className="rounded border border-line bg-elevated/70 px-1.5 py-0.5 font-mono text-[10px] text-fg-dim">
-                        {entry.category}
-                      </span>
-                      {selected ? (
-                        <CornerDownLeft className="size-3.5 text-accent" aria-hidden="true" />
-                      ) : null}
-                    </span>
-                  </button>
-                </li>
-              );
-            })
-          )}
-        </ul>
-
-        <div className="flex items-center justify-between border-t border-line bg-elevated/60 px-4 py-2 font-mono text-[11px] text-fg-dim">
-          <span>↑↓ 选择 · Enter 打开 · Esc 关闭</span>
-          <span>{results.length} 条结果</span>
-        </div>
+        ) : null}
+        <button
+          type="button"
+          onClick={() => dialogRef.current?.close()}
+          className="rounded p-1 text-fg-dim transition-colors hover:bg-elevated hover:text-fg"
+          aria-label="关闭搜索"
+        >
+          <X className="size-4" aria-hidden="true" />
+        </button>
       </div>
-    </div>
+
+      <ul ref={listRef} className="max-h-[52vh] overflow-y-auto py-1.5">
+        {results.length === 0 ? (
+          <li className="px-4 py-8 text-center text-[14px] text-fg-dim">没有匹配的结果</li>
+        ) : (
+          results.map((entry, index) => {
+            const selected = index === cursor;
+            return (
+              <li key={entry.id}>
+                <button
+                  type="button"
+                  onMouseEnter={() => setCursor(index)}
+                  onClick={() => {
+                    void navigate(entry.path);
+                    dialogRef.current?.close();
+                  }}
+                  className={`flex w-full items-center justify-between gap-3 border-l-2 px-4 py-2.5 text-left transition-colors ${
+                    selected
+                      ? "border-accent bg-accent-soft"
+                      : "border-transparent hover:bg-elevated/50"
+                  }`}
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[14px] font-medium text-fg">
+                      {entry.title}
+                    </span>
+                    <span className="mt-0.5 block truncate text-[12.5px] text-fg-dim">
+                      {entry.subtitle}
+                    </span>
+                  </span>
+                  <span className="flex shrink-0 items-center gap-2">
+                    <span className="rounded border border-line bg-elevated/70 px-1.5 py-0.5 font-mono text-[10px] text-fg-dim">
+                      {entry.category}
+                    </span>
+                    {selected ? (
+                      <CornerDownLeft className="size-3.5 text-accent" aria-hidden="true" />
+                    ) : null}
+                  </span>
+                </button>
+              </li>
+            );
+          })
+        )}
+      </ul>
+
+      <div className="flex items-center justify-between border-t border-line bg-elevated/60 px-4 py-2 font-mono text-[11px] text-fg-dim">
+        <span>↑↓ 选择 · Enter 打开 · Esc 关闭</span>
+        <span aria-live="polite">{results.length} 条结果</span>
+      </div>
+    </dialog>
   );
 }

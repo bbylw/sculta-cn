@@ -25,6 +25,9 @@ export default function App() {
       <SearchProvider>
         <ScrollManager />
         <div className="flex min-h-screen flex-col">
+          <a href="#main-content" className="skip-link visually-hidden">
+            跳到主要内容
+          </a>
           <Header />
           <div className="flex-1">
             <Routes>

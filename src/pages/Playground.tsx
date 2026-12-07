@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { CheckCircle2, ChevronRight, Download, Maximize2, Play, RotateCcw, X } from "lucide-react";
 import type {
@@ -77,6 +77,9 @@ export default function Playground() {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const preRef = useRef<HTMLPreElement>(null);
   const gutterRef = useRef<HTMLDivElement>(null);
+  const lightboxRef = useRef<HTMLDialogElement>(null);
+  const editorId = useId();
+  const lightboxTitleId = useId();
 
   // 加载 WASM 引擎并创建会话
   useEffect(() => {
@@ -156,14 +159,41 @@ export default function Playground() {
     return () => window.clearTimeout(timer);
   }, [code, evaluateScene, mode, status, view]);
 
-  // Esc 关闭放大灯箱
+  // 原生 <dialog> 放大灯箱：同步 showModal() 与 Safari light-dismiss 回退
   useEffect(() => {
-    if (!lightboxOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setLightboxOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    const dialog = lightboxRef.current;
+    if (!dialog) return;
+    if (lightboxOpen) {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      if (dialog.open) dialog.close();
+      return;
+    }
+
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const outside = (event: PointerEvent) => {
+        const rect = dialog.getBoundingClientRect();
+        return (
+          event.clientX < rect.left ||
+          event.clientX > rect.right ||
+          event.clientY < rect.top ||
+          event.clientY > rect.bottom
+        );
+      };
+      const onPointerDown = (event: PointerEvent) => {
+        pressedOutside = outside(event);
+      };
+      const onPointerUp = (event: PointerEvent) => {
+        if (pressedOutside && outside(event)) dialog.close();
+      };
+      dialog.addEventListener("pointerdown", onPointerDown);
+      dialog.addEventListener("pointerup", onPointerUp);
+      return () => {
+        dialog.removeEventListener("pointerdown", onPointerDown);
+        dialog.removeEventListener("pointerup", onPointerUp);
+      };
+    }
   }, [lightboxOpen]);
 
   const selectPreset = useCallback(
@@ -217,7 +247,11 @@ export default function Playground() {
   const hasRender = mode === "png" ? Boolean(pngUrl) : Boolean(svg);
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] px-4 pt-8 pb-16 sm:px-6 lg:px-8 lg:pt-10">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="mx-auto w-full max-w-[1440px] px-4 pt-8 pb-16 sm:px-6 lg:px-8 lg:pt-10"
+    >
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
         <div>
           <span className="inline-block rounded border border-line bg-panel px-2 py-0.5 font-mono text-[11px] tracking-wider text-accent uppercase">
@@ -313,7 +347,7 @@ export default function Playground() {
           </div>
 
           {/* 语法高亮叠加编辑器 */}
-          <div className="relative flex h-[430px] overflow-hidden bg-panel">
+          <div className="relative flex min-h-[430px] h-[430px] resize-y overflow-hidden bg-panel">
             <div
               ref={gutterRef}
               aria-hidden="true"
@@ -325,6 +359,9 @@ export default function Playground() {
             </div>
 
             <div className="relative min-w-0 flex-1 overflow-hidden">
+              <label htmlFor={editorId} className="sr-only">
+                Sculta-Pipe 脚本
+              </label>
               <pre
                 ref={preRef}
                 aria-hidden="true"
@@ -334,6 +371,8 @@ export default function Playground() {
                 <code dangerouslySetInnerHTML={{ __html: highlightedHtml }} />
               </pre>
               <textarea
+                id={editorId}
+                name="sculta-code"
                 ref={textareaRef}
                 value={code}
                 onChange={(event) => setCode(event.target.value)}
@@ -356,7 +395,6 @@ export default function Playground() {
                 }}
                 spellCheck={false}
                 wrap="off"
-                aria-label="Sculta-Pipe 脚本"
                 className="relative z-10 block h-full w-full resize-none overflow-auto bg-transparent p-3 font-mono text-[13px] leading-[1.7] whitespace-pre text-transparent caret-fg outline-none selection:bg-accent/25"
                 style={{ tabSize: 2 }}
               />
@@ -453,6 +491,8 @@ export default function Playground() {
                   <img
                     src={pngUrl}
                     alt="Sculta 渲染结果"
+                    width={768}
+                    height={768}
                     className="block max-h-[520px] w-auto max-w-full object-contain"
                   />
                 ) : (
@@ -482,11 +522,13 @@ export default function Playground() {
               )}
             </div>
 
-            {error ? (
-              <pre className="max-h-40 overflow-auto border-t border-amber/30 bg-amber-soft px-4 py-3 font-mono text-[12px] leading-relaxed text-amber">
-                {error}
-              </pre>
-            ) : null}
+            <div aria-live="polite">
+              {error ? (
+                <pre className="max-h-40 overflow-auto border-t border-amber/30 bg-amber-soft px-4 py-3 font-mono text-[12px] leading-relaxed text-amber">
+                  {error}
+                </pre>
+              ) : null}
+            </div>
 
             <div className="flex flex-wrap items-center gap-2 border-t border-line bg-elevated/40 px-3 py-2">
               <span className="font-mono text-[11px] text-fg-dim">导出</span>
@@ -561,25 +603,46 @@ export default function Playground() {
             {parts.length === 0 ? (
               <p className="px-4 py-4 text-[13px] text-fg-dim">还没有零件。</p>
             ) : (
-              <div className="table-wrap rounded-none border-0">
+              <div
+                className="table-wrap rounded-none border-0"
+                tabIndex={0}
+                role="region"
+                aria-label="不变量表"
+              >
                 <table>
                   <thead>
                     <tr>
-                      <th>零件</th>
-                      <th className="num">顶点</th>
-                      <th className="num">面</th>
-                      <th className="num">三角面</th>
-                      <th>水密</th>
-                      <th className="num">非流形边</th>
-                      <th className="num">亏格 g</th>
-                      <th className="num">体积</th>
-                      <th className="num">尺寸</th>
+                      <th scope="col">零件</th>
+                      <th scope="col" className="num">
+                        顶点
+                      </th>
+                      <th scope="col" className="num">
+                        面
+                      </th>
+                      <th scope="col" className="num">
+                        三角面
+                      </th>
+                      <th scope="col">水密</th>
+                      <th scope="col" className="num">
+                        非流形边
+                      </th>
+                      <th scope="col" className="num">
+                        亏格 g
+                      </th>
+                      <th scope="col" className="num">
+                        体积
+                      </th>
+                      <th scope="col" className="num">
+                        尺寸
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
                     {parts.map(([name, info]) => (
                       <tr key={name}>
-                        <td className="font-mono text-[12.5px] font-medium">{name}</td>
+                        <th scope="row" className="font-mono text-[12.5px] font-medium">
+                          {name}
+                        </th>
                         <td className="num">{info.verts}</td>
                         <td className="num">{info.faces}</td>
                         <td className="num">{info.tris}</td>
@@ -661,7 +724,7 @@ export default function Playground() {
       </div>
 
       {/* 语言参考 */}
-      <details className="group mt-8 overflow-hidden rounded-xl border border-line bg-panel">
+      <details className="smooth-details group mt-8 overflow-hidden rounded-xl border border-line bg-panel">
         <summary className="flex cursor-pointer items-center gap-2 px-4 py-3 font-mono text-[12px] text-fg-muted transition-colors hover:bg-elevated/50 hover:text-fg">
           <ChevronRight
             className="size-3.5 text-fg-dim transition-transform group-open:rotate-90"
@@ -674,31 +737,28 @@ export default function Playground() {
         </div>
       </details>
 
-      {/* 放大灯箱 */}
-      {lightboxOpen && hasRender ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setLightboxOpen(false);
-          }}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="放大查看渲染结果"
-            className="dialog-enter flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-line-strong bg-panel shadow-2xl"
-          >
+      {/* 原生顶层放大灯箱 */}
+      <dialog
+        ref={lightboxRef}
+        aria-labelledby={lightboxTitleId}
+        onClose={() => setLightboxOpen(false)}
+        {...({ closedby: "any" } as Record<string, string>)}
+        className="native-modal w-[min(64rem,calc(100vw-2rem))] max-h-[92vh] overflow-hidden rounded-2xl border border-line-strong bg-panel shadow-2xl"
+      >
+        {hasRender ? (
+          <div className="flex max-h-[92vh] flex-col">
             <div className="flex items-center justify-between border-b border-line bg-elevated/60 px-4 py-2.5">
-              <span className="font-mono text-[12px] text-fg-muted">
+              <h1 id={lightboxTitleId} className="font-mono text-[12px] font-medium text-fg-muted">
                 {activePreset.title} · {mode === "png" ? `PNG (${view})` : "SVG 蓝图"}
-              </span>
+              </h1>
               <button
                 type="button"
-                onClick={() => setLightboxOpen(false)}
+                autoFocus
+                onClick={() => lightboxRef.current?.close()}
                 className="rounded p-1 text-fg-dim transition-colors hover:bg-elevated hover:text-fg"
                 aria-label="关闭放大视图"
               >
-                <X className="size-4" />
+                <X className="size-4" aria-hidden="true" />
               </button>
             </div>
             <div
@@ -712,6 +772,8 @@ export default function Playground() {
                 <img
                   src={pngUrl}
                   alt="Sculta 放大渲染结果"
+                  width={768}
+                  height={768}
                   className="max-h-[78vh] w-auto max-w-full object-contain"
                 />
               ) : svg ? (
@@ -724,8 +786,8 @@ export default function Playground() {
               ) : null}
             </div>
           </div>
-        </div>
-      ) : null}
-    </div>
+        ) : null}
+      </dialog>
+    </main>
   );
 }

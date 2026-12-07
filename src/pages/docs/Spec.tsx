@@ -40,20 +40,20 @@ export default function Spec() {
       </ul>
 
       <p>按需获取的专题（topic）：</p>
-      <div className="table-wrap my-4">
+      <div className="table-wrap my-4" tabIndex={0} role="region" aria-label="按需获取的专题">
         <table>
           <thead>
             <tr>
-              <th>专题</th>
-              <th>包含</th>
+              <th scope="col">专题</th>
+              <th scope="col">包含</th>
             </tr>
           </thead>
           <tbody>
             {TOPICS.map((topic) => (
               <tr key={topic.id}>
-                <td>
+                <th scope="row">
                   <code className="font-mono text-[12.5px]">{topic.label}</code>
-                </td>
+                </th>
                 <td>{topic.note}</td>
               </tr>
             ))}

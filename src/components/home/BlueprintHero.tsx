@@ -56,7 +56,7 @@ export function BlueprintHero() {
   const progressPct = ((index + 1) / PIPELINE.steps.length) * 100;
 
   return (
-    <section id="overview" className="relative -mt-15 overflow-hidden pt-15">
+    <section id="overview" tabIndex={-1} className="relative -mt-15 overflow-hidden pt-15">
       {/* 大气工程底纹与光晕（无缝延伸至 y = 0） */}
       <div
         className="atelier-glow pointer-events-none absolute inset-x-0 top-0 h-[620px]"
@@ -87,6 +87,10 @@ export function BlueprintHero() {
           <img
             src="/renders/hex-nut-iso.png"
             alt=""
+            width={1024}
+            height={1024}
+            decoding="async"
+            fetchPriority="low"
             className="size-full object-contain opacity-90"
           />
         </div>
@@ -96,7 +100,15 @@ export function BlueprintHero() {
         aria-hidden="true"
       >
         <div className="studio-stage-png flex size-full items-center justify-center p-3">
-          <img src="/renders/gear-iso.png" alt="" className="size-full object-contain opacity-90" />
+          <img
+            src="/renders/gear-iso.png"
+            alt=""
+            width={1024}
+            height={1024}
+            decoding="async"
+            fetchPriority="low"
+            className="size-full object-contain opacity-90"
+          />
         </div>
       </div>
 
@@ -236,6 +248,9 @@ export function BlueprintHero() {
                     : `/renders/pipe-${step.id}-iso.png`
                 }
                 alt={`Sculta 生成的${renderMode === "svg" ? "工程蓝图" : "等轴测棚拍渲染"}：${step.label}`}
+                width={renderMode === "svg" ? 1200 : 768}
+                height={renderMode === "svg" ? 900 : 768}
+                fetchPriority="high"
                 className={
                   renderMode === "svg"
                     ? "cyanotype-target block w-full max-w-[700px] rounded"

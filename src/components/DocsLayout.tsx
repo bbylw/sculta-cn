@@ -41,7 +41,7 @@ export function DocsLayout({ route, children }: { route: DocRoute; children: Rea
           </div>
         </aside>
 
-        <main className="min-w-0">
+        <main id="main-content" tabIndex={-1} className="min-w-0">
           <PageHeader route={route} />
           <div className="doc">{children}</div>
           <PrevNext route={route} />

@@ -34,18 +34,18 @@ export default function DocsIndex() {
         </a>
         。按目标挑选入口：
       </p>
-      <div className="table-wrap my-4">
+      <div className="table-wrap my-4" tabIndex={0} role="region" aria-label="上游文档中心指南">
         <table>
           <thead>
             <tr>
-              <th>目标</th>
-              <th>指南</th>
+              <th scope="col">目标</th>
+              <th scope="col">指南</th>
             </tr>
           </thead>
           <tbody>
             {UPSTREAM_GUIDES.map((row) => (
               <tr key={row.goal}>
-                <td>{row.goal}</td>
+                <th scope="row">{row.goal}</th>
                 <td>
                   {row.links.map((link, index) => (
                     <span key={link.path}>

@@ -7,7 +7,7 @@ export function NotFound() {
   useDocumentMeta(`页面不存在 · ${SITE.title}`, "找不到该页面。");
 
   return (
-    <div className="relative">
+    <main id="main-content" tabIndex={-1} className="relative">
       <div
         className="atelier-dots mask-fade-b pointer-events-none absolute inset-x-0 top-0 h-80"
         aria-hidden="true"
@@ -39,6 +39,6 @@ export function NotFound() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

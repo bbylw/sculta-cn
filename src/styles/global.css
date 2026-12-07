@@ -3,6 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  color-scheme: light dark;
   --bg: #f4f5f7;
   --panel: #ffffff;
   --elevated: #ebedf2;
@@ -24,10 +25,49 @@
   --amber-soft: rgba(179, 111, 18, 0.1);
   --grid: rgba(15, 23, 42, 0.045);
   --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 22px 48px -24px rgba(15, 23, 42, 0.18);
-  color-scheme: light;
+  --scrollbar-thumb: rgba(15, 23, 42, 0.38);
+  --scrollbar-track: transparent;
+  accent-color: var(--accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0c10;
+    --panel: #11151d;
+    --elevated: #171d29;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --fg: #f0f3f8;
+    --fg-muted: #98a4b8;
+    --fg-dim: #738096;
+    --accent: #ff6a3d;
+    --accent-hover: #ff825c;
+    --accent-ink: #160904;
+    --accent-soft: rgba(255, 106, 61, 0.14);
+    --cobalt: #60a5fa;
+    --cobalt-soft: rgba(96, 165, 250, 0.14);
+    --ok: #34d399;
+    --ok-soft: rgba(52, 211, 153, 0.13);
+    --blue: #60a5fa;
+    --amber: #f2b84b;
+    --amber-soft: rgba(242, 184, 75, 0.13);
+    --grid: rgba(255, 255, 255, 0.035);
+    --shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 28px 64px -28px rgba(0, 0, 0, 0.9);
+    --scrollbar-thumb: rgba(240, 243, 248, 0.36);
+  }
 }
 
 .dark {
+  color-scheme: dark;
   --bg: #0a0c10;
   --panel: #11151d;
   --elevated: #171d29;
@@ -49,7 +89,7 @@
   --amber-soft: rgba(242, 184, 75, 0.13);
   --grid: rgba(255, 255, 255, 0.035);
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 28px 64px -28px rgba(0, 0, 0, 0.9);
-  color-scheme: dark;
+  --scrollbar-thumb: rgba(240, 243, 248, 0.36);
 }
 
 @theme inline {
@@ -91,12 +131,13 @@
   body {
     background: var(--bg);
     color: var(--fg);
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.75;
     font-feature-settings: "cv02", "cv03", "cv04", "ss01";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
   }
 
   ::selection {
@@ -119,6 +160,12 @@
     line-height: 1.25;
   }
 
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
   code,
   pre,
   kbd {
@@ -126,7 +173,196 @@
   }
 }
 
+/* ── 原生顶层弹窗：滚轮隔离与 @starting-style 入场/退场 ─── */
+dialog.native-modal {
+  margin: auto;
+  padding: 0;
+  color: var(--fg);
+  background: var(--panel);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.2s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.native-modal {
+    transform: translateY(-6px) scale(0.985);
+  }
+}
+
+dialog.native-modal[open] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.native-modal[open] {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@starting-style {
+  dialog.native-modal[open] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    dialog.native-modal[open] {
+      transform: translateY(-6px) scale(0.985);
+    }
+  }
+}
+
+dialog.native-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.native-modal::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(0 0 0 / 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.native-modal[open]::backdrop {
+  background-color: rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(4px);
+}
+
+@starting-style {
+  dialog.native-modal[open]::backdrop {
+    background-color: rgb(0 0 0 / 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.native-modal,
+  dialog.native-modal::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
 @layer components {
+  /* ── 无障碍辅助 ─────────────────────────────────────────── */
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .skip-link:focus {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 60;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 0.55rem 0.95rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+  }
+
+  /* ── 状态感知吸顶顶栏 ───────────────────────────────────── */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    container-type: scroll-state;
+    container-name: site-header;
+  }
+
+  .site-header-bar {
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      backdrop-filter 0.2s ease;
+  }
+
+  @container site-header scroll-state(stuck: top) {
+    .site-header-bar {
+      border-bottom-color: var(--line);
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(18px);
+    }
+  }
+
+  .site-header.is-stuck .site-header-bar,
+  .site-header.menu-open .site-header-bar {
+    border-bottom-color: var(--line);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(18px);
+  }
+
+  /* ── 原生 CSS ScrollSpy ─────────────────────────────────── */
+  .scrollspy-nav,
+  .toc-nav {
+    scroll-target-group: auto;
+  }
+
+  .scrollspy-nav a:is(:target-current, .target-current) {
+    background: var(--accent-soft);
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .toc-nav a:is(:target-current, .target-current) {
+    border-left-color: var(--accent);
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  /* ── 原生 <details> 平滑手风琴 ──────────────────────────── */
+  details.smooth-details summary {
+    list-style: none;
+  }
+
+  details.smooth-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details.smooth-details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  details.smooth-details:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details.smooth-details::details-content {
+      transition-property: block-size, content-visibility, display;
+      transition-duration: 0.25s;
+      transition-timing-function: ease-in-out;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  /* ── 视口外区块延迟渲染 ─────────────────────────────────── */
+  .deferred-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 40rem;
+  }
+
   /* ── 工程图纸与工作室纹理 ───────────────────────────────── */
   .atelier-dots {
     background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
@@ -224,11 +460,12 @@
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
+    min-block-size: 2.375rem;
     border-radius: 10px;
     background: var(--accent);
     color: var(--accent-ink);
     padding: 0.6rem 1.2rem;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.25;
     transition:
@@ -251,12 +488,13 @@
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
+    min-block-size: 2.375rem;
     border-radius: 10px;
     border: 1px solid var(--line-strong);
     background: var(--panel);
     color: var(--fg);
     padding: 0.6rem 1.1rem;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.25;
     transition:
@@ -279,11 +517,12 @@
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
+    min-block-size: 2.375rem;
     border-radius: 10px;
     border: 1px solid transparent;
     color: var(--fg-muted);
     padding: 0.6rem 0.9rem;
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.25;
     transition:
       color 0.15s ease,
@@ -331,6 +570,8 @@
 
   .doc p {
     color: var(--fg-muted);
+    text-wrap: pretty;
+    overflow-wrap: break-word;
   }
 
   .doc strong {
@@ -383,18 +624,21 @@
     white-space: nowrap;
   }
 
-  /* ── 数据表 ─────────────────────────────────────────────── */
+  /* ── 数据表（吸顶表头 / 行头 + 容器上下文） ───────────────── */
   .table-wrap {
+    container-type: inline-size;
+    max-inline-size: 100%;
     border: 1px solid var(--line);
     border-radius: 12px;
-    overflow-x: auto;
+    overflow: auto;
     background: var(--panel);
   }
 
   .table-wrap table {
     width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.8125rem;
     line-height: 1.55;
   }
 
@@ -407,8 +651,11 @@
   }
 
   .table-wrap thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 500;
     letter-spacing: 0.05em;
     color: var(--fg-dim);
@@ -416,8 +663,16 @@
     white-space: nowrap;
   }
 
+  .table-wrap tbody th[scope="row"] {
+    position: sticky;
+    inset-inline-start: 0;
+    background: var(--panel);
+    font-weight: 500;
+    color: var(--fg);
+  }
+
   .table-wrap.dense table {
-    font-size: 12px;
+    font-size: 0.75rem;
   }
 
   .table-wrap.dense th,
@@ -425,12 +680,14 @@
     padding: 0.48rem 0.65rem;
   }
 
+  .table-wrap tbody tr:last-child th,
   .table-wrap tbody tr:last-child td {
     border-bottom: 0;
   }
 
-  .table-wrap tbody tr:hover {
-    background: color-mix(in srgb, var(--cobalt) 4%, transparent);
+  .table-wrap tbody tr:hover td,
+  .table-wrap tbody tr:hover th[scope="row"] {
+    background: color-mix(in srgb, var(--cobalt) 4%, var(--panel));
   }
 
   .table-wrap td.num,
@@ -459,7 +716,7 @@
     margin: 0;
     padding: 0.95rem 1.1rem;
     overflow-x: auto;
-    font-size: 12.5px;
+    font-size: 0.78125rem;
     line-height: 1.7;
     tab-size: 2;
   }
@@ -559,12 +816,6 @@
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--ok) 35%, transparent);
   }
 
-  /* ── 滚动条 ─────────────────────────────────────────────── */
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--line-strong) transparent;
-  }
-
   /* ── 细节 ───────────────────────────────────────────────── */
   .kbd {
     font-family: var(--font-mono);
@@ -585,7 +836,7 @@
     background: var(--panel);
     padding: 0.14rem 0.5rem;
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: 0.71875rem;
     line-height: 1.5;
     color: var(--fg-muted);
     transition:
@@ -665,21 +916,6 @@
     background: var(--ok);
   }
 
-  @keyframes dialog-enter {
-    from {
-      opacity: 0;
-      transform: translateY(-6px) scale(0.985);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-
-  .dialog-enter {
-    animation: dialog-enter 0.16s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
   @keyframes telemetry-pulse {
     0%,
     100% {
@@ -694,9 +930,16 @@
     animation: telemetry-pulse 2.2s ease-in-out infinite;
   }
 
+  @media (pointer: coarse) {
+    .btn-primary,
+    .btn-secondary,
+    .btn-ghost {
+      min-block-size: 2.75rem;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .bar-fill,
-    .dialog-enter,
     .telemetry-pulse,
     .bento-card {
       animation: none;

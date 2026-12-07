@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 type Props = {
   columns: string[];
   rows: string[][];
@@ -23,6 +25,8 @@ export function DataTable({
   dense = false,
   hint,
 }: Props) {
+  const captionId = useId();
+
   const cellClass = (index: number) =>
     [numeric.includes(index) ? "num" : "", emphasis.includes(index) ? "win" : ""]
       .filter(Boolean)
@@ -30,13 +34,27 @@ export function DataTable({
 
   return (
     <div className="my-4">
-      <div className={`table-wrap ${dense ? "dense" : ""}`}>
+      <div
+        className={`table-wrap ${dense ? "dense" : ""}`}
+        tabIndex={0}
+        role="region"
+        aria-labelledby={caption ? captionId : undefined}
+        aria-label={caption ? undefined : "数据表"}
+      >
         <table>
-          {caption ? <caption className="sr-only">{caption}</caption> : null}
+          {caption ? (
+            <caption id={captionId} className="sr-only">
+              {caption}
+            </caption>
+          ) : null}
           <thead>
             <tr>
               {columns.map((column, index) => (
-                <th key={column} className={numeric.includes(index) ? "num" : undefined}>
+                <th
+                  key={column}
+                  scope="col"
+                  className={numeric.includes(index) ? "num" : undefined}
+                >
                   {column}
                 </th>
               ))}
@@ -45,11 +63,17 @@ export function DataTable({
           <tbody>
             {rows.map((row, rowIndex) => (
               <tr key={rowIndex}>
-                {row.map((cell, index) => (
-                  <td key={index} className={cellClass(index) || undefined}>
-                    {cell}
-                  </td>
-                ))}
+                {row.map((cell, index) =>
+                  index === 0 ? (
+                    <th key={index} scope="row" className={cellClass(index) || undefined}>
+                      {cell}
+                    </th>
+                  ) : (
+                    <td key={index} className={cellClass(index) || undefined}>
+                      {cell}
+                    </td>
+                  ),
+                )}
               </tr>
             ))}
           </tbody>

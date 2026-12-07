@@ -63,7 +63,10 @@ export function Gallery() {
               <img
                 src={renderUrl(preset.id, view)}
                 alt={`${preset.title} · ${VIEWS.find((item) => item.id === view)?.label}`}
+                width={view === "svg" ? 1200 : 1024}
+                height={view === "svg" ? 900 : 1024}
                 loading="lazy"
+                decoding="async"
                 className={`block aspect-square w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.04] ${
                   view === "svg" ? "cyanotype-target" : ""
                 }`}

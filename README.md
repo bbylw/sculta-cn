@@ -1,5 +1,3 @@
-> **本仓库**是 Sculta 的中文文档站（vite-plus + pnpm）。以下内容是上游 [`wrong-nebula/sculta` README](https://github.com/wrong-nebula/sculta/blob/main/README.md) 的中文翻译；文中的文件链接与配图已改为指向上游仓库。
-
 # Sculta
 
 **原生 ~1.7 MB / WASM ~0.8 MB 的纯 Rust 无头 3D 多面体建模引擎，专为 AI 智能体打造 —— 提供 CLI、WASM 与 MCP 服务器。**

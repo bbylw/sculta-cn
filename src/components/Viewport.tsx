@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 /**
- * 渲染结果视口：把 Forma 自己渲染的 PNG / SVG 放进一个带元信息的画框里。
+ * 渲染结果视口：把 Sculta 自己渲染的 PNG / SVG 放进一个带元信息的画框里。
  */
 export function Viewport({
   src,

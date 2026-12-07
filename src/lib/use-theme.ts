@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 
 export type Theme = "light" | "dark";
 
-const KEY = "forma-cn-theme";
+const KEY = "sculta-cn-theme";
 
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() =>

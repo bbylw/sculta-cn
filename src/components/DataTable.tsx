@@ -1,7 +1,7 @@
 type Props = {
   columns: string[];
   rows: string[][];
-  /** 需要强调（Forma 一侧）的列索引。 */
+  /** 需要强调（Sculta 一侧）的列索引。 */
   emphasis?: number[];
   /** 右对齐并使用等宽数字的列索引。 */
   numeric?: number[];

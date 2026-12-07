@@ -18,14 +18,14 @@ const INDEX: Entry[] = [
   {
     id: "/",
     title: "首页",
-    subtitle: "Forma 中文站：概览、对比与快速开始",
+    subtitle: "Sculta 中文站：概览、对比与快速开始",
     path: "/",
-    haystack: "首页 home 概览 对比 快速开始 forma",
+    haystack: "首页 home 概览 对比 快速开始 sculta",
   },
   {
     id: "/playground",
     title: "在线试玩",
-    subtitle: "在浏览器里运行 Forma WASM 引擎：渲染、lint 与导出",
+    subtitle: "在浏览器里运行 Sculta WASM 引擎：渲染、lint 与导出",
     path: "/playground",
     haystack: "试玩 playground wasm 渲染 导出 lint blueprint 蓝图",
   },

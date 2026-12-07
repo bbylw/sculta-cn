@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
-import { loadForma } from "forma-3d/edge";
+import { loadSculta } from "sculta-3d/edge";
 
 const presets = JSON.parse(readFileSync("src/data/presets.json", "utf8"));
-const engine = await loadForma(readFileSync("node_modules/forma-3d/wasm/forma.wasm"));
+const engine = await loadSculta(readFileSync("node_modules/sculta-3d/wasm/sculta.wasm"));
 
 for (const p of presets) {
   const s = engine.createSession();

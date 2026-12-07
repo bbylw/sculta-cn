@@ -7,9 +7,9 @@ import { up } from "../../data/site";
 
 const ENGINES = [
   {
-    name: "Forma",
+    name: "Sculta",
     role: "几何与 CAD 导出",
-    href: "https://github.com/wrong-nebula/forma",
+    href: "https://github.com/wrong-nebula/sculta",
   },
   {
     name: "Hullyeah",
@@ -29,7 +29,7 @@ const ENGINES = [
   {
     name: "RootCause",
     role: "可选的世界生成",
-    href: "https://github.com/wrong-nebula/forma/blob/main/examples/goal-planner/README.md#rootcause-environments",
+    href: "https://github.com/wrong-nebula/sculta/blob/main/examples/goal-planner/README.md#rootcause-environments",
   },
 ];
 
@@ -37,7 +37,7 @@ export default function Agents() {
   return (
     <>
       <p>
-        Forma 面向 AI 智能体设计，可以通过 <strong>MCP</strong>、<strong>CLI</strong>、
+        Sculta 面向 AI 智能体设计，可以通过 <strong>MCP</strong>、<strong>CLI</strong>、
         <strong>Agent Skills</strong> 或 <strong>GBNF 受限解码</strong>直接接入。
       </p>
 
@@ -69,13 +69,13 @@ export default function Agents() {
 
       <h2 id="planner">跨引擎目标规划器</h2>
       <p>
-        用单个 Forma 生产者完成 CAD
+        用单个 Sculta 生产者完成 CAD
         导出，或者把它的网格直接交给渲染器。当目标需要时，条件化与动画也可用。目标规划器从请求的输出反向推导，选择生产者并复用共享的前置步骤；刚性装配只是其中一种可选配方。
       </p>
       <p>
         参考：
         <a
-          href="https://github.com/wrong-nebula/forma/blob/main/examples/goal-planner/README.md"
+          href="https://github.com/wrong-nebula/sculta/blob/main/examples/goal-planner/README.md"
           target="_blank"
           rel="noreferrer"
         >
@@ -107,7 +107,7 @@ export default function Agents() {
 
       <h2 id="mcp">MCP 服务器配置</h2>
       <p>
-        把 Forma 的 MCP 服务器（<code>forma-mcp</code> / <code>npx -p forma-3d forma-3d-mcp</code>
+        把 Sculta 的 MCP 服务器（<code>sculta-mcp</code> / <code>npx -p sculta-3d sculta-mcp</code>
         ）加入任意 MCP 客户端。它提供 4 个工具 —— <code>eval</code>、<code>inspect</code>、
         <code>tx</code>、<code>export</code> —— 合计 <strong>900 个 o200k token</strong>
         ，并支持融合的 <code>eval(out=[])</code>、批量 <code>export(paths=[])</code>、命名{" "}
@@ -119,12 +119,12 @@ export default function Agents() {
 
       <h2 id="cli">直接调用 CLI</h2>
       <p>也可以从任何能执行 shell 的 Agent 直接调用：</p>
-      <CodeBlock code={CLI_COMMANDS} lang="bash" title="forma CLI" />
+      <CodeBlock code={CLI_COMMANDS} lang="bash" title="sculta CLI" />
 
       <Callout variant="note" title="导出装配体">
         需要在一个 GLB 里保留两个命名零件时，见上游的{" "}
         <a
-          href="https://github.com/wrong-nebula/forma/blob/main/AGENTS.md#export-two-named-parts-in-one-glb"
+          href="https://github.com/wrong-nebula/sculta/blob/main/AGENTS.md#export-two-named-parts-in-one-glb"
           target="_blank"
           rel="noreferrer"
         >

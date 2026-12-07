@@ -203,9 +203,6 @@ importers:
       '@fontsource/ibm-plex-mono':
         specifier: ^5.3.1
         version: 5.3.1
-      forma-3d:
-        specifier: 0.4.6
-        version: 0.4.6
       lucide-react:
         specifier: ^1.88.0
         version: 1.88.0(@types/react@19.3.3)(react@19.3.1)
@@ -218,6 +215,9 @@ importers:
       react-router:
         specifier: ^8.5.3
         version: 8.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      sculta-3d:
+        specifier: 0.4.6
+        version: 0.4.6
       shiki:
         specifier: ^4.6.0
         version: 4.6.0
@@ -1191,11 +1191,6 @@ packages:
   flatted@3.6.1:
     resolution: {integrity: sha512-y+dSAAo8rcx1/R6Z3XbZkNN2bou7nx+EhemVqSpklBZdLCxJbtCG4WnuGXrDanpFht8umbN0+4BLlf8wtDoLhg==}
 
-  forma-3d@0.4.6:
-    resolution: {integrity: sha512-Acy+KBhai/0CluGkdrvMLyMxEhLE7CorwxZWxgSiqtnmDtGrJv/CkrVmAP963ilFcwGaRASODvcy5VZ/VjIoxw==}
-    engines: {node: '>=18.0.0'}
-    hasBin: true
-
   fsevents@2.3.3:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
@@ -1446,6 +1441,11 @@ packages:
 
   scheduler@0.28.0:
     resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
+
+  sculta-3d@0.4.6:
+    resolution: {integrity: sha512-RX7CRVzm3YJAaUkHTI7aRFLA+DwK/mBAJDiuO6fm9vUTT/U7Yosb4D7TSc0BLl2ytF/lDrQ+Mni5nTBeM0BETw==}
+    engines: {node: '>=18.0.0'}
+    hasBin: true
 
   shiki@4.6.0:
     resolution: {integrity: sha512-imjLsVHgPuWhvpU3P+zOekvMYqnel7QmKsFC4Sn0fCuAvaaalBsxwKEsrU8Ko5BdFnZA6Go/8a0RzahS634UgA==}
@@ -2224,8 +2224,6 @@ snapshots:
 
   flatted@3.6.1: {}
 
-  forma-3d@0.4.6: {}
-
   fsevents@2.3.3:
     optional: true
 
@@ -2462,6 +2460,8 @@ snapshots:
       regex-utilities: 2.3.0
 
   scheduler@0.28.0: {}
+
+  sculta-3d@0.4.6: {}
 
   shiki@4.6.0:
     dependencies:

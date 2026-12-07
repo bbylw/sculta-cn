@@ -54,11 +54,11 @@ export const DOC_ROUTES: DocRoute[] = [
     nav: "特性",
     title: "特性",
     description:
-      "Forma 的六项核心能力：语言、内核、约束与 lint、渲染、导入导出，以及可选的无头服务器。",
+      "Sculta 的六项核心能力：语言、内核、约束与 lint、渲染、导入导出，以及可选的无头服务器。",
     keywords: ["特性", "内核", "布尔", "流形", "渲染", "蓝图", "导出", "step", "3mf", "features"],
     toc: [
       { id: "overview", label: "能力一览" },
-      { id: "language", label: "声明式 Forma-Pipe 语言", depth: 3 },
+      { id: "language", label: "声明式 Sculta-Pipe 语言", depth: 3 },
       { id: "kernel", label: "纯 Rust 内核", depth: 3 },
       { id: "constraints", label: "空间约束与工艺 lint", depth: 3 },
       { id: "render", label: "零 GPU 渲染与蓝图", depth: 3 },
@@ -72,7 +72,7 @@ export const DOC_ROUTES: DocRoute[] = [
     group: "核心能力",
     nav: "AI 智能体接入",
     title: "面向 AI 智能体",
-    description: "通过 MCP、CLI、Agent Skills 或 GBNF 受限解码，把 Forma 直接接入任意编码 Agent。",
+    description: "通过 MCP、CLI、Agent Skills 或 GBNF 受限解码，把 Sculta 直接接入任意编码 Agent。",
     keywords: [
       "agent",
       "智能体",
@@ -97,13 +97,13 @@ export const DOC_ROUTES: DocRoute[] = [
   {
     path: "/docs/npm",
     group: "核心能力",
-    nav: "npm 包 forma-3d",
-    title: "npm 包 forma-3d",
+    nav: "npm 包 sculta-3d",
+    title: "npm 包 sculta-3d",
     description:
       "零依赖 WebAssembly 引擎：在 macOS、Linux、Windows 或 JavaScript / TypeScript 中直接安装或运行。",
     keywords: [
       "npm",
-      "forma-3d",
+      "sculta-3d",
       "wasm",
       "javascript",
       "typescript",
@@ -124,7 +124,7 @@ export const DOC_ROUTES: DocRoute[] = [
     group: "核心能力",
     nav: "运行环境与部署",
     title: "运行环境与部署",
-    description: "边缘、云、Agent VM 与离线沙箱：Forma 几乎可以在任何地方运行。",
+    description: "边缘、云、Agent VM 与离线沙箱：Sculta 几乎可以在任何地方运行。",
     keywords: [
       "部署",
       "edge",
@@ -135,7 +135,7 @@ export const DOC_ROUTES: DocRoute[] = [
       "sandbox",
       "chatgpt",
       "python",
-      "forma-server",
+      "sculta-server",
     ],
     toc: [
       { id: "matrix", label: "运行环境一览" },
@@ -148,11 +148,11 @@ export const DOC_ROUTES: DocRoute[] = [
     path: "/docs/spec",
     group: "参考与数据",
     nav: "语言速查",
-    title: "语言速查（forma spec）",
-    description: "由 forma spec 生成的原文语言参考：基本体、操作、查询与专题。",
+    title: "语言速查（sculta spec）",
+    description: "由 sculta spec 生成的原文语言参考：基本体、操作、查询与专题。",
     keywords: ["spec", "语言", "参考", "基本体", "操作", "prims", "ops", "gbnf", "dsl"],
     toc: [
-      { id: "output", label: "forma spec 输出" },
+      { id: "output", label: "sculta spec 输出" },
       { id: "usage", label: "怎么用" },
     ],
     component: lazy(() => import("./pages/docs/Spec")),
@@ -163,7 +163,7 @@ export const DOC_ROUTES: DocRoute[] = [
     nav: "基准测试",
     title: "基准测试",
     description:
-      "Forma 与原版无头 Blender 5.3（bpy）的正面对比：12 个模型、9 个实验室、144 次试验与 100 场景压力矩阵。",
+      "Sculta 与原版无头 Blender 5.3（bpy）的正面对比：12 个模型、9 个实验室、144 次试验与 100 场景压力矩阵。",
     keywords: ["基准", "benchmarks", "blender", "bpy", "token", "iou", "通过率", "性能"],
     toc: [
       { id: "cross-lab", label: "1. 跨实验室结果" },

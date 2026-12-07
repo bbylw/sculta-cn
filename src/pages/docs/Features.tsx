@@ -6,7 +6,7 @@ export default function Features() {
     <>
       <h2 id="overview">能力一览</h2>
       <p>
-        Forma 的能力可以归成六块：语言、内核、约束与
+        Sculta 的能力可以归成六块：语言、内核、约束与
         lint、渲染、导入导出，以及一个可选的无头服务器。
       </p>
       <ul className="my-4 grid gap-2 sm:grid-cols-2">

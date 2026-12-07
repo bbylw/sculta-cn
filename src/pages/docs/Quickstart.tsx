@@ -10,7 +10,7 @@ export default function Quickstart() {
   return (
     <>
       <p>
-        下面两种方式都会执行同一段 <code>Forma-Pipe</code> 脚本：导出 <code>flange.glb</code>、渲染{" "}
+        下面两种方式都会执行同一段 <code>Sculta-Pipe</code> 脚本：导出 <code>flange.glb</code>、渲染{" "}
         <code>flange.png</code>、绘制 <code>flange.svg</code> 蓝图，并附带一次截面查询。
       </p>
 
@@ -25,14 +25,14 @@ export default function Quickstart() {
       <h2 id="output">输出预览</h2>
       <p>
         内置的 4 视图棚拍渲染器不需要 GPU，约 2.8 ms 出一张 ~20–75 KB 的 PNG；
-        <code>forma draw</code> 则输出带尺寸标注的 1200×900 矢量 SVG 工程蓝图。
+        <code>sculta draw</code> 则输出带尺寸标注的 1200×900 矢量 SVG 工程蓝图。
       </p>
       <div className="my-4 grid gap-4 lg:grid-cols-2">
         <Viewport
           src={renderUrl("flange", "quad")}
-          alt="本站用 Forma 引擎渲染的法兰盘 4 视图"
+          alt="本站用 Sculta 引擎渲染的法兰盘 4 视图"
           meta="quad · 1024 px"
-          caption="本站构建时用 forma-3d（WASM）渲染的 4 视图结果。"
+          caption="本站构建时用 sculta-3d（WASM）渲染的 4 视图结果。"
         />
         <Viewport
           src="/upstream/quad-views.png"

@@ -319,7 +319,7 @@
     color: var(--shiki-dark);
   }
 
-  /* Forma-Pipe 自定义着色 */
+  /* Sculta-Pipe 自定义着色 */
   .tok-comment {
     color: var(--fg-dim);
     font-style: italic;

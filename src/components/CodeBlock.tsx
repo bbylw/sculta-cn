@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { highlightForma } from "../lib/forma-highlight";
+import { highlightSculta } from "../lib/sculta-highlight";
 import { CopyButton } from "./CopyButton";
 
-export type CodeLang = "forma" | "bash" | "js" | "ts" | "json" | "python" | "rust" | "text";
+export type CodeLang = "sculta" | "bash" | "js" | "ts" | "json" | "python" | "rust" | "text";
 
 const SHIKI_LANG: Record<CodeLang, string> = {
-  forma: "text",
+  sculta: "text",
   bash: "bash",
   js: "javascript",
   ts: "typescript",
@@ -16,7 +16,7 @@ const SHIKI_LANG: Record<CodeLang, string> = {
 };
 
 const LANG_LABEL: Record<CodeLang, string> = {
-  forma: "Forma-Pipe",
+  sculta: "Sculta-Pipe",
   bash: "bash",
   js: "js",
   ts: "ts",
@@ -43,12 +43,12 @@ export function CodeBlock({
   className?: string;
 }) {
   const [html, setHtml] = useState<string | null>(() =>
-    lang === "forma" ? highlightForma(code) : null,
+    lang === "sculta" ? highlightSculta(code) : null,
   );
 
   useEffect(() => {
-    if (lang === "forma") {
-      setHtml(highlightForma(code));
+    if (lang === "sculta") {
+      setHtml(highlightSculta(code));
       return;
     }
     let alive = true;

@@ -1,6 +1,6 @@
 export const ENVIRONMENTS = {
   intro:
-    "因为 wasm/forma.wasm 是一个 ~0.8 MB 的零导入 WebAssembly 模块（零 WASI、零顶层 node:* 导入），而静态 Linux 构建是 ~1.3 MB 的 LTO musl 二进制（无 GPU、~6–14 MB 内存），所以 Forma 几乎可以在任何地方运行：",
+    "因为 wasm/sculta.wasm 是一个 ~0.8 MB 的零导入 WebAssembly 模块（零 WASI、零顶层 node:* 导入），而静态 Linux 构建是 ~1.3 MB 的 LTO musl 二进制（无 GPU、~6–14 MB 内存），所以 Sculta 几乎可以在任何地方运行：",
   columns: ["环境", "供应商 / 运行时", "运行方式"],
   numeric: [],
   emphasis: [],
@@ -8,37 +8,40 @@ export const ENVIRONMENTS = {
     [
       "边缘与浏览器",
       "Cloudflare Workers、Vercel Edge、Netlify Edge、Deno Deploy、Supabase Edge Functions、Fastly Compute、Chrome / Safari / Firefox",
-      "Cloudflare Workers 上零样板（workerd 自动导入 forma.wasm）；其余环境使用 forma-3d/edge + forma-3d/forma.wasm（或 fetch()）",
+      "Cloudflare Workers 上零样板（workerd 自动导入 sculta.wasm）；其余环境使用 sculta-3d/edge + sculta-3d/sculta.wasm（或 fetch()）",
     ],
     [
       "Serverless 与容器",
       "AWS Lambda（x86_64 与 Graviton aarch64）、ECS / Fargate、App Runner、Cloudflare Containers、Google Cloud Run、Fly.io、Azure、Railway、Render",
-      "Node 运行时上 npm install forma-3d、静态 musl 二进制，或 < 5 MB 的 FROM scratch Dockerfile（forma-server）",
+      "Node 运行时上 npm install sculta-3d、静态 musl 二进制，或 < 5 MB 的 FROM scratch Dockerfile（sculta-server）",
     ],
     [
       "Agent VM 与 Notebook",
       "boat.dev、Modal、E2B、Daytona、Google Colab、Kaggle、Codespaces、Gitpod",
-      "npx -y forma-3d、cargo build --release，或静态 Linux 二进制",
+      "npx -y sculta-3d、cargo build --release，或静态 Linux 二进制",
     ],
     [
       "无网络沙箱",
       "ChatGPT VM（Code Interpreter / 自定义 GPT）、隔离网络的 AWS Lambda 与容器",
-      "从 GitHub Releases 上传 forma-sandbox-linux-x86_64.zip（静态 forma + 零依赖 sandbox/forma.py + SKILL.md）",
+      "从 GitHub Releases 上传 sculta-sandbox-linux-x86_64.zip（静态 sculta + 零依赖 sandbox/sculta.py + SKILL.md）",
     ],
   ],
 };
 
 /** README 中列出的 CLI 速查。 */
 export const CLI_QUICK = [
-  { cmd: "forma spec", note: "~485 token 的语言参考" },
+  { cmd: "sculta spec", note: "~485 token 的语言参考" },
   {
-    cmd: "forma eval --strict --critique --out out.glb script.forma",
+    cmd: "sculta eval --strict --critique --out out.glb script.sculta",
     note: "事务性求值 + 0 token 干净评述",
   },
-  { cmd: "forma inspect part.stl", note: "不变量 + 编译后的 CAD 事实（平面、孔、壁厚）" },
-  { cmd: "forma lint --json script.forma", note: "Layer A 几何 lint + 接触图" },
-  { cmd: "forma render --out preview.png script.forma", note: "4 视图棚拍 PNG（~2.8 ms，零 GPU）" },
-  { cmd: "forma draw --out blueprint.svg script.forma", note: "带尺寸标注的矢量工程蓝图" },
+  { cmd: "sculta inspect part.stl", note: "不变量 + 编译后的 CAD 事实（平面、孔、壁厚）" },
+  { cmd: "sculta lint --json script.sculta", note: "Layer A 几何 lint + 接触图" },
+  {
+    cmd: "sculta render --out preview.png script.sculta",
+    note: "4 视图棚拍 PNG（~2.8 ms，零 GPU）",
+  },
+  { cmd: "sculta draw --out blueprint.svg script.sculta", note: "带尺寸标注的矢量工程蓝图" },
 ];
 
 /** 面向 Agent 的入口文件。 */
@@ -51,7 +54,7 @@ export const AGENT_ENTRY_POINTS = [
   {
     label: "LLM Agent Skill",
     path: "SKILL.md",
-    note: "可直接挂载的 Agent 技能，含 5 个已冒烟测试的 Forma-Pipe 配方",
+    note: "可直接挂载的 Agent 技能，含 5 个已冒烟测试的 Sculta-Pipe 配方",
   },
   { label: "机器可读索引", path: "llms.txt", note: "自包含的语言速查与仓库索引" },
   {
@@ -67,8 +70,8 @@ export const AGENT_ENTRY_POINTS = [
   },
   {
     label: "受限解码语法",
-    path: "grammar/forma_pipe.gbnf",
-    note: "用于本地 LLM 受限解码的正式 GBNF 语法（forma spec --gbnf）",
+    path: "grammar/sculta_pipe.gbnf",
+    note: "用于本地 LLM 受限解码的正式 GBNF 语法（sculta spec --gbnf）",
   },
 ];
 
@@ -88,16 +91,16 @@ export const UPSTREAM_GUIDES: { goal: string; links: { label: string; path: stri
     ],
   },
   {
-    goal: "在 Node.js、Cloudflare Workers、Edge 或浏览器中嵌入 forma-3d",
+    goal: "在 Node.js、Cloudflare Workers、Edge 或浏览器中嵌入 sculta-3d",
     links: [
-      { label: "如何在 JS、Edge 与浏览器中嵌入 forma-3d", path: "docs/how-to/embed-wasm-js.md" },
+      { label: "如何在 JS、Edge 与浏览器中嵌入 sculta-3d", path: "docs/how-to/embed-wasm-js.md" },
     ],
   },
   {
-    goal: "部署 forma-server、Docker、AWS Lambda 或离线沙箱",
+    goal: "部署 sculta-server、Docker、AWS Lambda 或离线沙箱",
     links: [
       {
-        label: "如何部署 Forma（HTTP、Docker、云与沙箱）",
+        label: "如何部署 Sculta（HTTP、Docker、云与沙箱）",
         path: "docs/how-to/deploy-http-server.md",
       },
     ],
@@ -110,10 +113,10 @@ export const UPSTREAM_GUIDES: { goal: string; links: { label: string; path: stri
   },
   {
     goal: "CLI 参数、退出码，以及原生与 WASM 的一致性",
-    links: [{ label: "参考：CLI（forma 与 forma-3d）", path: "docs/reference/cli.md" }],
+    links: [{ label: "参考：CLI（sculta 与 sculta-3d）", path: "docs/reference/cli.md" }],
   },
   {
-    goal: "Forma-Pipe、Forma-DSL、单位与格式矩阵",
+    goal: "Sculta-Pipe、Sculta-DSL、单位与格式矩阵",
     links: [{ label: "参考：语言、单位与格式", path: "docs/reference/language-and-formats.md" }],
   },
   {
@@ -123,7 +126,7 @@ export const UPSTREAM_GUIDES: { goal: string; links: { label: string; path: stri
   {
     goal: "设计动机、6 crate 工作区与事务性内核",
     links: [
-      { label: "Forma 为何存在", path: "docs/explanation/why-forma.md" },
+      { label: "Sculta 为何存在", path: "docs/explanation/why-sculta.md" },
       { label: "架构", path: "docs/explanation/architecture.md" },
     ],
   },
@@ -144,6 +147,6 @@ export const CONTRIBUTING = [
   {
     label: "蓝图与 RFC",
     path: "contribute/README.md",
-    note: "forma-print（3D 打印 DFM 与多色 .3mf）、forma-ue（UE5 / OpenUSD）、craftsmanship 与 retopo 的详细规格。",
+    note: "sculta-print（3D 打印 DFM 与多色 .3mf）、sculta-ue（UE5 / OpenUSD）、craftsmanship 与 retopo 的详细规格。",
   },
 ];

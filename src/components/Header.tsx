@@ -52,9 +52,9 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-3 px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2.5" aria-label="Forma 中文站首页">
+        <Link to="/" className="flex items-center gap-2.5" aria-label="Sculta 中文站首页">
           <Mark />
-          <span className="font-mono text-[15px] font-semibold tracking-[0.06em]">FORMA</span>
+          <span className="font-mono text-[15px] font-semibold tracking-[0.06em]">SCULTA</span>
           <span className="hidden rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-fg-dim sm:inline">
             中文站
           </span>

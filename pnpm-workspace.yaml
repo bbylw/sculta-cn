@@ -2,6 +2,6 @@ catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
   vite-plus: 1.9.0
 minimumReleaseAgeExclude:
-  - forma-3d@0.4.6
+  - sculta-3d@0.4.6
 overrides:
   vite@*: "catalog:"

@@ -6,10 +6,10 @@ export const HERO_STATS = [
   { value: "900", label: "MCP 工具 schema token", note: "4 个工具" },
 ] as const;
 
-/** Forma 与原版无头 Blender 5.3 的正面对比。 */
+/** Sculta 与原版无头 Blender 5.3 的正面对比。 */
 export const COMPARISON = {
   caption: "同一组精确尺寸任务上的正面对比",
-  columns: ["指标", "原版无头 Blender 5.3（bpy）", "Forma", "提升"],
+  columns: ["指标", "原版无头 Blender 5.3（bpy）", "Sculta", "提升"],
   emphasis: [2, 3],
   rows: [
     [

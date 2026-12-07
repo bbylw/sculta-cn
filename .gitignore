@@ -16,7 +16,7 @@ dist-ssr
 .upstream
 
 # 由 scripts/prepare-assets.mjs 生成（predev / prebuild 会自动重建）
-public/forma.wasm
+public/sculta.wasm
 public/renders
 src/generated
 

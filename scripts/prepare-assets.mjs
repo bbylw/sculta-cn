@@ -1,28 +1,28 @@
 /**
- * 资源准备：把 forma-3d 的 WASM 拷到 public/，用真实引擎预渲染示例图，
- * 并导出 `forma spec` 语言参考，供文档页与试玩页使用。
+ * 资源准备：把 sculta-3d 的 WASM 拷到 public/，用真实引擎预渲染示例图，
+ * 并导出 `sculta spec` 语言参考，供文档页与试玩页使用。
  *
  * 运行：node scripts/prepare-assets.mjs
  */
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadForma } from "forma-3d/edge";
+import { loadSculta } from "sculta-3d/edge";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const p = (...parts) => resolve(root, ...parts);
 
-const wasmSrc = p("node_modules/forma-3d/wasm/forma.wasm");
-const pkg = JSON.parse(readFileSync(p("node_modules/forma-3d/package.json"), "utf8"));
+const wasmSrc = p("node_modules/sculta-3d/wasm/sculta.wasm");
+const pkg = JSON.parse(readFileSync(p("node_modules/sculta-3d/package.json"), "utf8"));
 const presets = JSON.parse(readFileSync(p("src/data/presets.json"), "utf8"));
 
 mkdirSync(p("public/renders"), { recursive: true });
 mkdirSync(p("src/generated"), { recursive: true });
 
 // 1) WASM 引擎（试玩页在浏览器里直接加载）
-copyFileSync(wasmSrc, p("public/forma.wasm"));
+copyFileSync(wasmSrc, p("public/sculta.wasm"));
 
-const engine = await loadForma(readFileSync(wasmSrc));
+const engine = await loadSculta(readFileSync(wasmSrc));
 
 // 2) 预渲染示例：4 视图 PNG + 等轴测 PNG + 1200×900 SVG 蓝图
 const failed = [];
@@ -48,11 +48,11 @@ for (const preset of presets) {
   }
 }
 
-// 3) 语言参考（`forma spec` 原文输出）
+// 3) 语言参考（`sculta spec` 原文输出）
 const spec = engine.spec();
 writeFileSync(
-  p("src/generated/forma-spec.ts"),
-  `// 由 scripts/prepare-assets.mjs 生成，请勿手改。\n// 来源：\`forma spec\`（forma-3d ${pkg.version}）\n\nexport const FORMA_NPM_VERSION = ${JSON.stringify(pkg.version)};\n\nexport const FORMA_SPEC = ${JSON.stringify(spec)};\n`,
+  p("src/generated/sculta-spec.ts"),
+  `// 由 scripts/prepare-assets.mjs 生成，请勿手改。\n// 来源：\`sculta spec\`（sculta-3d ${pkg.version}）\n\nexport const SCULTA_NPM_VERSION = ${JSON.stringify(pkg.version)};\n\nexport const SCULTA_SPEC = ${JSON.stringify(spec)};\n`,
 );
 
 if (failed.length > 0) {
@@ -61,5 +61,5 @@ if (failed.length > 0) {
 }
 
 console.log(
-  `资源就绪：public/forma.wasm · public/renders/* · src/generated/forma-spec.ts（forma-3d ${pkg.version}）`,
+  `资源就绪：public/sculta.wasm · public/renders/* · src/generated/sculta-spec.ts（sculta-3d ${pkg.version}）`,
 );

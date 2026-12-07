@@ -58,7 +58,7 @@ function HeroShowcase() {
       <div className="grid-surface-fine bg-[#e9e9e9]">
         <img
           src={renderUrl("flange", view)}
-          alt="Forma 渲染的法兰盘示例"
+          alt="Sculta 渲染的法兰盘示例"
           className="block aspect-square w-full object-contain"
         />
       </div>
@@ -66,8 +66,8 @@ function HeroShowcase() {
       {flange ? (
         <CodeBlock
           code={flange.code}
-          lang="forma"
-          title="flange.forma · 5 行"
+          lang="sculta"
+          title="flange.sculta · 5 行"
           className="rounded-none border-x-0 border-b-0"
         />
       ) : null}
@@ -108,10 +108,10 @@ function Hero() {
           </h1>
 
           <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-fg-muted">
-            原生 ~1.7 MB / WASM ~0.8 MB 的纯 Rust 引擎。Forma 用单个二进制取代了 AI 智能体在无头
+            原生 ~1.7 MB / WASM ~0.8 MB 的纯 Rust 引擎。Sculta 用单个二进制取代了 AI 智能体在无头
             Blender 里的 3D 网格建模、布尔运算与棚拍预览工作流 —— 换来紧凑的声明式管道语言{" "}
             <code className="rounded border border-line bg-elevated px-1.5 py-0.5 text-[13px] text-fg">
-              Forma-Pipe
+              Sculta-Pipe
             </code>
             、语义化边 / 面选择器、默认严格的流形 CSG 布尔、事务性快照，以及内置的零 GPU
             棚拍渲染器。
@@ -287,7 +287,7 @@ function Quickstart() {
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:items-start">
         <Viewport
           src={renderUrl("flange", "quad")}
-          alt="Forma 内置的 4 视图棚拍渲染"
+          alt="Sculta 内置的 4 视图棚拍渲染"
           meta="quad · 1024 px"
           caption="内置的纯 Rust 4 视图棚拍渲染：无需 GPU，约 2.8 ms 出一张 ~20–75 KB 的 PNG。"
         />
@@ -295,7 +295,7 @@ function Quickstart() {
           <h3 className="mb-3 text-[15px] font-semibold">
             或者从任何能执行 shell 的 Agent 直接调用
           </h3>
-          <CodeBlock code={CLI_COMMANDS} lang="bash" title="forma CLI" />
+          <CodeBlock code={CLI_COMMANDS} lang="bash" title="sculta CLI" />
           <ul className="mt-4 space-y-2 text-[13px] text-fg-muted">
             {CLI_QUICK.map((item) => (
               <li key={item.cmd} className="flex flex-wrap gap-x-2">
@@ -317,7 +317,7 @@ function Agents() {
       id="agents"
       eyebrow="AI 智能体"
       title="为 Agent 而生：MCP、CLI、Skills 与 GBNF"
-      description="Forma 面向 AI 智能体设计，可通过 MCP、CLI、Agent Skills 或 GBNF 受限解码直接接入。"
+      description="Sculta 面向 AI 智能体设计，可通过 MCP、CLI、Agent Skills 或 GBNF 受限解码直接接入。"
     >
       <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
         <div className="space-y-4">
@@ -340,7 +340,7 @@ function Agents() {
               { label: "LLM Agent Skill", path: "SKILL.md" },
               { label: "机器可读索引", path: "llms.txt" },
               { label: "完整 Agent 集成指南", path: "AGENTS.md" },
-              { label: "受限解码语法（forma spec --gbnf）", path: "grammar/forma_pipe.gbnf" },
+              { label: "受限解码语法（sculta spec --gbnf）", path: "grammar/sculta_pipe.gbnf" },
             ].map((item) => (
               <li key={item.path}>
                 <a
@@ -416,7 +416,7 @@ function Gallery() {
     <Section
       id="gallery"
       eyebrow="示例"
-      title="全部由 Forma 自己渲染"
+      title="全部由 Sculta 自己渲染"
       description="下面每个零件都由本站的 WASM 引擎在构建时渲染，点击即可在试玩页里改代码。"
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -458,7 +458,7 @@ function Benchmarks() {
       id="benchmarks"
       eyebrow="基准测试"
       title="12 个模型、9 个实验室、144 次试验"
-      description="所有模型都在原版无头 Blender 5.3.0（bpy）与 Forma 之间做正面对比，并用 trimesh + scipy 独立验证。"
+      description="所有模型都在原版无头 Blender 5.3.0（bpy）与 Sculta 之间做正面对比，并用 trimesh + scipy 独立验证。"
     >
       <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {BENCH_HIGHLIGHTS.map((item) => (
@@ -512,7 +512,7 @@ function Closing() {
       <div className="mx-auto flex max-w-[1440px] flex-col items-start gap-6 px-4 py-16 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
         <div>
           <h2 className="text-[26px] font-semibold tracking-tight sm:text-[30px]">
-            用 5 行 Forma-Pipe 换一个水密零件
+            用 5 行 Sculta-Pipe 换一个水密零件
           </h2>
           <p className="mt-2 max-w-2xl text-[15px] text-fg-muted">
             不需要 953 MB 的桌面技术栈，也不需要脆弱的 bpy 脚本。安装、渲染、导出、lint，一次到位。
@@ -537,7 +537,7 @@ function Closing() {
             rel="noreferrer"
             className="rounded-lg border border-line px-5 py-2.5 text-[14px] text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
           >
-            npm · forma-3d
+            npm · sculta-3d
           </a>
         </div>
       </div>
@@ -547,8 +547,8 @@ function Closing() {
 
 export function Home() {
   useDocumentMeta(
-    "Forma 中文站 — 为 AI 智能体打造的无头 3D 多面体建模引擎",
-    "原生 ~1.7 MB / WASM ~0.8 MB 的纯 Rust 无头 3D 多面体建模引擎，专为 AI 智能体打造：声明式 Forma-Pipe 语言、严格流形 CSG 布尔、零 GPU 棚拍渲染与 MCP 服务器。",
+    "Sculta 中文站 — 为 AI 智能体打造的无头 3D 多面体建模引擎",
+    "原生 ~1.7 MB / WASM ~0.8 MB 的纯 Rust 无头 3D 多面体建模引擎，专为 AI 智能体打造：声明式 Sculta-Pipe 语言、严格流形 CSG 布尔、零 GPU 棚拍渲染与 MCP 服务器。",
   );
 
   return (

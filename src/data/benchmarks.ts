@@ -3,7 +3,7 @@ export type BenchTable = {
   title: string;
   intro?: string;
   columns: string[];
-  /** 需要强调（Forma 一侧）的列索引。 */
+  /** 需要强调（Sculta 一侧）的列索引。 */
   emphasis: number[];
   /** 右对齐并使用等宽数字的列索引。 */
   numeric: number[];
@@ -12,7 +12,7 @@ export type BenchTable = {
 };
 
 export const BENCH_INTRO =
-  "所有模型都在原版无头 Blender 5.3.0（bpy）与 Forma（Forma-Pipe）之间做正面对比，覆盖 6 个跨类别的精确尺寸任务（flange_plate、pipe_tee、beveled_enclosure、hex_nut、subdiv_mug、pedestal_bowl），并用 trimesh + scipy 独立验证（Chamfer 距离、Hausdorff-99、广义绕数体积 IoU、水密 / 0 非流形检查，以及 16 层平面可切片性）。";
+  "所有模型都在原版无头 Blender 5.3.0（bpy）与 Sculta（Sculta-Pipe）之间做正面对比，覆盖 6 个跨类别的精确尺寸任务（flange_plate、pipe_tee、beveled_enclosure、hex_nut、subdiv_mug、pedestal_bowl），并用 trimesh + scipy 独立验证（Chamfer 距离、Hausdorff-99、广义绕数体积 IoU、水密 / 0 非流形检查，以及 16 层平面可切片性）。";
 
 export const CROSS_LAB: BenchTable = {
   id: "cross-lab",
@@ -20,11 +20,11 @@ export const CROSS_LAB: BenchTable = {
   columns: [
     "模型",
     "bpy 通过（P@1 / P@3）",
-    "Forma 通过（P@1 / P@3）",
+    "Sculta 通过（P@1 / P@3）",
     "bpy token（API / 完成）",
-    "Forma token（API / 完成）",
+    "Sculta token（API / 完成）",
     "bpy 平均 IoU",
-    "Forma 平均 IoU",
+    "Sculta 平均 IoU",
     "完成 token 降幅",
   ],
   emphasis: [2, 4, 6, 7],
@@ -163,7 +163,7 @@ export const CROSS_LAB: BenchTable = {
   ],
   footnotes: [
     "* 在后续 v0.2+ 的保环倒角修复之后，claude-haiku-5.5 提升到 6/6（100%）Pass@1（10,920 API token），所有 4 个复测模型均达到 24/24（100%）Pass@2（平均 IoU 0.980）。",
-    "† 完成 1 组配对任务（flange_plate：1 次 Forma 对 3 轮 bpy）之后，上游供应商返回 HTTP 400。",
+    "† 完成 1 组配对任务（flange_plate：1 次 Sculta 对 3 轮 bpy）之后，上游供应商返回 HTTP 400。",
   ],
 };
 
@@ -174,11 +174,11 @@ export const REASONING: BenchTable = {
     "推理档位",
     "配对任务",
     "bpy Pass@3",
-    "Forma Pass@3",
+    "Sculta Pass@3",
     "bpy API / 成本",
-    "Forma API / 成本",
+    "Sculta API / 成本",
     "bpy IoU",
-    "Forma IoU",
+    "Sculta IoU",
     "成本降幅",
   ],
   emphasis: [3, 5, 7, 8],
@@ -234,7 +234,7 @@ export const REASONING: BenchTable = {
 export const FULL_SUITE: BenchTable = {
   id: "full-suite",
   title: "3. 完整 12 任务套件汇总（4 个模型家族，144 次试验）",
-  columns: ["指标", "原版 Blender 5.3（bpy）", "Forma（Forma-Pipe）", "收益"],
+  columns: ["指标", "原版 Blender 5.3（bpy）", "Sculta（Sculta-Pipe）", "收益"],
   emphasis: [2, 3],
   numeric: [1, 2, 3],
   rows: [
@@ -279,7 +279,7 @@ export const STRESS_MATRIX: BenchTable = {
     ],
     ["512×512 4 视图棚拍渲染（render_512px）", "4.67 ms", "2.81 ms", "快 1.66×（-39.8%）"],
     [
-      "Layer A forma lint（28 模型 Track D 套件）",
+      "Layer A sculta lint（28 模型 Track D 套件）",
       "—",
       "0% 误报 · 100% 召回",
       "干净 --critique 额外 0 token",

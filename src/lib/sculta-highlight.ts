@@ -112,8 +112,8 @@ function classify(token: string, code: string, start: number, end: number): stri
   return null;
 }
 
-/** 把 Forma-Pipe 源码着色为带 `tok-*` 类名的 HTML 片段。 */
-export function highlightForma(code: string): string {
+/** 把 Sculta-Pipe 源码着色为带 `tok-*` 类名的 HTML 片段。 */
+export function highlightSculta(code: string): string {
   let html = "";
   let last = 0;
   TOKEN.lastIndex = 0;

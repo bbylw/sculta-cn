@@ -61,7 +61,7 @@ export default function DocsIndex() {
       </div>
 
       <h2 id="agents">Agent 入口文件</h2>
-      <p>这些文件随 forma-3d 的 npm 包一起发布，专门为编码 Agent 调优：</p>
+      <p>这些文件随 sculta-3d 的 npm 包一起发布，专门为编码 Agent 调优：</p>
       <ul className="my-4 space-y-2">
         {AGENT_ENTRY_POINTS.map((item) => (
           <li key={`${item.path}#${item.hash ?? ""}`}>

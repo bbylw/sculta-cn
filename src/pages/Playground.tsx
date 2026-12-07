@@ -2,15 +2,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { Download, Play, RotateCcw } from "lucide-react";
 import type {
-  FormaInvariants,
-  FormaLintReport,
-  FormaObservation,
-  FormaSession,
-} from "forma-3d/edge";
+  ScultaInvariants,
+  ScultaLintReport,
+  ScultaObservation,
+  ScultaSession,
+} from "sculta-3d/edge";
 import { CodeBlock } from "../components/CodeBlock";
 import { CopyButton } from "../components/CopyButton";
 import { PRESETS, PRESET_BY_ID } from "../data/presets";
-import { FORMA_NPM_VERSION, FORMA_SPEC } from "../generated/forma-spec";
+import { SCULTA_NPM_VERSION, SCULTA_SPEC } from "../generated/sculta-spec";
 import { useDocumentMeta } from "../lib/use-document-meta";
 
 type View = "quad" | "front" | "back" | "right" | "left" | "top" | "iso";
@@ -50,8 +50,8 @@ function download(data: Uint8Array | string, filename: string, mime: string) {
 
 export default function Playground() {
   useDocumentMeta(
-    "在线试玩 · Forma 中文站",
-    "在浏览器里直接运行 Forma 的 WASM 引擎：编辑 Forma-Pipe、实时渲染、查看不变量与 lint，并导出 GLB / STEP / 3MF / STL / OBJ。",
+    "在线试玩 · Sculta 中文站",
+    "在浏览器里直接运行 Sculta 的 WASM 引擎：编辑 Sculta-Pipe、实时渲染、查看不变量与 lint，并导出 GLB / STEP / 3MF / STL / OBJ。",
   );
 
   const [searchParams, setSearchParams] = useSearchParams();
@@ -63,12 +63,12 @@ export default function Playground() {
   const [mode, setMode] = useState<Mode>("png");
   const [status, setStatus] = useState<Status>("loading");
   const [error, setError] = useState<string | null>(null);
-  const [observation, setObservation] = useState<FormaObservation | null>(null);
-  const [lint, setLint] = useState<FormaLintReport | null>(null);
+  const [observation, setObservation] = useState<ScultaObservation | null>(null);
+  const [lint, setLint] = useState<ScultaLintReport | null>(null);
   const [pngUrl, setPngUrl] = useState<string | null>(null);
   const [svg, setSvg] = useState<string | null>(null);
 
-  const sessionRef = useRef<FormaSession | null>(null);
+  const sessionRef = useRef<ScultaSession | null>(null);
   const pngUrlRef = useRef<string | null>(null);
 
   // 加载 WASM 引擎并创建会话
@@ -76,8 +76,8 @@ export default function Playground() {
     let cancelled = false;
     void (async () => {
       try {
-        const mod = await import("forma-3d/edge");
-        const engine = await mod.loadForma(`${import.meta.env.BASE_URL}forma.wasm`);
+        const mod = await import("sculta-3d/edge");
+        const engine = await mod.loadSculta(`${import.meta.env.BASE_URL}sculta.wasm`);
         if (cancelled) return;
         sessionRef.current = engine.createSession();
         setStatus("ready");
@@ -154,7 +154,7 @@ export default function Playground() {
   );
 
   const parts = useMemo(
-    () => Object.entries(observation?.parts ?? {}) as [string, FormaInvariants][],
+    () => Object.entries(observation?.parts ?? {}) as [string, ScultaInvariants][],
     [observation],
   );
 
@@ -162,7 +162,7 @@ export default function Playground() {
     const session = sessionRef.current;
     if (!session) return;
     try {
-      download(session.exportSceneBytes(format), `forma-${activePreset.id}.${format}`, mime);
+      download(session.exportSceneBytes(format), `sculta-${activePreset.id}.${format}`, mime);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
     }
@@ -174,10 +174,10 @@ export default function Playground() {
         <div>
           <p className="font-mono text-[11px] tracking-wider text-fg-dim uppercase">在线试玩</p>
           <h1 className="mt-2 text-[28px] leading-tight font-semibold tracking-tight sm:text-[32px]">
-            在浏览器里运行 Forma
+            在浏览器里运行 Sculta
           </h1>
           <p className="mt-2 max-w-2xl text-[14.5px] leading-relaxed text-fg-muted">
-            引擎是 forma-3d {FORMA_NPM_VERSION} 的 WASM 构建，直接在本页求值、渲染、lint
+            引擎是 sculta-3d {SCULTA_NPM_VERSION} 的 WASM 构建，直接在本页求值、渲染、lint
             与导出，不上传任何数据。
           </p>
         </div>
@@ -224,7 +224,7 @@ export default function Playground() {
 
           <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-1.5">
             <span className="font-mono text-[11px] text-fg-dim">
-              {activePreset.id}.forma · 单位 {activePreset.unit}
+              {activePreset.id}.sculta · 单位 {activePreset.unit}
             </span>
             <div className="flex items-center gap-2">
               <button
@@ -255,7 +255,7 @@ export default function Playground() {
             }}
             spellCheck={false}
             wrap="off"
-            aria-label="Forma-Pipe 脚本"
+            aria-label="Sculta-Pipe 脚本"
             className="block h-[420px] w-full resize-y overflow-auto bg-transparent px-4 py-3 font-mono text-[13px] leading-[1.7] text-fg outline-none"
           />
 
@@ -315,7 +315,7 @@ export default function Playground() {
                 pngUrl ? (
                   <img
                     src={pngUrl}
-                    alt="Forma 渲染结果"
+                    alt="Sculta 渲染结果"
                     className="block max-h-[520px] w-auto max-w-full object-contain"
                   />
                 ) : (
@@ -370,7 +370,7 @@ export default function Playground() {
                   if (!session) return;
                   download(
                     session.exportScenePngBytes(1024, view),
-                    `forma-${activePreset.id}.png`,
+                    `sculta-${activePreset.id}.png`,
                     "image/png",
                   );
                 }}
@@ -479,10 +479,10 @@ export default function Playground() {
       {/* 语言参考 */}
       <details className="mt-8 rounded-xl border border-line bg-panel">
         <summary className="cursor-pointer px-4 py-3 font-mono text-[12px] text-fg-muted">
-          forma spec · 语言参考（约 485 token）
+          sculta spec · 语言参考（约 485 token）
         </summary>
         <div className="border-t border-line p-4">
-          <CodeBlock code={FORMA_SPEC} lang="text" title="forma spec" />
+          <CodeBlock code={SCULTA_SPEC} lang="text" title="sculta spec" />
         </div>
       </details>
     </div>

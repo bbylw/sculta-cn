@@ -1,6 +1,6 @@
 import { CodeBlock } from "../../components/CodeBlock";
 import { Callout } from "../../components/Callout";
-import { FORMA_NPM_VERSION, FORMA_SPEC } from "../../generated/forma-spec";
+import { SCULTA_NPM_VERSION, SCULTA_SPEC } from "../../generated/sculta-spec";
 import { up } from "../../data/site";
 
 const TOPICS = [
@@ -15,22 +15,22 @@ export default function Spec() {
   return (
     <>
       <p>
-        <code>forma spec</code> 会输出一份约 485 token 的语言参考，足够塞进任何 Agent
-        的上下文。下面是本站构建时用 forma-3d {FORMA_NPM_VERSION} 生成的原文输出。
+        <code>sculta spec</code> 会输出一份约 485 token 的语言参考，足够塞进任何 Agent
+        的上下文。下面是本站构建时用 sculta-3d {SCULTA_NPM_VERSION} 生成的原文输出。
       </p>
 
-      <h2 id="output">forma spec 输出</h2>
-      <CodeBlock code={FORMA_SPEC} lang="text" title="forma spec" />
+      <h2 id="output">sculta spec 输出</h2>
+      <CodeBlock code={SCULTA_SPEC} lang="text" title="sculta spec" />
 
       <h2 id="usage">怎么用</h2>
       <ul>
         <li>
-          <code>forma spec</code> —— 紧凑语言参考（约 485 token）。
+          <code>sculta spec</code> —— 紧凑语言参考（约 485 token）。
         </li>
         <li>
-          <code>forma spec --gbnf</code> —— 正式 GBNF 语法，用于本地 LLM 的受限解码；文件见{" "}
-          <a href={up("grammar/forma_pipe.gbnf")} target="_blank" rel="noreferrer">
-            grammar/forma_pipe.gbnf
+          <code>sculta spec --gbnf</code> —— 正式 GBNF 语法，用于本地 LLM 的受限解码；文件见{" "}
+          <a href={up("grammar/sculta_pipe.gbnf")} target="_blank" rel="noreferrer">
+            grammar/sculta_pipe.gbnf
           </a>
           。
         </li>

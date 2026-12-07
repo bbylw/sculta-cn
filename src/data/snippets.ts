@@ -6,48 +6,48 @@ export const FLANGE_SCRIPT = `flange = box(4, 2, 0.4)
   | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])
 section(flange, 0.0)`;
 
-export const QUICKSTART_NPM = `npx -y forma-3d eval --strict --out flange.glb --render flange.png --draw flange.svg <<'EOF'
+export const QUICKSTART_NPM = `npx -y sculta-3d eval --strict --out flange.glb --render flange.png --draw flange.svg <<'EOF'
 ${FLANGE_SCRIPT}
 EOF`;
 
-export const QUICKSTART_NATIVE = `git clone https://github.com/wrong-nebula/forma.git
-cd forma
+export const QUICKSTART_NATIVE = `git clone https://github.com/wrong-nebula/sculta.git
+cd sculta
 cargo build --release
-./target/release/forma eval --strict --out flange.glb --render flange.png --draw flange.svg <<'EOF'
+./target/release/sculta eval --strict --out flange.glb --render flange.png --draw flange.svg <<'EOF'
 ${FLANGE_SCRIPT}
 EOF`;
 
 export const AGENT_SETUP_PROMPT =
-  "Run `curl -fsSL https://raw.githubusercontent.com/wrong-nebula/forma/main/docs/agent-setup.md`, read all of it, and set up Forma for me.";
+  "Run `curl -fsSL https://raw.githubusercontent.com/wrong-nebula/sculta/main/docs/agent-setup.md`, read all of it, and set up Sculta for me.";
 
 export const MCP_CONFIG = `{
   "mcpServers": {
-    "forma": {
+    "sculta": {
       "command": "npx",
-      "args": ["-y", "-p", "forma-3d", "forma-3d-mcp"]
+      "args": ["-y", "-p", "sculta-3d", "sculta-mcp"]
     }
   }
 }`;
 
-export const CLI_COMMANDS = `forma spec                                                # ~485-token language reference
-forma eval --strict --critique --out out.glb script.forma # transactional eval + 0-tok clean critique
-forma inspect part.stl                                    # invariants + compiled CAD facts (planes, bores, wall thickness)
-forma lint --json script.forma                            # Layer A geometric lint + contact graph
-forma render --out preview.png script.forma               # 4-view studio PNG (~2.8 ms, zero GPU)
-forma draw --out blueprint.svg script.forma               # dimensioned vector engineering blueprint`;
+export const CLI_COMMANDS = `sculta spec                                                # ~485-token language reference
+sculta eval --strict --critique --out out.glb script.sculta # transactional eval + 0-tok clean critique
+sculta inspect part.stl                                    # invariants + compiled CAD facts (planes, bores, wall thickness)
+sculta lint --json script.sculta                            # Layer A geometric lint + contact graph
+sculta render --out preview.png script.sculta               # 4-view studio PNG (~2.8 ms, zero GPU)
+sculta draw --out blueprint.svg script.sculta               # dimensioned vector engineering blueprint`;
 
-export const NPM_INSTALL = `npm install forma-3d          # JS/TS ESM + WASM library + CLI + MCP server
-npx -y forma-3d eval --strict --out part.glb script.forma
-npx -y -p forma-3d forma-3d-mcp  # stdio MCP server`;
+export const NPM_INSTALL = `npm install sculta-3d          # JS/TS ESM + WASM library + CLI + MCP server
+npx -y sculta-3d eval --strict --out part.glb script.sculta
+npx -y -p sculta-3d sculta-mcp  # stdio MCP server`;
 
-export const NPM_API = `import { evalPipe, exportMesh, renderPng } from "forma-3d";
+export const NPM_API = `import { evalPipe, exportMesh, renderPng } from "sculta-3d";
 
 const obs = await evalPipe(\`flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))\`, { strict: true });
 const glb = await exportMesh(\`flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))\`, "glb");
 const png = await renderPng(\`flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))\`, 512);`;
 
 export const WORKER_EXAMPLE = `// Cloudflare Worker (zero boilerplate, no nodejs_compat required)
-import { exportMesh } from "forma-3d";
+import { exportMesh } from "sculta-3d";
 
 export default {
   async fetch(req) {
@@ -57,20 +57,20 @@ export default {
 };`;
 
 export const EDGE_EXAMPLE = `// Vercel Edge / Netlify Edge / Fastly (import ends in .wasm to match bundler rules)
-import formaWasm from "forma-3d/forma.wasm";
-import { exportMesh } from "forma-3d";
-const glb = await exportMesh("a = box(1, 1, 1)", "glb", { wasm: formaWasm });
+import scultaWasm from "sculta-3d/sculta.wasm";
+import { exportMesh } from "sculta-3d";
+const glb = await exportMesh("a = box(1, 1, 1)", "glb", { wasm: scultaWasm });
 
 // Browser / Web Worker
-import { loadForma } from "forma-3d/edge";
-const engine = await loadForma(fetch("/forma.wasm"));`;
+import { loadSculta } from "sculta-3d/edge";
+const engine = await loadSculta(fetch("/sculta.wasm"));`;
 
 export const SANDBOX_PYTHON = `import sys, zipfile
-zipfile.ZipFile("/mnt/data/forma-sandbox-linux-x86_64.zip").extractall("/tmp/forma_kit")
-sys.path.insert(0, "/tmp/forma_kit")
-import forma
+zipfile.ZipFile("/mnt/data/sculta-sandbox-linux-x86_64.zip").extractall("/tmp/sculta_kit")
+sys.path.insert(0, "/tmp/sculta_kit")
+import sculta
 
-print(forma.eval_pipe(
+print(sculta.eval_pipe(
     "flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))",
     out="/mnt/data/flange.glb",
     render="/mnt/data/flange.png",

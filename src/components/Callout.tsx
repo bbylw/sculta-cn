@@ -2,9 +2,27 @@ import type { ReactNode } from "react";
 import { Info, Lightbulb, TriangleAlert } from "lucide-react";
 
 const VARIANTS = {
-  note: { icon: Info, label: "说明", tone: "text-blue" },
-  tip: { icon: Lightbulb, label: "提示", tone: "text-accent" },
-  warn: { icon: TriangleAlert, label: "注意", tone: "text-amber" },
+  note: {
+    icon: Info,
+    label: "说明",
+    tone: "text-accent",
+    border: "border-l-accent",
+    surface: "bg-accent-soft/45",
+  },
+  tip: {
+    icon: Lightbulb,
+    label: "提示",
+    tone: "text-ok",
+    border: "border-l-ok",
+    surface: "bg-ok-soft/45",
+  },
+  warn: {
+    icon: TriangleAlert,
+    label: "注意",
+    tone: "text-amber",
+    border: "border-l-amber",
+    surface: "bg-amber-soft/45",
+  },
 } as const;
 
 export function Callout({
@@ -16,13 +34,15 @@ export function Callout({
   title?: string;
   children: ReactNode;
 }) {
-  const { icon: Icon, label, tone } = VARIANTS[variant];
+  const { icon: Icon, label, tone, border, surface } = VARIANTS[variant];
   return (
-    <aside className="my-4 rounded-lg border border-line bg-panel px-4 py-3">
+    <aside
+      className={`my-5 rounded-lg border border-line border-l-2 px-4 py-3.5 ${border} ${surface}`}
+    >
       <p
-        className={`mb-1 flex items-center gap-2 font-mono text-[11px] tracking-wide uppercase ${tone}`}
+        className={`mb-1.5 flex items-center gap-2 font-mono text-[11px] font-medium tracking-wide uppercase ${tone}`}
       >
-        <Icon className="size-3.5" />
+        <Icon className="size-3.5" aria-hidden="true" />
         <span>{title ?? label}</span>
       </p>
       <div className="text-[14px] leading-relaxed text-fg-muted [&_code]:text-[12.5px]">

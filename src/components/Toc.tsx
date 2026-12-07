@@ -30,7 +30,7 @@ export function Toc({ items }: { items: TocItem[] }) {
   return (
     <nav aria-label="本页目录" className="text-[13px]">
       <p className="mb-3 font-mono text-[11px] tracking-wider text-fg-dim uppercase">本页目录</p>
-      <ul className="space-y-1.5 border-l border-line">
+      <ul className="space-y-1 border-l border-line">
         {items.map((item) => (
           <li key={item.id}>
             <a
@@ -47,7 +47,7 @@ export function Toc({ items }: { items: TocItem[] }) {
                 item.depth === 3 ? "pl-5" : "pl-3"
               } -ml-px ${
                 active === item.id
-                  ? "border-accent text-fg"
+                  ? "border-accent font-medium text-accent"
                   : "border-transparent text-fg-dim hover:text-fg-muted"
               }`}
             >

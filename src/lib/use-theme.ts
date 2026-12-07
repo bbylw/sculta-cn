@@ -13,6 +13,8 @@ export function useTheme() {
     const root = document.documentElement;
     root.classList.toggle("dark", theme === "dark");
     root.dataset.theme = theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0b0f14" : "#f6f6f3");
     try {
       localStorage.setItem(KEY, theme);
     } catch {

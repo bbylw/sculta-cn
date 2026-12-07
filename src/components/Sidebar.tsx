@@ -1,5 +1,5 @@
 import { NavLink, Link } from "react-router";
-import { SquareTerminal } from "lucide-react";
+import { ArrowUpRight, SquareTerminal } from "lucide-react";
 import { DOC_GROUPS, DOC_ROUTES } from "../routes";
 
 export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
@@ -16,10 +16,10 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                   end={route.path === "/docs"}
                   onClick={onNavigate}
                   className={({ isActive }) =>
-                    `-ml-px block border-l-2 py-1 pl-3 text-[14px] transition-colors ${
+                    `-ml-px block rounded-r-md border-l-2 py-1.5 pl-3 pr-2 text-[14px] transition-colors ${
                       isActive
-                        ? "border-accent font-medium text-fg"
-                        : "border-transparent text-fg-muted hover:border-line-strong hover:text-fg"
+                        ? "border-accent bg-accent-soft font-medium text-accent"
+                        : "border-transparent text-fg-muted hover:border-line-strong hover:bg-elevated/50 hover:text-fg"
                     }`
                   }
                 >
@@ -34,13 +34,21 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       <Link
         to="/playground"
         onClick={onNavigate}
-        className="flex items-center gap-2.5 rounded-lg border border-line bg-panel px-3 py-2.5 text-[13px] text-fg-muted transition-colors hover:border-accent hover:text-fg"
+        className="group flex items-center justify-between gap-2.5 rounded-lg border border-line bg-panel px-3 py-2.5 text-[13px] text-fg-muted transition-colors hover:border-accent hover:text-fg"
       >
-        <SquareTerminal className="size-4 text-accent" />
-        <span>
-          在线试玩
-          <span className="mt-0.5 block font-mono text-[11px] text-fg-dim">浏览器内运行 WASM</span>
+        <span className="flex items-center gap-2.5">
+          <SquareTerminal className="size-4 text-accent" aria-hidden="true" />
+          <span>
+            在线试玩
+            <span className="mt-0.5 block font-mono text-[11px] text-fg-dim">
+              浏览器内运行 WASM
+            </span>
+          </span>
         </span>
+        <ArrowUpRight
+          className="size-3.5 text-fg-dim transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+          aria-hidden="true"
+        />
       </Link>
     </nav>
   );

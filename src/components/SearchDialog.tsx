@@ -9,16 +9,24 @@ import {
   type ReactNode,
 } from "react";
 import { useNavigate } from "react-router";
-import { Search, X } from "lucide-react";
+import { CornerDownLeft, Search, X } from "lucide-react";
 import { DOC_ROUTES } from "../routes";
 
-type Entry = { id: string; title: string; subtitle: string; path: string; haystack: string };
+type Entry = {
+  id: string;
+  title: string;
+  subtitle: string;
+  category: "首页" | "试玩" | "文档" | "章节";
+  path: string;
+  haystack: string;
+};
 
 const INDEX: Entry[] = [
   {
     id: "/",
     title: "首页",
     subtitle: "概览、对比与快速开始",
+    category: "首页",
     path: "/",
     haystack: "首页 home 概览 对比 快速开始 sculta",
   },
@@ -26,21 +34,24 @@ const INDEX: Entry[] = [
     id: "/playground",
     title: "在线试玩",
     subtitle: "在浏览器里运行 Sculta WASM 引擎：渲染、lint 与导出",
+    category: "试玩",
     path: "/playground",
     haystack: "试玩 playground wasm 渲染 导出 lint blueprint 蓝图",
   },
-  ...DOC_ROUTES.flatMap((route) => [
+  ...DOC_ROUTES.flatMap((route): Entry[] => [
     {
       id: route.path,
       title: route.title,
       subtitle: route.description,
+      category: "文档",
       path: route.path,
       haystack: `${route.title} ${route.nav} ${route.description} ${route.keywords.join(" ")}`,
     },
-    ...route.toc.map((item) => ({
+    ...route.toc.map((item): Entry => ({
       id: `${route.path}#${item.id}`,
       title: item.label,
       subtitle: route.title,
+      category: "章节",
       path: `${route.path}#${item.id}`,
       haystack: `${item.label} ${route.title} ${route.keywords.join(" ")}`,
     })),
@@ -91,6 +102,7 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -112,6 +124,11 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
 
   useEffect(() => setCursor(0), [query]);
   useEffect(() => inputRef.current?.focus(), []);
+
+  useEffect(() => {
+    const active = listRef.current?.children[cursor] as HTMLElement | undefined;
+    active?.scrollIntoView({ block: "nearest" });
+  }, [cursor]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -145,10 +162,10 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-label="搜索文档"
-        className="w-full max-w-xl overflow-hidden rounded-xl border border-line-strong bg-panel shadow-2xl"
+        className="dialog-enter w-full max-w-xl overflow-hidden rounded-xl border border-line-strong bg-panel shadow-2xl"
       >
         <div className="flex items-center gap-3 border-b border-line px-4">
-          <Search className="size-4 shrink-0 text-fg-dim" />
+          <Search className="size-4 shrink-0 text-accent" />
           <input
             ref={inputRef}
             value={query}
@@ -156,38 +173,70 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
             placeholder="搜索文档、章节或关键词"
             className="h-12 w-full bg-transparent text-[15px] text-fg outline-none placeholder:text-fg-dim"
           />
+          {query ? (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                inputRef.current?.focus();
+              }}
+              className="rounded px-1.5 py-0.5 font-mono text-[11px] text-fg-dim transition-colors hover:bg-elevated hover:text-fg"
+              aria-label="清空搜索"
+            >
+              清空
+            </button>
+          ) : null}
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-fg-dim transition-colors hover:text-fg"
+            className="rounded p-1 text-fg-dim transition-colors hover:bg-elevated hover:text-fg"
             aria-label="关闭搜索"
           >
             <X className="size-4" />
           </button>
         </div>
 
-        <ul className="max-h-[52vh] overflow-y-auto py-2">
+        <ul ref={listRef} className="max-h-[52vh] overflow-y-auto py-1.5">
           {results.length === 0 ? (
-            <li className="px-4 py-6 text-center text-[14px] text-fg-dim">没有匹配的结果</li>
+            <li className="px-4 py-8 text-center text-[14px] text-fg-dim">没有匹配的结果</li>
           ) : (
-            results.map((entry, index) => (
-              <li key={entry.id}>
-                <button
-                  type="button"
-                  onMouseEnter={() => setCursor(index)}
-                  onClick={() => {
-                    void navigate(entry.path);
-                    onClose();
-                  }}
-                  className={`flex w-full flex-col gap-0.5 px-4 py-2 text-left transition-colors ${
-                    index === cursor ? "bg-accent-soft" : ""
-                  }`}
-                >
-                  <span className="text-[14px] text-fg">{entry.title}</span>
-                  <span className="truncate text-[12.5px] text-fg-dim">{entry.subtitle}</span>
-                </button>
-              </li>
-            ))
+            results.map((entry, index) => {
+              const selected = index === cursor;
+              return (
+                <li key={entry.id}>
+                  <button
+                    type="button"
+                    onMouseEnter={() => setCursor(index)}
+                    onClick={() => {
+                      void navigate(entry.path);
+                      onClose();
+                    }}
+                    className={`flex w-full items-center justify-between gap-3 border-l-2 px-4 py-2.5 text-left transition-colors ${
+                      selected
+                        ? "border-accent bg-accent-soft"
+                        : "border-transparent hover:bg-elevated/50"
+                    }`}
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[14px] font-medium text-fg">
+                        {entry.title}
+                      </span>
+                      <span className="mt-0.5 block truncate text-[12.5px] text-fg-dim">
+                        {entry.subtitle}
+                      </span>
+                    </span>
+                    <span className="flex shrink-0 items-center gap-2">
+                      <span className="rounded border border-line bg-elevated/70 px-1.5 py-0.5 font-mono text-[10px] text-fg-dim">
+                        {entry.category}
+                      </span>
+                      {selected ? (
+                        <CornerDownLeft className="size-3.5 text-accent" aria-hidden="true" />
+                      ) : null}
+                    </span>
+                  </button>
+                </li>
+              );
+            })
           )}
         </ul>
 

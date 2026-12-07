@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
 import { Sidebar } from "./Sidebar";
 import { Toc } from "./Toc";
 import { PageHeader } from "./PageHeader";
@@ -18,10 +19,13 @@ export function DocsLayout({ route, children }: { route: DocRoute; children: Rea
           type="button"
           onClick={() => setNavOpen((value) => !value)}
           aria-expanded={navOpen}
-          className="flex w-full items-center justify-between rounded-lg border border-line bg-panel px-3 py-2 text-[13px] text-fg-muted"
+          className="flex w-full items-center justify-between rounded-lg border border-line bg-panel px-3.5 py-2.5 text-[13px] text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
         >
           <span>文档导航 · {route.nav}</span>
-          <span className="font-mono text-[11px] text-fg-dim">{navOpen ? "收起" : "展开"}</span>
+          <ChevronDown
+            className={`size-4 text-fg-dim transition-transform ${navOpen ? "rotate-180" : ""}`}
+            aria-hidden="true"
+          />
         </button>
         {navOpen ? (
           <div className="mt-2 rounded-lg border border-line bg-panel p-4">

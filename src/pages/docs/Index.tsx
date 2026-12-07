@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { ArrowRight } from "lucide-react";
 import { AGENT_ENTRY_POINTS, CONTRIBUTING, UPSTREAM_GUIDES } from "../../data/reference";
 import { up, upTree } from "../../data/site";
 import { DOC_ROUTES } from "../../routes";
@@ -8,16 +9,26 @@ export default function DocsIndex() {
     <>
       <h2 id="site">站内文档</h2>
       <p>下面这些页面覆盖上游 README 的全部章节，并补充了可以直接运行的示例与真实渲染结果。</p>
-      <div className="my-4 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
+      <div className="my-5 grid gap-3 sm:grid-cols-2">
         {DOC_ROUTES.filter((route) => route.path !== "/docs").map((route) => (
           <Link
             key={route.path}
             to={route.path}
-            className="bg-panel p-4 transition-colors hover:bg-elevated/60"
+            className="no-doc-link group flex flex-col justify-between rounded-lg border border-line bg-panel p-4 no-underline transition-colors hover:border-accent"
           >
-            <p className="font-mono text-[11px] text-fg-dim">{route.group}</p>
-            <p className="mt-1 text-[15px] font-medium text-fg">{route.title}</p>
-            <p className="mt-1 text-[13px] leading-relaxed text-fg-muted">{route.description}</p>
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-mono text-[11px] text-accent">{route.group}</p>
+                <ArrowRight
+                  className="size-3.5 text-fg-dim transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                  aria-hidden="true"
+                />
+              </div>
+              <p className="mt-1 text-[15px] font-medium text-fg transition-colors group-hover:text-accent">
+                {route.title}
+              </p>
+              <p className="mt-1 text-[13px] leading-relaxed text-fg-muted">{route.description}</p>
+            </div>
           </Link>
         ))}
       </div>

@@ -44,7 +44,8 @@ export default function Agents() {
       <h2 id="setup">让 Agent 自己完成安装</h2>
       <p>把下面这段粘贴到 Claude Code、Codex、Cursor 或 Antigravity：</p>
       <div className="my-4 flex items-start gap-3 rounded-lg border border-line bg-panel p-4">
-        <p className="flex-1 font-mono text-[12.5px] leading-relaxed text-fg-muted">
+        <span className="mt-0.5 font-mono text-[12px] text-accent select-none">&gt;</span>
+        <p className="!my-0 flex-1 font-mono text-[12.5px] leading-relaxed text-fg-muted">
           {AGENT_SETUP_PROMPT}
         </p>
         <CopyButton text={AGENT_SETUP_PROMPT} />

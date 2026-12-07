@@ -1,12 +1,20 @@
 import { Link } from "react-router";
+import { ArrowUpRight } from "lucide-react";
 import { SITE } from "../data/site";
+import { Mark } from "./Header";
 
 export function Footer() {
   return (
     <footer className="mt-20 border-t border-line bg-panel/60">
       <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[0.8fr_1fr_1fr] lg:px-8">
         <div>
-          <p className="font-mono text-[13px] font-semibold tracking-[0.06em]">SCULTA</p>
+          <Link to="/" className="inline-flex items-center gap-2.5">
+            <Mark className="size-5" />
+            <span className="font-mono text-[13px] font-semibold tracking-[0.06em]">SCULTA</span>
+            <span className="rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-[10px] text-fg-dim">
+              v{SITE.version}
+            </span>
+          </Link>
         </div>
 
         <div>
@@ -43,9 +51,10 @@ export function Footer() {
                 href={SITE.repo}
                 target="_blank"
                 rel="noreferrer"
-                className="transition-colors hover:text-fg"
+                className="inline-flex items-center gap-1 transition-colors hover:text-fg"
               >
-                GitHub
+                <span>GitHub</span>
+                <ArrowUpRight className="size-3 text-fg-dim" aria-hidden="true" />
               </a>
             </li>
             <li>
@@ -53,9 +62,10 @@ export function Footer() {
                 href={SITE.npm}
                 target="_blank"
                 rel="noreferrer"
-                className="transition-colors hover:text-fg"
+                className="inline-flex items-center gap-1 transition-colors hover:text-fg"
               >
-                npm · sculta-3d
+                <span>npm · sculta-3d</span>
+                <ArrowUpRight className="size-3 text-fg-dim" aria-hidden="true" />
               </a>
             </li>
             <li>
@@ -63,9 +73,10 @@ export function Footer() {
                 href={SITE.releases}
                 target="_blank"
                 rel="noreferrer"
-                className="transition-colors hover:text-fg"
+                className="inline-flex items-center gap-1 transition-colors hover:text-fg"
               >
-                GitHub Releases
+                <span>GitHub Releases</span>
+                <ArrowUpRight className="size-3 text-fg-dim" aria-hidden="true" />
               </a>
             </li>
           </ul>

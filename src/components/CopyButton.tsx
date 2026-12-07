@@ -22,10 +22,14 @@ export function CopyButton({ text, label = "复制" }: { text: string; label?: s
     <button
       type="button"
       onClick={copy}
-      className="inline-flex items-center gap-1.5 rounded border border-line bg-panel px-2 py-1 font-mono text-[11px] text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
+      className={`inline-flex items-center gap-1.5 rounded border px-2 py-1 font-mono text-[11px] transition-colors ${
+        copied
+          ? "border-ok/40 bg-ok-soft text-ok"
+          : "border-line bg-panel text-fg-muted hover:border-line-strong hover:text-fg"
+      }`}
       aria-label={copied ? "已复制" : label}
     >
-      {copied ? <Check className="size-3 text-accent" /> : <Copy className="size-3" />}
+      {copied ? <Check className="size-3 text-ok" /> : <Copy className="size-3" />}
       <span>{copied ? "已复制" : label}</span>
     </button>
   );

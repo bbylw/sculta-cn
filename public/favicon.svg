@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="7" fill="#0a0c0e" />
+  <rect width="32" height="32" rx="7" fill="#0b0f14" />
   <path
     d="M16 4.5 26.5 10v12L16 27.5 5.5 22V10z"
     fill="none"
-    stroke="#7ae08c"
+    stroke="#5c9dff"
     stroke-width="1.6"
     stroke-linejoin="round"
   />
   <path
     d="M16 4.5v9.5M16 14l10.5-4M16 14 5.5 10M16 14v13.5"
     fill="none"
-    stroke="#7ae08c"
+    stroke="#5c9dff"
     stroke-width="1.1"
     stroke-opacity=".55"
   />
-  <circle cx="16" cy="14" r="2" fill="#7ae08c" />
+  <circle cx="16" cy="14" r="2" fill="#5c9dff" />
 </svg>

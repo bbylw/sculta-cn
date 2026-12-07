@@ -69,9 +69,10 @@ export function CodeBlock({
 
   return (
     <figure className={`code-block ${className}`}>
-      <figcaption className="flex items-center justify-between gap-3 border-b border-line bg-elevated/60 px-3 py-1.5">
-        <span className="truncate font-mono text-[11px] tracking-wide text-fg-dim">
-          {title ?? LANG_LABEL[lang]}
+      <figcaption className="flex items-center justify-between gap-3 border-b border-line bg-elevated/60 px-3.5 py-1.5">
+        <span className="inline-flex min-w-0 items-center gap-2 font-mono text-[11px] tracking-wide text-fg-dim">
+          <span className="size-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden="true" />
+          <span className="truncate">{title ?? LANG_LABEL[lang]}</span>
         </span>
         {copy ? <CopyButton text={trimmed} /> : null}
       </figcaption>

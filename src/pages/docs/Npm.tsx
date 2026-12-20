@@ -1,6 +1,14 @@
 import { CodeBlock } from "../../components/CodeBlock";
 import { Callout } from "../../components/Callout";
-import { EDGE_EXAMPLE, NPM_API, NPM_INSTALL, WORKER_EXAMPLE } from "../../data/snippets";
+import {
+  EDGE_EXAMPLE,
+  NATIVE_INSTALL_PS1,
+  NATIVE_INSTALL_SH,
+  NPM_API,
+  NPM_INSTALL,
+  PREVIEW_OVERLAY,
+  WORKER_EXAMPLE,
+} from "../../data/snippets";
 import { SITE, up } from "../../data/site";
 import { SCULTA_NPM_VERSION } from "../../generated/sculta-spec";
 
@@ -37,6 +45,31 @@ export default function Npm() {
         <code>inspectPart</code>、<code>lint</code>、<code>tx</code>（checkpoint / rollback / undo /
         reset）、<code>features</code> 与多种导出方法。
       </Callout>
+
+      <p>
+        要把预览叠加到另一张图片上，可使用下面的会话导出方法。<code>transparent</code> 会写出 RGBA
+        PNG；把 <code>labels</code> 设为 <code>false</code>{" "}
+        会居中显示模型并去掉视图名称与四宫格分隔线。两个选项互相独立，可用于单个零件或整个场景（
+        <code>scene: true</code>）：
+      </p>
+      <CodeBlock code={PREVIEW_OVERLAY} lang="js" title="preview overlay" />
+
+      <h2 id="native-binaries">原生二进制（Linux、macOS、Windows）</h2>
+      <p>
+        从 v0.4.7 开始，安装脚本会校验压缩包的 SHA-256 校验和，并在不依赖 Rust 或 Node 的情况下安装{" "}
+        <code>sculta</code> 与 <code>sculta-mcp</code>。
+      </p>
+      <CodeBlock code={NATIVE_INSTALL_SH} lang="bash" title="Linux / macOS" />
+      <CodeBlock code={NATIVE_INSTALL_PS1} lang="text" title="Windows PowerShell" />
+      <p>
+        也可以直接从{" "}
+        <a href={`${SITE.repo}/releases/latest`} target="_blank" rel="noreferrer">
+          Releases
+        </a>{" "}
+        下载压缩包：<code>{"sculta-linux-{x86_64,aarch64}-musl.tar.gz"}</code>、
+        <code>{"sculta-macos-{aarch64,x86_64}.tar.gz"}</code>、
+        <code>sculta-windows-x86_64.zip</code>（以及对应的 <code>sculta-server-*</code> 压缩包）。
+      </p>
 
       <h2 id="workers">Cloudflare Workers</h2>
       <p>

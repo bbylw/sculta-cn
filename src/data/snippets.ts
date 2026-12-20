@@ -75,3 +75,11 @@ print(sculta.eval_pipe(
     out="/mnt/data/flange.glb",
     render="/mnt/data/flange.png",
 ))`;
+
+export const PREVIEW_OVERLAY = `session.exportViewPngBytes({ view: "top", transparent: true, labels: false })`;
+
+export const NATIVE_INSTALL_SH = `# Linux (x86_64/aarch64, static musl) and macOS (Apple Silicon/Intel) → ~/.local/bin
+curl -fsSL https://raw.githubusercontent.com/wrong-nebula/sculta/main/scripts/install.sh | sh`;
+
+export const NATIVE_INSTALL_PS1 = `# Windows x64 → %LOCALAPPDATA%\\sculta\\bin
+irm https://raw.githubusercontent.com/wrong-nebula/sculta/main/scripts/install.ps1 | iex`;

@@ -137,7 +137,7 @@ export const CONTRIBUTING = [
   {
     label: "贡献者指南",
     path: "CONTRIBUTING.md",
-    note: "构建 / 测试命令、crate 布局、不可妥协的二进制 / token / 流形预算，以及设计评审流程。",
+    note: "一条 issue 应包含哪些内容、如何构建与测试 Sculta，以及指导开发的各项约束。",
   },
   {
     label: "公开路线图",

@@ -5,7 +5,16 @@ import { SITE, up, upTree } from "../../data/site";
 export default function Contributing() {
   return (
     <>
-      <p>欢迎参与贡献。可以从下面这些入口开始：</p>
+      <p>
+        <strong>
+          Sculta 仅通过{" "}
+          <a href="https://github.com/wrong-nebula/sculta/issues" target="_blank" rel="noreferrer">
+            GitHub Issues
+          </a>{" "}
+          接受贡献。
+        </strong>{" "}
+        欢迎提交 bug 报告、可复现示例、功能请求与设计提案。Pull Request 已禁用，改动由维护者实现。
+      </p>
 
       <h2 id="contributing">参与贡献</h2>
       <ul className="my-4 space-y-3">
@@ -24,8 +33,7 @@ export default function Contributing() {
         ))}
       </ul>
       <p>
-        贡献者指南里写明了不可妥协的预算：二进制体积、MCP token 数、严格流形，以及可选 crate
-        的边界。
+        贡献者指南说明了提交 issue 时应包含哪些内容、如何构建与测试 Sculta，以及指导开发的各项约束。
       </p>
 
       <h2 id="license">许可</h2>

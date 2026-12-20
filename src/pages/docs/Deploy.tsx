@@ -32,8 +32,8 @@ export default function Deploy() {
       <h2 id="sandbox">无网络沙箱（ChatGPT VM 与 AWS Lambda Python）</h2>
       <p>
         GitHub Releases 提供静态的 <code>x86_64-unknown-linux-musl</code> 与{" "}
-        <code>aarch64-unknown-linux-musl</code> 二进制（<code>sculta</code> CLI 与{" "}
-        <code>sculta-server</code>），以及单文件离线套件{" "}
+        <code>aarch64-unknown-linux-musl</code> 二进制（<code>sculta</code> CLI、
+        <code>sculta-mcp</code> 与 <code>sculta-server</code>），以及单文件离线套件{" "}
         <code>sculta-sandbox-linux-x86_64.zip</code>
         （内含 <code>sculta</code>、{" "}
         <a href={up("sandbox/sculta.py")} target="_blank" rel="noreferrer">

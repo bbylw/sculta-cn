@@ -122,6 +122,28 @@ export default function Agents() {
       <p>也可以从任何能执行 shell 的 Agent 直接调用：</p>
       <CodeBlock code={CLI_COMMANDS} lang="bash" title="sculta CLI" />
 
+      <h2 id="strict-boolean">严格模式与布尔近似</h2>
+      <p>
+        当布尔结果依赖移动工具体（tool）才能得到时，严格求值会以{" "}
+        <code>SCULTA_BOOLEAN_APPROXIMATE</code> 回滚。CLI 默认使用严格模式，遇到这种情况会以退出码 3
+        结束，并且不写入任何输出。
+      </p>
+      <p>
+        使用 <code>--no-strict</code> 或 <code>strict: false</code>{" "}
+        的会话可以查看结果。警告会报告模型单位下测得的工具体顶点最大位移；实际输出误差可能更大。可检查
+        eval 或 lint JSON 中的 <code>boolean_approximate</code>，或 GLB 中的{" "}
+        <code>asset.extras.boolean_approximate</code>
+        。该标记覆盖整个场景，包括导出未受影响的零件。若要恢复严格求值与导出，请撤销被移动的操作、恢复干净的检查点，或重置场景。
+      </p>
+      <p>
+        HTTP 二进制响应以及 JavaScript 一次性辅助函数 <code>exportMesh</code>、
+        <code>renderPng</code> 与 <code>drawSvg</code>
+        ，即使在宽松（permissive）模式下也会拒绝已知存在近似的输出。请求 HTTP 时使用{" "}
+        <code>format=json</code> 可读取该警告；在 JavaScript 中，调用{" "}
+        <code>session.exportBytes(...)</code> 或 <code>session.exportSceneBytes(...)</code>{" "}
+        之前，先检查 <code>{"session.eval(code, { strict: false })"}</code> 返回的观察结果。
+      </p>
+
       <Callout variant="note" title="导出装配体">
         需要在一个 GLB 里保留两个命名零件时，见上游的{" "}
         <a

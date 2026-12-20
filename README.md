@@ -25,7 +25,7 @@ Sculta 用单个纯 Rust 二进制文件，取代了 AI 智能体在无头 Blend
 - **快速且水密的纯 Rust 内核：** 双精度多面体网格内核（水密流形多边形 / 三角形）、BVH 局部化布尔（多孔图案自动分批并回退）、Link-Condition 共面网格简化、保环倒角、shell / solidify、折痕感知 Catmull-Clark 细分、`pipe`、`loft`（`segs` 8..128）、螺旋 `thread`、`sweep`、`text3d`，以及 `pattern_linear` / `pattern_radial`。
 - **空间约束、特征查询与确定性工艺 lint：** 关系式摆放（`| on(base)`、`| align(axis, min|center|max, val)`）、BVH 加速的 3D `clearance(a, b)`、2D `section(part, z)` 环 / 面积查询、确定性的 `features(part)` 几何事实提取（平面、孔 / 凸台、对称性、`min` / `p01` / `med` 壁厚 —— 按零件惰性缓存，可通过 `sculta inspect <mesh>` 或 MCP `inspect(part=...)` 获取）、欧拉亏格（`g`）诊断，以及 `sculta lint` / `--critique` / MCP `inspect({ lint: true })`（零 ML 权重的工艺检查 + 成对装配接触图：`INTERSECTING`、`CONTACT`、`NEAR_GAP`、`DISJOINT`；干净构建时额外 token 为 0）。
 - **零 GPU 渲染与蓝图：** 内置 4 视图（`quad`）或单视图（`front|back|right|left|top|iso`）棚拍 PNG 渲染器：无分支 SSAO-lite + 深度轮廓 + L1 流式纯 Rust Deflate 压缩（`~20–75 KB` PNG，约 2.8 ms），以及带尺寸标注的 1200×900 矢量 SVG 工程蓝图（`sculta draw`）。
-- **通用导入、减面与导出：** 纯 Rust 的 `.glb`（glTF 2.0 Y-up）、`.obj`、`.stl` 导入器（`load("item.glb")`）、保拓扑 QEM 网格减面（`| decimate(0.5)`）、原生 `.glb`（PBR + LSCM / 三平面 UV）、解析式 B-Rep ISO 10303-21 `.step` AP214（提升 `PLANE`、`CYLINDRICAL_SURFACE`、`CONICAL_SURFACE`、`SPHERICAL_SURFACE` 与 `TOROIDAL_SURFACE`，并带精确的 `LINE` / `CIRCLE` / `ELLIPSE` / C¹ `B_SPLINE_CURVE` 边，已对照 OpenCASCADE 8.0 验证，对变形 / 导入网格自动做水密平面片缝合）、`.3mf`、`.stl`、`.obj`、`.svg`、`.png`，以及 `.blend`（通过可选 Blender 桥接）。用 `units("mm")`（或 `sculta eval --unit mm`；默认米）声明模型单位，`.3mf` / `.step` 会携带单位，`.glb` 则缩放为米。
+- **几何导入、减面与导出：** 纯 Rust 的 `.glb`（glTF 2.0 Y-up 几何、节点变换与 PBR 因子 —— 见[一次 `.glb` 往返能保留什么](https://github.com/wrong-nebula/sculta/blob/main/docs/reference/language-and-formats.md#what-survives-a-glb-import--export-round-trip)）、`.obj`、`.stl` 导入器（`load("item.glb")`）、保拓扑 QEM 网格减面（`| decimate(0.5)`）、原生 `.glb`（PBR 因子 + 通过 `unwrap()` 生成的 LSCM UV）、解析式 B-Rep ISO 10303-21 `.step` AP214（提升 `PLANE`、`CYLINDRICAL_SURFACE`、`CONICAL_SURFACE`、`SPHERICAL_SURFACE` 与 `TOROIDAL_SURFACE`，并带精确的 `LINE` / `CIRCLE` / `ELLIPSE` / C¹ `B_SPLINE_CURVE` 边，已对照 OpenCASCADE 8.0 验证，对变形 / 导入网格自动回退为水密平面片）、`.3mf`、`.stl`、`.obj`、`.svg`、`.png`，以及仅导出的 `.blend`（通过可选的本地 Blender 桥接；见[格式矩阵](https://github.com/wrong-nebula/sculta/blob/main/docs/reference/language-and-formats.md#export-and-import-formats)）。用 `units("mm")`（或 `sculta eval --unit mm`；默认米）声明模型单位，`.3mf` / `.step` 会携带单位，`.glb` 则缩放为米。
 - **可选无头服务器（`sculta-server`）：** 独立、可选的 HTTP/1.1 worker crate（`cargo build --release -p sculta-server`，紧凑静态二进制，`< 5 MB` 的 scratch [`Dockerfile`](https://github.com/wrong-nebula/sculta/blob/main/Dockerfile)），对核心 `sculta` CLI、`sculta-mcp` 或 `sculta-3d` npm / WASM 包零影响。
 
 ---
@@ -112,6 +112,12 @@ sculta render --out preview.png script.sculta               # 4-view studio PNG 
 sculta draw --out blueprint.svg script.sculta               # dimensioned vector engineering blueprint
 ```
 
+当布尔结果依赖移动工具体（tool）才能得到时，严格求值会以 `SCULTA_BOOLEAN_APPROXIMATE` 回滚。CLI 默认使用严格模式，遇到这种情况会以退出码 3 结束，并且不写入任何输出。
+
+使用 `--no-strict` 或 `strict: false` 的会话可以查看结果。警告会报告模型单位下测得的工具体顶点最大位移；实际输出误差可能更大。可检查 eval 或 lint JSON 中的 `boolean_approximate`，或 GLB 中的 `asset.extras.boolean_approximate`。该标记覆盖整个场景，包括导出未受影响的零件。若要恢复严格求值与导出，请撤销被移动的操作、恢复干净的检查点，或重置场景。
+
+HTTP 二进制响应以及 JavaScript 一次性辅助函数 `exportMesh`、`renderPng` 与 `drawSvg`，即使在宽松（permissive）模式下也会拒绝已知存在近似的输出。请求 HTTP 时使用 `format=json` 可读取该警告；在 JavaScript 中，调用 `session.exportBytes(...)` 或 `session.exportSceneBytes(...)` 之前，先检查 `session.eval(code, { strict: false })` 返回的观察结果。
+
 ---
 
 ## npm 包（`sculta-3d`）
@@ -133,6 +139,24 @@ const obs = await evalPipe(`flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))`, { stric
 const glb = await exportMesh(`flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))`, "glb");
 const png = await renderPng(`flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))`, 512);
 ```
+
+要把预览叠加到另一张图片上，可使用 `session.exportViewPngBytes({ view: "top", transparent: true, labels: false })`。`transparent` 会写出 RGBA PNG；把 `labels` 设为 `false` 会居中显示模型并去掉视图名称与四宫格分隔线。两个选项互相独立，可用于单个零件或整个场景（`scene: true`）。
+
+### 原生二进制（Linux、macOS、Windows）
+
+从 v0.4.7 开始，安装脚本会校验压缩包的 SHA-256 校验和，并在不依赖 Rust 或 Node 的情况下安装 `sculta` 与 `sculta-mcp`。
+
+```bash
+# Linux（x86_64 / aarch64，静态 musl）与 macOS（Apple Silicon / Intel）→ ~/.local/bin
+curl -fsSL https://raw.githubusercontent.com/wrong-nebula/sculta/main/scripts/install.sh | sh
+```
+
+```powershell
+# Windows x64 → %LOCALAPPDATA%\sculta\bin
+irm https://raw.githubusercontent.com/wrong-nebula/sculta/main/scripts/install.ps1 | iex
+```
+
+也可以直接从 [Releases](https://github.com/wrong-nebula/sculta/releases/latest) 下载压缩包：`sculta-linux-{x86_64,aarch64}-musl.tar.gz`、`sculta-macos-{aarch64,x86_64}.tar.gz`、`sculta-windows-x86_64.zip`（以及对应的 `sculta-server-*` 压缩包）。
 
 ---
 
@@ -176,7 +200,7 @@ const engine = await loadSculta(fetch("/sculta.wasm"));
 
 ### 无网络沙箱（ChatGPT VM 与 AWS Lambda Python）
 
-GitHub Releases 提供静态的 `x86_64-unknown-linux-musl` 与 `aarch64-unknown-linux-musl` 二进制（`sculta` CLI 与 `sculta-server`），以及单文件离线套件（`sculta-sandbox-linux-x86_64.zip`，内含 `sculta`、[`sandbox/sculta.py`](https://github.com/wrong-nebula/sculta/blob/main/sandbox/sculta.py) 与 `SKILL.md`）。当挂载在 `noexec` 卷上时（例如 ChatGPT VM 的 `/mnt/data`），`sandbox/sculta.py` 会自动把二进制复制到 `/tmp/sculta` 并 `chmod +x`：
+GitHub Releases 提供静态的 `x86_64-unknown-linux-musl` 与 `aarch64-unknown-linux-musl` 二进制（`sculta` CLI、`sculta-mcp` 与 `sculta-server`），以及单文件离线套件（`sculta-sandbox-linux-x86_64.zip`，内含 `sculta`、[`sandbox/sculta.py`](https://github.com/wrong-nebula/sculta/blob/main/sandbox/sculta.py) 与 `SKILL.md`）。当挂载在 `noexec` 卷上时（例如 ChatGPT VM 的 `/mnt/data`），`sandbox/sculta.py` 会自动把二进制复制到 `/tmp/sculta` 并 `chmod +x`：
 
 ```python
 import sys, zipfile
@@ -281,9 +305,9 @@ print(sculta.eval_pipe(
 
 ## 贡献与路线图
 
-欢迎参与贡献！从这里开始：
+**Sculta 仅通过 [GitHub Issues](https://github.com/wrong-nebula/sculta/issues) 接受贡献。** 欢迎提交 bug 报告、可复现示例、功能请求与设计提案。Pull Request 已禁用，改动由维护者实现。
 
-- **贡献者指南：** [`CONTRIBUTING.md`](https://github.com/wrong-nebula/sculta/blob/main/CONTRIBUTING.md) —— 构建 / 测试命令、crate 布局、不可妥协的二进制 / token / 流形预算，以及设计评审流程。
+- **贡献者指南：** [`CONTRIBUTING.md`](https://github.com/wrong-nebula/sculta/blob/main/CONTRIBUTING.md) —— 一条 issue 应包含哪些内容、如何构建与测试 Sculta，以及指导开发的各项约束。
 - **公开路线图：** [`ROADMAP.md`](https://github.com/wrong-nebula/sculta/blob/main/ROADMAP.md) —— 当前已可用的能力、计划中的核心改进、可选的零膨胀插件，以及配套应用边界。
 - **蓝图与 RFC：** [`contribute/`](https://github.com/wrong-nebula/sculta/blob/main/contribute/README.md) —— [`sculta-print`](https://github.com/wrong-nebula/sculta/blob/main/contribute/sculta-print.md)（3D 打印 DFM 与多色 `.3mf`）、[`sculta-ue`](https://github.com/wrong-nebula/sculta/blob/main/contribute/sculta-ue.md)（UE5 / OpenUSD）、[`craftsmanship`](https://github.com/wrong-nebula/sculta/blob/main/contribute/craftsmanship.md) 与 [`retopo`](https://github.com/wrong-nebula/sculta/blob/main/contribute/retopo.md) 的详细规格。
 

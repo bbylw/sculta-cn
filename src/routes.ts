@@ -91,6 +91,7 @@ export const DOC_ROUTES: DocRoute[] = [
       { id: "planner", label: "跨引擎目标规划器" },
       { id: "mcp", label: "MCP 服务器配置" },
       { id: "cli", label: "直接调用 CLI" },
+      { id: "strict-boolean", label: "严格模式与布尔近似" },
     ],
     component: lazy(() => import("./pages/docs/Agents")),
   },
@@ -114,6 +115,7 @@ export const DOC_ROUTES: DocRoute[] = [
     toc: [
       { id: "install", label: "安装与运行" },
       { id: "api", label: "JS / TS API" },
+      { id: "native-binaries", label: "原生二进制" },
       { id: "workers", label: "Cloudflare Workers" },
       { id: "edge", label: "Edge 与浏览器" },
     ],

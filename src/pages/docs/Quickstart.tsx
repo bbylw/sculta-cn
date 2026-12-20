@@ -44,7 +44,10 @@ export default function Quickstart() {
 
       <Callout variant="tip" title="严格模式">
         <code>--strict</code> 会在流形 /
-        不变量检查失败时自动回滚这次求值，保证不会留下破损的网格。默认即严格。
+        不变量检查失败时自动回滚这次求值，保证不会留下破损的网格。默认即严格。当布尔结果依赖移动工具体才能得到时，严格求值会以{" "}
+        <code>SCULTA_BOOLEAN_APPROXIMATE</code> 回滚：CLI 以退出码 3 结束且不写入任何输出；用{" "}
+        <code>--no-strict</code> 可检查结果，完整说明见「AI
+        智能体接入」页面的「严格模式与布尔近似」一节。
       </Callout>
 
       <h2 id="cli">CLI 速查</h2>

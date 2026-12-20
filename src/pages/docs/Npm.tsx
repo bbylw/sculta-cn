@@ -86,7 +86,7 @@ export default function Npm() {
       </p>
       <CodeBlock code={EDGE_EXAMPLE} lang="js" title="edge / browser" />
       <p>
-        更完整的说明见上游的{" "}
+        更完整的说明见{" "}
         <a href={up("docs/how-to/embed-wasm-js.md")} target="_blank" rel="noreferrer">
           如何在 JS、Edge 与浏览器中嵌入 sculta-3d
         </a>

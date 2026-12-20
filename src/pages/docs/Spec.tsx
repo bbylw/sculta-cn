@@ -62,7 +62,7 @@ export default function Spec() {
       </div>
 
       <Callout variant="note" title="更完整的语言文档">
-        语法、单位与格式矩阵的完整说明在上游的{" "}
+        语法、单位与格式矩阵的完整说明见{" "}
         <a href={up("docs/reference/language-and-formats.md")} target="_blank" rel="noreferrer">
           语言、单位与格式参考
         </a>

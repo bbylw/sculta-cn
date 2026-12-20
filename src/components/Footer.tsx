@@ -7,7 +7,7 @@ export function Footer() {
 
   return (
     <footer className="mt-20 border-t border-line bg-panel/50">
-      <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[0.8fr_1fr_1fr] lg:px-8">
+      <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_auto] lg:px-8">
         <div>
           <Link
             to="/"
@@ -29,33 +29,7 @@ export function Footer() {
         </div>
 
         <div>
-          <p className="font-mono text-[11px] tracking-wider text-fg-dim uppercase">站内</p>
-          <ul className="mt-3 space-y-2 text-[13px] text-fg-muted">
-            <li>
-              <Link to="/docs" className="transition-colors hover:text-fg">
-                文档索引
-              </Link>
-            </li>
-            <li>
-              <Link to="/docs/quickstart" className="transition-colors hover:text-fg">
-                快速开始
-              </Link>
-            </li>
-            <li>
-              <Link to="/docs/benchmarks" className="transition-colors hover:text-fg">
-                基准测试
-              </Link>
-            </li>
-            <li>
-              <Link to="/playground" className="transition-colors hover:text-fg">
-                在线试玩
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <p className="font-mono text-[11px] tracking-wider text-fg-dim uppercase">上游</p>
+          <p className="font-mono text-[11px] tracking-wider text-fg-dim uppercase">项目</p>
           <ul className="mt-3 space-y-2 text-[13px] text-fg-muted">
             <li>
               <a
@@ -94,7 +68,7 @@ export function Footer() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-4 font-mono text-[11px] text-fg-dim sm:px-6 lg:px-8">
           <span>Sculta v{SITE.version}</span>
-          <span>本站与上游项目无隶属关系</span>
+          <span>Sculta 是 wrong-nebula 的开源项目</span>
         </div>
       </div>
     </footer>

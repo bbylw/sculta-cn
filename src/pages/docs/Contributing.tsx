@@ -39,7 +39,7 @@ export default function Contributing() {
       <h2 id="license">许可</h2>
       <p>
         Sculta 采用 <strong>GNU General Public License v3.0 或更高版本</strong>（
-        <code>{SITE.license}</code>）， 详见上游的{" "}
+        <code>{SITE.license}</code>）， 详见{" "}
         <a href={SITE.licenseUrl} target="_blank" rel="noreferrer">
           LICENSE
         </a>
@@ -47,8 +47,7 @@ export default function Contributing() {
       </p>
 
       <Callout variant="note" title="关于本站">
-        本站内容译自上游 README 与文档中心，与上游项目无隶属关系。Sculta 本体的版权与许可归
-        wrong-nebula 所有。
+        本站内容译自项目 README 与文档中心；Sculta 的版权与许可归 wrong-nebula 所有。
       </Callout>
     </>
   );

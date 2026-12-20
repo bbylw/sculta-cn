@@ -11,9 +11,9 @@ export default function Benchmarks() {
       <Viewport
         className="my-6"
         src="/upstream/benchmarks.png"
-        alt="上游 README 中的 12 模型基准结果图"
-        meta="上游 README 配图"
-        caption="上游 README 的基准结果图：12 个模型的 IoU 与 token 降幅，以及 67 组配对试验的汇总。"
+        alt="项目 README 中的 12 模型基准结果图"
+        meta="README 配图"
+        caption="README 的基准结果图：12 个模型的 IoU 与 token 降幅，以及 67 组配对试验的汇总。"
       />
 
       {BENCH_TABLES.map((table) => (

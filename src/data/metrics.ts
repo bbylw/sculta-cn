@@ -1,4 +1,4 @@
-/** 首屏关键数字（均来自上游 README 的对比表）。 */
+/** 首屏关键数字（均来自项目 README 的对比表）。 */
 export const HERO_STATS = [
   { value: "15.3 ms", label: "冷启动求值 + GLB 导出", note: "8 模型套件" },
   { value: "~1.7 MB", label: "原生二进制体积", note: "WASM ~0.8 MB" },

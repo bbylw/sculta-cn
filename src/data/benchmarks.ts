@@ -163,7 +163,7 @@ export const CROSS_LAB: BenchTable = {
   ],
   footnotes: [
     "* 在后续 v0.2+ 的保环倒角修复之后，claude-haiku-5.5 提升到 6/6（100%）Pass@1（10,920 API token），所有 4 个复测模型均达到 24/24（100%）Pass@2（平均 IoU 0.980）。",
-    "† 完成 1 组配对任务（flange_plate：1 次 Sculta 对 3 轮 bpy）之后，上游供应商返回 HTTP 400。",
+    "† 完成 1 组配对任务（flange_plate：1 次 Sculta 对 3 轮 bpy）之后，模型服务商返回 HTTP 400。",
   ],
 };
 

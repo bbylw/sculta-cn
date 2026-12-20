@@ -36,9 +36,9 @@ export default function Quickstart() {
         />
         <Viewport
           src="/upstream/quad-views.png"
-          alt="上游 README 中的 4 视图渲染示意图"
-          meta="上游 README 配图"
-          caption="上游 README 的配图：4 视图渲染、语义选择器、事务性保护与空间差异。"
+          alt="项目 README 中的 4 视图渲染示意图"
+          meta="README 配图"
+          caption="README 的配图：4 视图渲染、语义选择器、事务性保护与空间差异。"
         />
       </div>
 
@@ -75,7 +75,7 @@ export default function Quickstart() {
         </table>
       </div>
       <p>
-        完整的参数、退出码与原生 / WASM 一致性说明见上游的{" "}
+        完整的参数、退出码与原生 / WASM 一致性说明见{" "}
         <a href={up("docs/reference/cli.md")} target="_blank" rel="noreferrer">
           CLI 参考
         </a>

@@ -1,4 +1,4 @@
-/** 上游 README 中的代码片段（保持原文，仅供各页面复用）。 */
+/** 项目 README 中的代码片段（保持原文，仅供各页面复用）。 */
 
 export const FLANGE_SCRIPT = `flange = box(4, 2, 0.4)
   | mat("brushed_steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)

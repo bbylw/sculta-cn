@@ -145,7 +145,7 @@ export default function Agents() {
       </p>
 
       <Callout variant="note" title="导出装配体">
-        需要在一个 GLB 里保留两个命名零件时，见上游的{" "}
+        需要在一个 GLB 里保留两个命名零件时，见{" "}
         <a
           href="https://github.com/wrong-nebula/sculta/blob/main/AGENTS.md#export-two-named-parts-in-one-glb"
           target="_blank"

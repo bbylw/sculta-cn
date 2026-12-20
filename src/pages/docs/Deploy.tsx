@@ -47,7 +47,7 @@ export default function Deploy() {
       <p>
         可选的无头服务器 <code>sculta-server</code> 是一个独立的 HTTP/1.1 worker crate（
         <code>cargo build --release -p sculta-server</code>）， 镜像可以小到 <code>&lt; 5 MB</code>{" "}
-        的 <code>FROM scratch</code> Dockerfile。部署细节见上游的{" "}
+        的 <code>FROM scratch</code> Dockerfile。部署细节见{" "}
         <a href={up("docs/how-to/deploy-http-server.md")} target="_blank" rel="noreferrer">
           如何部署 Sculta
         </a>

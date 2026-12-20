@@ -7,7 +7,7 @@ export default function DocsIndex() {
   return (
     <>
       <h2 id="site">站内文档</h2>
-      <p>下面这些页面覆盖上游 README 的全部章节，并补充了可以直接运行的示例与真实渲染结果。</p>
+      <p>下面这些页面覆盖项目 README 的全部章节，并补充了可以直接运行的示例与真实渲染结果。</p>
       <div className="my-5 grid gap-3 sm:grid-cols-2">
         {DOC_ROUTES.filter((route) => route.path !== "/docs").map((route) => (
           <Link
@@ -26,15 +26,15 @@ export default function DocsIndex() {
         ))}
       </div>
 
-      <h2 id="upstream">上游文档中心</h2>
+      <h2 id="official">官方文档中心</h2>
       <p>
-        更深入的内容（教程、how-to、参考与设计说明）位于上游仓库的{" "}
+        更深入的内容（教程、how-to、参考与设计说明）位于 GitHub 仓库的{" "}
         <a href={up("docs/README.md")} target="_blank" rel="noreferrer">
           文档中心（docs/README.md）
         </a>
         。按目标挑选入口：
       </p>
-      <div className="table-wrap my-4" tabIndex={0} role="region" aria-label="上游文档中心指南">
+      <div className="table-wrap my-4" tabIndex={0} role="region" aria-label="官方文档中心指南">
         <table>
           <thead>
             <tr>
@@ -99,7 +99,7 @@ export default function DocsIndex() {
       <p>
         归档的基准与工程报告（扩展基准报告、独立验证报告、各阶段审计等）仍保留在{" "}
         <a href={upTree("docs")} target="_blank" rel="noreferrer">
-          上游 docs 目录
+          仓库 docs 目录
         </a>
         。
       </p>

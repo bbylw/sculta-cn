@@ -75,7 +75,7 @@ export const AGENT_ENTRY_POINTS = [
   },
 ];
 
-/** 上游文档中心的指南（README 的 Documentation 表）。 */
+/** 官方文档中心的指南（README 的 Documentation 表）。 */
 export const UPSTREAM_GUIDES: { goal: string; links: { label: string; path: string }[] }[] = [
   {
     goal: "一步步构建你的第一个水密 3D 零件",

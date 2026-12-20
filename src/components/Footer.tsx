@@ -1,4 +1,4 @@
-import { ArrowUpRight, Download, GitBranch, Package } from "lucide-react";
+import { Download, GitBranch, Package } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import { SITE } from "../data/site";
 import { Mark } from "./Header";
@@ -6,7 +6,7 @@ import { Mark } from "./Header";
 const PROJECT_LINKS = [
   {
     href: SITE.repo,
-    label: "GitHub 仓库",
+    label: "GitHub",
     note: "wrong-nebula/sculta",
     icon: GitBranch,
   },
@@ -103,10 +103,6 @@ export function Footer() {
                           {item.note}
                         </span>
                       </span>
-                      <ArrowUpRight
-                        className="size-3.5 shrink-0 text-fg-dim transition-all duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
-                        aria-hidden="true"
-                      />
                     </a>
                   </li>
                 );

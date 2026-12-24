@@ -33,11 +33,23 @@ for (const preset of presets) {
     if (!obs.ok) throw new Error(obs.text.split("\n")[0]);
     writeFileSync(
       p(`public/renders/${preset.id}-quad.png`),
-      session.exportScenePngBytes(1024, "quad"),
+      session.exportViewPngBytes({
+        scene: true,
+        size: 1024,
+        view: "quad",
+        transparent: true,
+        labels: true,
+      }),
     );
     writeFileSync(
       p(`public/renders/${preset.id}-iso.png`),
-      session.exportScenePngBytes(1024, "iso"),
+      session.exportViewPngBytes({
+        scene: true,
+        size: 1024,
+        view: "iso",
+        transparent: true,
+        labels: false,
+      }),
     );
     writeFileSync(p(`public/renders/${preset.id}.svg`), session.exportSceneSvg());
     process.stdout.write(`  ✓ ${preset.id.padEnd(12)} ${obs.elapsed_ms.toFixed(1)} ms\n`);
@@ -61,7 +73,13 @@ for (const step of pipeline.steps) {
     writeFileSync(p(`public/renders/pipe-${step.id}.svg`), session.exportSceneSvg());
     writeFileSync(
       p(`public/renders/pipe-${step.id}-iso.png`),
-      session.exportScenePngBytes(768, "iso"),
+      session.exportViewPngBytes({
+        scene: true,
+        size: 768,
+        view: "iso",
+        transparent: true,
+        labels: false,
+      }),
     );
     const query = obs.text.split("\n").find((line) => line.startsWith("query:")) ?? null;
     pipelineStats.push({
@@ -88,7 +106,69 @@ writeFileSync(
   `${JSON.stringify(pipelineStats, null, 2)}\n`,
 );
 
-// 4) 语言参考（`sculta spec` 原文输出）
+// 4) 首屏舞台：同一个法兰在四种诊断渲染模式下的真实输出（透明底，叠在纸面上）
+const HERO_MODES = ["shaded", "section", "wire", "scale"];
+const heroCode = pipeline.lines.slice(0, pipeline.steps.at(-1).upTo).join("\n");
+{
+  const session = engine.createSession();
+  try {
+    const obs = session.eval(heroCode, { strict: true });
+    if (!obs.ok) throw new Error(obs.text.split("\n")[0]);
+    for (const mode of HERO_MODES) {
+      writeFileSync(
+        p(`public/renders/hero-${mode}.png`),
+        session.exportViewPngBytes({
+          view: "iso",
+          size: 1100,
+          mode,
+          transparent: true,
+          labels: false,
+          scene: true,
+        }),
+      );
+    }
+    process.stdout.write(`  ✓ hero modes    ${HERO_MODES.join(" / ")}\n`);
+  } catch (error) {
+    failed.push(`hero: ${error instanceof Error ? error.message : String(error)}`);
+  } finally {
+    session.free();
+  }
+}
+
+// 5) 诊断模式样张：四个零件各挑一种模式，避免与首屏重复
+const MODE_SAMPLES = [
+  ["mug", "section"],
+  ["gear", "wire"],
+  ["enclosure", "scale"],
+  ["assembly", "shaded"],
+];
+for (const [presetId, mode] of MODE_SAMPLES) {
+  const preset = presets.find((item) => item.id === presetId);
+  if (!preset) continue;
+  const session = engine.createSession();
+  try {
+    const obs = session.eval(preset.code, { strict: true });
+    if (!obs.ok) throw new Error(obs.text.split("\n")[0]);
+    writeFileSync(
+      p(`public/renders/mode-${presetId}.png`),
+      session.exportViewPngBytes({
+        view: "iso",
+        size: 900,
+        mode,
+        transparent: true,
+        labels: false,
+        scene: true,
+      }),
+    );
+    process.stdout.write(`  ✓ mode:${presetId.padEnd(10)} ${mode}\n`);
+  } catch (error) {
+    failed.push(`mode:${presetId}: ${error instanceof Error ? error.message : String(error)}`);
+  } finally {
+    session.free();
+  }
+}
+
+// 5) 语言参考（`sculta spec` 原文输出）
 const spec = engine.spec();
 writeFileSync(
   p("src/generated/sculta-spec.ts"),

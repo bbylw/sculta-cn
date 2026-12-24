@@ -3,7 +3,7 @@
 **面向 AI 智能体的纯 Rust 无头 3D 多面体建模引擎：~1.7 MB 原生 / ~0.8 MB WASM，自带 CLI、WASM 库与 MCP 服务器。**
 
 <p align="center">
-  <img src="public/renders/hero-section.png" alt="支架零件的剖面诊断渲染" width="72%" />
+  <img src="assets/readme-hero.png" alt="支架零件的剖面诊断渲染" width="72%" />
 </p>
 
 Sculta 用一个纯 Rust 二进制替掉无头 Blender 的建模、布尔与棚拍预览流程：以紧凑的声明式管道语言（`Sculta-Pipe`）、语义化的边面选择器、默认严格的水密 CSG 布尔、事务性快照与零 GPU 棚拍渲染器，取代 953 MB 的桌面栈与脆弱的 `bpy` 脚本。
@@ -62,7 +62,7 @@ PIPE
 ```
 
 <p align="center">
-  <img src="public/upstream/quad-views.png" alt="内置纯 Rust 4 视图棚拍渲染" width="100%" />
+  <img src="assets/readme-quad-views.png" alt="内置纯 Rust 4 视图棚拍渲染" width="100%" />
 </p>
 
 ---
@@ -285,7 +285,7 @@ print(sculta.eval_pipe(
 所有模型都在原版无头 **Blender 5.3.0（`bpy`）** 与 **Sculta（`Sculta-Pipe`）** 之间正面对比，覆盖 6 个跨类别精确尺寸任务（`flange_plate`、`pipe_tee`、`beveled_enclosure`、`hex_nut`、`subdiv_mug`、`pedestal_bowl`），并用 `trimesh` + `scipy` 独立验证（Chamfer 距离、Hausdorff-99、广义绕数体积 IoU、水密/零非流形检查，以及 16 层平面可切性）。
 
 <p align="center">
-  <img src="public/upstream/benchmarks.png" alt="12 模型基准结果：Sculta 与原版 Blender 5.3" width="100%" />
+  <img src="assets/readme-benchmarks.png" alt="12 模型基准结果：Sculta 与原版 Blender 5.3" width="100%" />
 </p>
 
 ### 1. 跨实验室结果 —— 9 个实验室的 12 个模型（`low` 推理强度）

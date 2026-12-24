@@ -24,16 +24,19 @@ export const MCP_CONFIG = `{
   "mcpServers": {
     "sculta": {
       "command": "npx",
-      "args": ["-y", "-p", "sculta-3d", "sculta-mcp"]
+      "args": ["-y", "-p", "sculta-3d", "sculta-mcp", "--root", "/path/to/project"]
     }
   }
 }`;
 
 export const CLI_COMMANDS = `sculta spec                                                # ~485-token language reference
+sculta spec --topic stdlib                                  # lazy mechanical macro catalog (0 base-schema tokens)
 sculta eval --strict --critique --out out.glb script.sculta # transactional eval + 0-tok clean critique
-sculta inspect part.stl                                    # invariants + compiled CAD facts (planes, bores, wall thickness)
-sculta lint --json script.sculta                            # Layer A geometric lint + contact graph
-sculta render --out preview.png script.sculta               # 4-view studio PNG (~2.8 ms, zero GPU)
+sculta inspect part.usdz                                    # invariants + compiled CAD facts (17 mesh/2D formats)
+sculta convert model.fbx -o web.glb,ar.usdz,cad.step,preview.png  # 20-format converter, one pass
+sculta convert logo.svg --extrude 5 -o sign.3mf             # 2D SVG/DXF -> watertight 3D extrusion
+sculta lint --json --profile print script.sculta            # Layer A geometric lint + contact graph
+sculta render --mode section --out cutaway.png script.sculta # diagnostic modes: shaded|section|wire|scale
 sculta draw --out blueprint.svg script.sculta               # dimensioned vector engineering blueprint`;
 
 export const NPM_INSTALL = `npm install sculta-3d          # JS/TS ESM + WASM library + CLI + MCP server
@@ -83,3 +86,52 @@ curl -fsSL https://raw.githubusercontent.com/wrong-nebula/sculta/main/scripts/in
 
 export const NATIVE_INSTALL_PS1 = `# Windows x64 → %LOCALAPPDATA%\\sculta\\bin
 irm https://raw.githubusercontent.com/wrong-nebula/sculta/main/scripts/install.ps1 | iex`;
+
+/** 首屏脚本：与 src/data/pipeline.json 的最终形态一致。 */
+export const HERO_SCRIPT = `units("mm")
+
+plate = box(72, 42, 8) | bevel(vertical, 5, segs=3)
+holder = plate
+  | add(cyl(11, 20) | move(-18, 0, 8))
+  | add(box(26, 6, 12) | move(6, 0, 8))
+  | cut(cyl(5.5, 40) | move(-18, 0, 0))
+  | cut(cyl(3.2, 20), at=[(22, -12, 0), (22, 12, 0)])
+  | mat("studio_clay", color=(0.63, 0.6, 0.54), metallic=0.2, roughness=0.55)
+
+section(holder, 4.0)`;
+
+/** 通用转换器的典型调用。 */
+export const CONVERT_EXAMPLES = `# 一次转换，同时产出网页、AR 与 CAD
+sculta convert model.fbx -o web.glb,ar.usdz,cad.step
+
+# 单位与轴向同时换算，并输出 ASCII STL
+sculta convert --from-unit in --to-unit mm model.obj
+
+# 2D 轮廓拉伸成水密实体，孔洞自动嵌套
+sculta convert logo.svg --extrude 5 -o sign.3mf
+
+# 3D 实体切出 z = 0 处的激光 / CNC 路径
+sculta convert flange.step --section 0 -o cut.dxf`;
+
+/** 声明式契约：失败即回滚，退出码 3。 */
+export const CONTRACT_EXAMPLE = `units("mm")
+
+base = box(60, 40, 8) | cut(cyl(6, 20))
+pin = cyl(6, 24) | move(0, 0, 8)
+
+assert grounded(base, z=0)
+assert connected([base, pin])
+assert clearance(base, pin) == 0
+assert volume(pin) > 2000, "pin too light"`;
+
+/** `sculta spec --topic stdlib` 暴露的机加工宏。 */
+export const STDLIB_MACROS = [
+  "cbore_hole",
+  "heatset_boss",
+  "snap_hook",
+  "gusset",
+  "pip_hinge_leaf",
+  "living_hinge_cuts",
+  "d_shaft",
+  "oring_groove",
+];

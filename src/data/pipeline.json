@@ -1,37 +1,49 @@
 {
-  "id": "flange",
-  "unit": "m",
+  "id": "holder",
+  "unit": "mm",
   "lines": [
-    "flange = box(4, 2, 0.4)",
-    "  | mat(\"brushed_steel\", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)",
-    "  | cut(cyl(0.5, 1))",
-    "  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])",
-    "section(flange, 0.0)"
+    "units(\"mm\")",
+    "",
+    "plate = box(72, 42, 8) | bevel(vertical, 5, segs=3)",
+    "holder = plate",
+    "  | add(cyl(11, 20) | move(-18, 0, 8))",
+    "  | add(box(26, 6, 12) | move(6, 0, 8))",
+    "  | cut(cyl(5.5, 40) | move(-18, 0, 0))",
+    "  | cut(cyl(3.2, 20), at=[(22, -12, 0), (22, 12, 0)])",
+    "  | mat(\"studio_clay\", color=(0.63, 0.6, 0.54), metallic=0.2, roughness=0.55)",
+    "",
+    "section(holder, 4.0)"
   ],
   "steps": [
     {
       "id": "base",
       "label": "底板",
-      "upTo": 2,
-      "note": "一个 4 × 2 × 0.4 的板，附带材质。"
-    },
-    {
-      "id": "bore",
-      "label": "中心孔",
       "upTo": 3,
-      "note": "布尔差集打出中心通孔。"
+      "note": "72 × 42 × 8 mm 的底板，竖边一次倒出三段圆角。"
     },
     {
-      "id": "bolts",
-      "label": "安装孔",
-      "upTo": 4,
-      "note": "一次 cut 批量打四个孔。"
+      "id": "boss",
+      "label": "凸台",
+      "upTo": 5,
+      "note": "并集加一个圆柱凸台，位置由 move 决定。"
+    },
+    {
+      "id": "rib",
+      "label": "加强筋",
+      "upTo": 6,
+      "note": "再加一条筋板，结果仍是一个水密实体。"
+    },
+    {
+      "id": "holes",
+      "label": "孔位",
+      "upTo": 8,
+      "note": "一次 cut 批量打两只安装孔，凸台中心再镗一个通孔。"
     },
     {
       "id": "section",
-      "label": "截面查询",
-      "upTo": 5,
-      "note": "几何不变，返回 z = 0 处的环与面积。"
+      "label": "截面",
+      "upTo": 11,
+      "note": "几何不变，返回 z = 4.0 处的截面环与面积。"
     }
   ]
 }

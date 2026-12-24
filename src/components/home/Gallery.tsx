@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { Box, Compass, LayoutGrid } from "lucide-react";
 import { PRESETS, renderUrl } from "../../data/presets";
 
 const VIEWS = [
-  { id: "iso", label: "等轴测", icon: Box },
-  { id: "quad", label: "4 视图", icon: LayoutGrid },
-  { id: "svg", label: "工程蓝图", icon: Compass },
+  { id: "iso", label: "等轴测" },
+  { id: "quad", label: "四视图" },
+  { id: "svg", label: "工程蓝图" },
 ] as const;
 
 type View = (typeof VIEWS)[number]["id"];
@@ -20,10 +19,9 @@ export function Gallery() {
         <div
           role="group"
           aria-label="图库视图模式"
-          className="inline-flex items-center rounded-xl border border-line bg-panel p-1"
+          className="inline-flex items-center border border-line"
         >
           {VIEWS.map((item) => {
-            const Icon = item.icon;
             const active = view === item.id;
             return (
               <button
@@ -31,13 +29,12 @@ export function Gallery() {
                 type="button"
                 onClick={() => setView(item.id)}
                 aria-pressed={active}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[12px] transition-colors ${
+                className={`-ml-px border-l border-line px-3.5 py-2 font-mono text-[11.5px] tracking-[0.04em] transition-colors first:ml-0 first:border-l-0 ${
                   active
-                    ? "bg-accent font-medium text-accent-ink"
+                    ? "bg-accent-soft font-medium text-accent"
                     : "text-fg-muted hover:bg-elevated hover:text-fg"
                 }`}
               >
-                <Icon className="size-3.5" aria-hidden="true" />
                 <span>{item.label}</span>
               </button>
             );
@@ -71,7 +68,7 @@ export function Gallery() {
                   view === "svg" ? "cyanotype-target" : ""
                 }`}
               />
-              <span className="absolute top-3 right-3 rounded-md border border-line bg-panel/85 px-1.5 py-0.5 font-mono text-[10.5px] text-fg-muted backdrop-blur-xs">
+              <span className="absolute top-3 right-3 border border-line bg-paper/90 px-1.5 py-0.5 font-mono text-[10px] text-fg-dim">
                 {preset.unit}
               </span>
             </div>

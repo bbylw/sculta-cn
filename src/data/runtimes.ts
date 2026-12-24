@@ -96,6 +96,11 @@ export const VOCABULARY = [
       "smooth",
       "inst",
       "units",
+      "smooth_add",
+      "smooth_cut",
+      "smooth_intersect",
+      "repair",
+      "decimate",
     ],
   },
   {
@@ -114,6 +119,15 @@ export const VOCABULARY = [
   },
   {
     title: "查询",
-    items: ["clearance(a, b)", "section(part, z)", "features(part)"],
+    items: [
+      "clearance(a, b)",
+      "section(part, z)",
+      "features(part)",
+      "volume",
+      "grounded",
+      "connected",
+      "swing_clear",
+      "slide_clear",
+    ],
   },
 ];

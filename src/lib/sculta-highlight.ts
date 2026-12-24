@@ -10,16 +10,34 @@ const PRIMS = new Set([
   "loft",
   "sheet",
   "gear",
+  "facets",
   "arc_tube",
   "tube",
   "thread",
   "text3d",
+  "rect2d",
+  "circle2d",
+  "ellipse2d",
+  "slot2d",
+  "regpoly2d",
 ]);
 
 const OPS = new Set([
   "add",
   "cut",
   "intersect",
+  "smooth_add",
+  "smooth_cut",
+  "smooth_intersect",
+  "sadd",
+  "scut",
+  "sintersect",
+  "union2d",
+  "cut2d",
+  "intersect2d",
+  "fillet2d",
+  "chamfer2d",
+  "offset2d",
   "mirror",
   "array",
   "radial",
@@ -28,6 +46,8 @@ const OPS = new Set([
   "bevel",
   "extrude",
   "inset",
+  "grid_on",
+  "repair",
   "move",
   "rot",
   "scale",
@@ -50,16 +70,38 @@ const OPS = new Set([
   "remesh",
   "bisect",
   "load",
+  "tangents",
+  "vcolor",
+  "pivot",
 ]);
 
-const QUERIES = new Set(["clearance", "section", "features"]);
+const QUERIES = new Set([
+  "clearance",
+  "section",
+  "section_loops",
+  "section_area",
+  "features",
+  "volume",
+  "size_x",
+  "size_y",
+  "size_z",
+  "grounded",
+  "connected",
+  "swing_clear",
+  "slide_clear",
+  "chord_tol",
+]);
 
 const SELECTORS = new Set([
   "vertical",
+  "horizontal",
   "top_rim",
   "bottom_rim",
   "outer_rim",
   "sharp",
+  "seam",
+  "between",
+  "boundary",
   "all",
   "top",
   "bottom",
@@ -72,7 +114,18 @@ const SELECTORS = new Set([
   "z",
 ]);
 
-const KEYWORDS = new Set(["def", "del", "units", "pass", "range"]);
+const KEYWORDS = new Set([
+  "def",
+  "del",
+  "units",
+  "pass",
+  "range",
+  "assert",
+  "checkpoint",
+  "rollback",
+  "undo",
+  "import",
+]);
 
 const TOKEN =
   /#[^\n]*|\/\/[^\n]*|"[^"\n]*"|'[^'\n]*'|\b\d+(?:\.\d+)?\b|[A-Za-z_][A-Za-z0-9_]*|\s+|[|()[\]{},=]|[^\s]/g;
@@ -112,7 +165,7 @@ function classify(token: string, code: string, start: number, end: number): stri
   return null;
 }
 
-/** 把 Sculta-Pipe 源码着色为带 `tok-*` 类名的 HTML 片段。 */
+/** 把 Sculta-Pipe 源码着色为带 `sculta-token` 类名的 HTML 片段。 */
 export function highlightSculta(code: string): string {
   let html = "";
   let last = 0;
@@ -123,7 +176,9 @@ export function highlightSculta(code: string): string {
     const start = match.index;
     html += escape(code.slice(last, start));
     const kind = classify(token, code, start, start + token.length);
-    html += kind ? `<span class="tok-${kind}">${escape(token)}</span>` : escape(token);
+    html += kind
+      ? `<span class="sculta-token sculta-${kind}">${escape(token)}</span>`
+      : escape(token);
     last = start + token.length;
   }
   html += escape(code.slice(last));

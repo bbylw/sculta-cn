@@ -160,6 +160,22 @@ export const DOC_ROUTES: DocRoute[] = [
     component: lazy(() => import("./pages/docs/Spec")),
   },
   {
+    path: "/docs/convert",
+    group: "参考与数据",
+    nav: "格式转换",
+    title: "格式转换（sculta convert）",
+    description: "20 种格式的读入与写出、单位与轴向换算、2D 轮廓拉伸与剖面切出，以及导入修补。",
+    keywords: ["convert", "格式", "glb", "step", "3mf", "stl", "usdz", "dxf", "svg", "单位", "轴向"],
+    toc: [
+      { id: "overview", label: "一条命令，20 种格式" },
+      { id: "formats", label: "格式矩阵" },
+      { id: "units", label: "单位与轴向" },
+      { id: "two-d", label: "2D 与 3D 互通" },
+      { id: "repair", label: "导入修补与预览" },
+    ],
+    component: lazy(() => import("./pages/docs/Convert")),
+  },
+  {
     path: "/docs/benchmarks",
     group: "参考与数据",
     nav: "基准测试",

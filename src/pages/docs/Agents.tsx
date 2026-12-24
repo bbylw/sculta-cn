@@ -7,13 +7,18 @@ import { up } from "../../data/site";
 
 const ENGINES = [
   {
+    name: "Clipen",
+    role: "2D 矢量与排料",
+    href: "https://github.com/wrong-nebula/clipen",
+  },
+  {
     name: "Sculta",
-    role: "几何与 CAD 导出",
+    role: "3D 实体与 CAD 导出",
     href: "https://github.com/wrong-nebula/sculta",
   },
   {
     name: "Hullyeah",
-    role: "网格条件化与碰撞凸包",
+    role: "重拓扑与烘焙",
     href: "https://github.com/wrong-nebula/hullyeah",
   },
   {
@@ -28,8 +33,8 @@ const ENGINES = [
   },
   {
     name: "RootCause",
-    role: "可选的世界生成",
-    href: "https://github.com/wrong-nebula/sculta/blob/main/examples/goal-planner/README.md#rootcause-environments",
+    role: "地形与散布",
+    href: "https://github.com/wrong-nebula/rootcause",
   },
 ];
 
@@ -43,7 +48,7 @@ export default function Agents() {
 
       <h2 id="setup">让 Agent 自己完成安装</h2>
       <p>把下面这段粘贴到 Claude Code、Codex、Cursor 或 Antigravity：</p>
-      <div className="my-4 flex items-start gap-3 rounded-lg border border-line bg-panel p-4">
+      <div className="my-4 flex items-start gap-3 border border-line bg-panel p-4">
         <span className="mt-0.5 font-mono text-[12px] text-accent select-none">&gt;</span>
         <p className="!my-0 flex-1 font-mono text-[12.5px] leading-relaxed text-fg-muted">
           {AGENT_SETUP_PROMPT}
@@ -70,13 +75,12 @@ export default function Agents() {
 
       <h2 id="planner">跨引擎目标规划器</h2>
       <p>
-        用单个 Sculta 生产者完成 CAD
-        导出，或者把它的网格直接交给渲染器。当目标需要时，条件化与动画也可用。目标规划器从请求的输出反向推导，选择生产者并复用共享的前置步骤；刚性装配只是其中一种可选配方。
+        规划器是一个独立项目：它从目标输出反向推导，选出需要的生产者，并复用六个引擎之间共享的前置步骤。Sculta 只负责实体与 CAD 一支，网格可以继续交给渲染、拓扑与绑定。
       </p>
       <p>
         参考：
         <a
-          href="https://github.com/wrong-nebula/sculta/blob/main/examples/goal-planner/README.md"
+          href="https://github.com/wrong-nebula/planner"
           target="_blank"
           rel="noreferrer"
         >

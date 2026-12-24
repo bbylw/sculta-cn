@@ -4,11 +4,13 @@ import { SCULTA_NPM_VERSION, SCULTA_SPEC } from "../../generated/sculta-spec";
 import { up } from "../../data/site";
 
 const TOPICS = [
-  { id: "deform", label: "deform", note: "solidify、deform" },
-  { id: "curves", label: "curves", note: "bezier、nurbs、sweep" },
-  { id: "uv", label: "uv", note: "unwrap、decimate" },
-  { id: "remesh", label: "remesh", note: "remesh、bisect、load" },
-  { id: "scene", label: "scene", note: "group、inst" },
+  { id: "deform", label: "deform", note: "solidify、deform、smooth_add / smooth_cut" },
+  { id: "curves", label: "curves", note: "bezier、nurbs、sweep、rect2d / fillet2d / cut2d" },
+  { id: "uv", label: "uv", note: "unwrap、tangents、decimate、顶点色" },
+  { id: "remesh", label: "remesh", note: "remesh、repair、bisect、load" },
+  { id: "scene", label: "scene", note: "group、inst、assert、swing_clear" },
+  { id: "stdlib", label: "stdlib", note: "八个机加工宏：沉头孔、热熔螺母柱、卡扣、角撑、铰链、D 轴、O 圈槽" },
+  { id: "limits", label: "limits", note: "语句、面数、范围与宏的硬上限" },
 ];
 
 export default function Spec() {
@@ -16,7 +18,7 @@ export default function Spec() {
     <>
       <p>
         <code>sculta spec</code> 会输出一份约 485 token 的语言参考，足够塞进任何 Agent
-        的上下文。下面是本站构建时用 sculta-3d {SCULTA_NPM_VERSION} 生成的原文输出。
+        的上下文。下面是用 sculta-3d {SCULTA_NPM_VERSION} 生成的原文输出。
       </p>
 
       <h2 id="output">sculta spec 输出</h2>

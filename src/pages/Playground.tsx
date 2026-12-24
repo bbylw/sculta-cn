@@ -134,7 +134,13 @@ export default function Playground() {
       if (targetMode === "svg") {
         setSvg(session.exportSceneSvg());
       } else {
-        const bytes = session.exportScenePngBytes(768, targetView);
+        const bytes = session.exportViewPngBytes({
+          scene: true,
+          size: 768,
+          view: targetView,
+          transparent: true,
+          labels: targetView === "quad",
+        });
         const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: "image/png" }));
         if (pngUrlRef.current) URL.revokeObjectURL(pngUrlRef.current);
         pngUrlRef.current = url;
@@ -267,7 +273,7 @@ export default function Playground() {
         </div>
         <div className="flex items-center gap-2 font-mono text-[11px]">
           <span
-            className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 ${
+            className={`inline-flex items-center gap-1.5 border px-2.5 py-1 ${
               status === "ready"
                 ? "border-ok/35 bg-ok-soft text-ok"
                 : status === "error"
@@ -283,7 +289,7 @@ export default function Playground() {
             </span>
           </span>
           {observation ? (
-            <span className="tnum rounded-md border border-line bg-panel px-2.5 py-1 text-fg-muted">
+            <span className="tnum border border-line bg-panel px-2.5 py-1 text-fg-muted">
               {observation.elapsed_ms.toFixed(1)} ms
             </span>
           ) : null}
@@ -292,7 +298,7 @@ export default function Playground() {
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start">
         {/* 编辑器 */}
-        <section className="overflow-hidden rounded-xl border border-line bg-panel">
+        <section className="overflow-hidden border border-line bg-panel">
           <div className="flex items-center gap-1.5 overflow-x-auto border-b border-line bg-elevated/60 px-3 py-2">
             <span className="mr-1 shrink-0 font-mono text-[11px] text-fg-dim">预设</span>
             {PRESETS.map((preset) => (
@@ -300,9 +306,9 @@ export default function Playground() {
                 key={preset.id}
                 type="button"
                 onClick={() => selectPreset(preset.id)}
-                className={`shrink-0 rounded-md px-2.5 py-1 text-[12px] transition-colors ${
+                className={`shrink-0 border border-transparent px-2.5 py-1 text-[12px] transition-colors ${
                   activePreset.id === preset.id
-                    ? "bg-accent font-medium text-accent-ink"
+                    ? "border-accent bg-accent-soft font-medium text-accent"
                     : "text-fg-muted hover:bg-elevated hover:text-fg"
                 }`}
               >
@@ -412,10 +418,10 @@ export default function Playground() {
 
         {/* 输出 */}
         <section className="space-y-4">
-          <div className="overflow-hidden rounded-xl border border-line bg-panel">
+          <div className="overflow-hidden border border-line bg-panel">
             <div className="flex flex-wrap items-center gap-2 border-b border-line bg-elevated/60 px-3 py-2">
               <span className="font-mono text-[11px] text-fg-dim">VIEWPORT</span>
-              <div className="flex items-center gap-1 rounded-md border border-line bg-panel p-0.5">
+              <div className="flex items-center gap-1 border border-line bg-panel p-0.5">
                 {(["png", "svg"] as const).map((item) => (
                   <button
                     key={item}
@@ -481,7 +487,7 @@ export default function Playground() {
               }`}
             >
               {rendering ? (
-                <span className="absolute top-3 right-3 z-10 rounded border border-black/10 bg-white/90 px-2 py-0.5 font-mono text-[11px] text-slate-600 shadow-xs backdrop-blur-xs">
+                <span className="absolute top-3 right-3 z-10 border border-line bg-paper/95 px-2 py-0.5 font-mono text-[11px] text-fg-dim">
                   渲染中…
                 </span>
               ) : null}
@@ -550,7 +556,13 @@ export default function Playground() {
                   const session = sessionRef.current;
                   if (!session) return;
                   download(
-                    session.exportScenePngBytes(1024, view),
+                    session.exportViewPngBytes({
+                      scene: true,
+                      size: 1024,
+                      view,
+                      transparent: true,
+                      labels: view === "quad",
+                    }),
                     `sculta-${activePreset.id}.png`,
                     "image/png",
                   );
@@ -582,7 +594,7 @@ export default function Playground() {
           </div>
 
           {/* 不变量 */}
-          <div className="overflow-hidden rounded-xl border border-line bg-panel">
+          <div className="overflow-hidden border border-line bg-panel">
             <div className="flex items-center justify-between border-b border-line bg-elevated/60 px-3 py-2 font-mono text-[11px]">
               <span className="text-fg-dim">不变量 · INVARIANTS</span>
               {parts.length > 0 ? (
@@ -673,7 +685,7 @@ export default function Playground() {
           </div>
 
           {/* lint */}
-          <div className="overflow-hidden rounded-xl border border-line bg-panel">
+          <div className="overflow-hidden border border-line bg-panel">
             <div className="flex items-center justify-between border-b border-line bg-elevated/60 px-3 py-2">
               <span className="font-mono text-[11px] text-fg-dim">工艺 lint · 接触图</span>
               <span
@@ -724,7 +736,7 @@ export default function Playground() {
       </div>
 
       {/* 语言参考 */}
-      <details className="smooth-details group mt-8 overflow-hidden rounded-xl border border-line bg-panel">
+      <details className="smooth-details group mt-8 overflow-hidden border border-line bg-panel">
         <summary className="flex cursor-pointer items-center gap-2 px-4 py-3 font-mono text-[12px] text-fg-muted transition-colors hover:bg-elevated/50 hover:text-fg">
           <ChevronRight
             className="size-3.5 text-fg-dim transition-transform group-open:rotate-90"
@@ -743,7 +755,7 @@ export default function Playground() {
         aria-labelledby={lightboxTitleId}
         onClose={() => setLightboxOpen(false)}
         {...({ closedby: "any" } as Record<string, string>)}
-        className="native-modal w-[min(64rem,calc(100vw-2rem))] max-h-[92vh] overflow-hidden rounded-2xl border border-line-strong bg-panel shadow-2xl"
+        className="native-modal w-[min(64rem,calc(100vw-2rem))] max-h-[92vh] overflow-hidden border border-line-strong bg-panel shadow-2xl"
       >
         {hasRender ? (
           <div className="flex max-h-[92vh] flex-col">

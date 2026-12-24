@@ -90,7 +90,7 @@ export default function Npm() {
         <a href={up("docs/how-to/embed-wasm-js.md")} target="_blank" rel="noreferrer">
           如何在 JS、Edge 与浏览器中嵌入 sculta-3d
         </a>
-        。本站的「在线试玩」页面就是用 <code>sculta-3d/edge</code> 在浏览器里直接跑的。
+        。「在线试玩」页面就是用 <code>sculta-3d/edge</code> 在浏览器里直接跑的。
       </p>
       <p className="font-mono text-[12px] text-fg-dim">
         当前站内引擎版本：sculta-3d {SCULTA_NPM_VERSION}（WASM）

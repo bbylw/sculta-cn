@@ -19,8 +19,16 @@ export default function Quickstart() {
       <CodeBlock code={QUICKSTART_NPM} lang="bash" title="终端" />
 
       <h2 id="native">方式二：构建原生 Rust 二进制（~1.7–1.8 MB）</h2>
-      <p>需要本地 Rust 工具链，产物是静态二进制：</p>
+      <p>
+        需要 Rust 1.82 或更高版本，产物是静态二进制。用 mise 管理工具链时先 <code>mise trust</code>{" "}
+        再 <code>mise install</code>，否则仓库里的版本文件不会生效：
+      </p>
       <CodeBlock code={QUICKSTART_NATIVE} lang="bash" title="终端" />
+      <p>
+        装好后跑一次 <code>sculta doctor</code> 自检：它会报告 CLI 版本、内置{" "}
+        <code>wasm/sculta.wasm</code> 的状态、可选的 node / npm 版本，以及{" "}
+        <code>SCULTA_MCP_ROOT</code> 是否有效。
+      </p>
 
       <h2 id="output">输出预览</h2>
       <p>
@@ -30,9 +38,9 @@ export default function Quickstart() {
       <div className="my-4 grid gap-4 lg:grid-cols-2">
         <Viewport
           src={renderUrl("flange", "quad")}
-          alt="本站用 Sculta 引擎渲染的法兰盘 4 视图"
+          alt="用 Sculta 引擎渲染的法兰盘 4 视图"
           meta="quad · 1024 px"
-          caption="本站构建时用 sculta-3d（WASM）渲染的 4 视图结果。"
+          caption="构建时用 sculta-3d（WASM）渲染的 4 视图结果。"
         />
         <Viewport
           src="/upstream/quad-views.png"

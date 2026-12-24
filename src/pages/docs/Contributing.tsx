@@ -46,8 +46,8 @@ export default function Contributing() {
         。
       </p>
 
-      <Callout variant="note" title="关于本站">
-        本站内容译自项目 README 与文档中心；Sculta 的版权与许可归 wrong-nebula 所有。
+      <Callout variant="note" title="内容来源">
+        以下文档对应项目 README 与文档中心；Sculta 的版权与许可归 wrong-nebula 所有。
       </Callout>
     </>
   );

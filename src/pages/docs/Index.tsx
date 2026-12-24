@@ -28,7 +28,7 @@ export default function DocsIndex() {
 
       <h2 id="official">官方文档中心</h2>
       <p>
-        更深入的内容（教程、how-to、参考与设计说明）位于 GitHub 仓库的{" "}
+        更深入的内容（教程、how-to、参考与设计说明）位于 GitHub 项目的{" "}
         <a href={up("docs/README.md")} target="_blank" rel="noreferrer">
           文档中心（docs/README.md）
         </a>
@@ -99,7 +99,7 @@ export default function DocsIndex() {
       <p>
         归档的基准与工程报告（扩展基准报告、独立验证报告、各阶段审计等）仍保留在{" "}
         <a href={upTree("docs")} target="_blank" rel="noreferrer">
-          仓库 docs 目录
+          docs 目录
         </a>
         。
       </p>

@@ -30,7 +30,7 @@ export const ENVIRONMENTS = {
 
 /** README 中列出的 CLI 速查。 */
 export const CLI_QUICK = [
-  { cmd: "sculta spec", note: "~485 token 的语言参考" },
+  { cmd: "sculta spec", note: "~485 token 的语言参考；--topic stdlib 只取机加工宏" },
   {
     cmd: "sculta eval --strict --critique --out out.glb script.sculta",
     note: "事务性求值 + 0 token 干净评述",
@@ -38,10 +38,15 @@ export const CLI_QUICK = [
   { cmd: "sculta inspect part.stl", note: "不变量 + 编译后的 CAD 事实（平面、孔、壁厚）" },
   { cmd: "sculta lint --json script.sculta", note: "Layer A 几何 lint + 接触图" },
   {
-    cmd: "sculta render --out preview.png script.sculta",
-    note: "4 视图棚拍 PNG（~2.8 ms，零 GPU）",
+    cmd: "sculta render --mode section --out preview.png script.sculta",
+    note: "棚拍 PNG（~2.8 ms，零 GPU）；--mode shaded|section|wire|scale",
   },
   { cmd: "sculta draw --out blueprint.svg script.sculta", note: "带尺寸标注的矢量工程蓝图" },
+  {
+    cmd: "sculta convert model.fbx -o web.glb,ar.usdz,cad.step",
+    note: "20 种格式互转，单次多输出",
+  },
+  { cmd: "sculta doctor", note: "离线自检：版本、WASM、node 与 SCULTA_MCP_ROOT" },
 ];
 
 /** 面向 Agent 的入口文件。 */
@@ -53,10 +58,10 @@ export const AGENT_ENTRY_POINTS = [
   },
   {
     label: "LLM Agent Skill",
-    path: "SKILL.md",
-    note: "可直接挂载的 Agent 技能，含 5 个已冒烟测试的 Sculta-Pipe 配方",
+    path: "skills/sculta/SKILL.md",
+    note: "可直接挂载的 Agent 技能，含已冒烟测试的 Sculta-Pipe 配方（npx skills add wrong-nebula/sculta）",
   },
-  { label: "机器可读索引", path: "llms.txt", note: "自包含的语言速查与仓库索引" },
+  { label: "机器可读索引", path: "llms.txt", note: "自包含的语言速查与文档索引" },
   {
     label: "完整 Agent 集成指南",
     path: "AGENTS.md",

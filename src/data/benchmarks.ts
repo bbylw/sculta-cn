@@ -287,4 +287,36 @@ export const STRESS_MATRIX: BenchTable = {
   ],
 };
 
-export const BENCH_TABLES = [CROSS_LAB, REASONING, FULL_SUITE, STRESS_MATRIX];
+export const NATIVE_PERF: BenchTable = {
+  id: "native-perf",
+  title: "5. v0.5.0 原生性能优化（46 轮，Apple Silicon）",
+  intro:
+    "46 轮底层优化覆盖 Sculta-Pipe 求值器、BVH4 布尔内核、基本体与不变量构建、STEP/GLB 导出器以及软件 PNG/JPEG 渲染器；v0.5.0 在原生与 WASM 上保持确定性的水密几何与逐字节一致的渲染 / 导出结果：",
+  columns: ["工作负载", "基线", "v0.5.0", "提升"],
+  emphasis: [2, 3],
+  numeric: [1, 2, 3],
+  rows: [
+    ["pipe_macro_128（脚本宏展开）", "1.806 ms", "0.286 ms", "快 6.3×"],
+    ["pipe_grid_64（参数化网格脚本）", "0.581 ms", "0.173 ms", "快 3.4×"],
+    ["prim_spheres_32（基本体 + 不变量）", "5.229 ms", "1.747 ms", "快 3.0×"],
+    ["pipe_edit_loop（增量脚本编辑）", "0.209 ms", "0.082 ms", "快 2.5×"],
+    ["sphere48_union（曲面 CSG 布尔）", "4.686 ms", "2.482 ms", "快 1.9×"],
+    [
+      "step_plate24 / glb_plate24（STEP AP214 / GLB 导出）",
+      "—",
+      "0.196 ms / 0.315 ms",
+      "快 1.5×–1.6×",
+    ],
+    [
+      "增量 16 零件 PNG 预览（256–1024 px，ISO 与 quad）",
+      "优化前渲染器",
+      "4.905 ms（1024 px quad）",
+      "耗时减少 40%–65%",
+    ],
+  ],
+  footnotes: [
+    "在 Apple Silicon（macOS）上以交替配对的 release 运行测得；Linux 与 WASM 构建共享可移植的 Rust 优化，但不把 macOS 计时当作 Linux 数据。",
+  ],
+};
+
+export const BENCH_TABLES = [CROSS_LAB, REASONING, FULL_SUITE, STRESS_MATRIX, NATIVE_PERF];

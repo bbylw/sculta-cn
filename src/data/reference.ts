@@ -1,6 +1,6 @@
 export const ENVIRONMENTS = {
   intro:
-    "因为 wasm/sculta.wasm 是一个 ~0.8 MB 的零导入 WebAssembly 模块（零 WASI、零顶层 node:* 导入），而静态 Linux 构建是 ~1.3 MB 的 LTO musl 二进制（无 GPU、~6–14 MB 内存），所以 Sculta 几乎可以在任何地方运行：",
+    "因为 wasm/sculta.wasm 是一个 2.96 MB 的零导入 WebAssembly 模块（wasm-opt -Oz 之后；零 WASI、零顶层 node:* 导入），而静态 Linux 发布是自包含的 LTO musl 二进制（无 GPU、~6–14 MB 内存），所以 Sculta 几乎可以在任何地方运行：",
   columns: ["环境", "供应商 / 运行时", "运行方式"],
   numeric: [],
   emphasis: [],
@@ -30,18 +30,27 @@ export const ENVIRONMENTS = {
 
 /** README 中列出的 CLI 速查。 */
 export const CLI_QUICK = [
-  { cmd: "sculta spec", note: "~485 token 的语言参考；--topic stdlib 只取机加工宏" },
+  {
+    cmd: "sculta spec",
+    note: "~485 token 的语言参考；--topic stdlib 只取机加工宏，--topic patterns 取主视觉道具套路",
+  },
   {
     cmd: "sculta eval --strict --critique --out out.glb script.sculta",
-    note: "事务性求值 + 0 token 干净评述",
+    note: "事务性求值 + 0 token 干净评述；--profile general|mechanical|print|visual",
   },
   { cmd: "sculta inspect part.stl", note: "不变量 + 编译后的 CAD 事实（平面、孔、壁厚）" },
-  { cmd: "sculta lint --json script.sculta", note: "Layer A 几何 lint + 接触图" },
+  {
+    cmd: "sculta lint --json script.sculta",
+    note: "Layer A 几何 lint + 接触图；--profile visual 允许小型紧固件嵌入",
+  },
   {
     cmd: "sculta render --mode section --out preview.png script.sculta",
-    note: "棚拍 PNG（~2.8 ms，零 GPU）；--mode shaded|section|wire|scale",
+    note: "棚拍 PNG（零 GPU；512 px 四视图约 2.8 ms，1024 px 约 4.9 ms）；--mode shaded|section|wire|scale",
   },
-  { cmd: "sculta draw --out blueprint.svg script.sculta", note: "带尺寸标注的矢量工程蓝图" },
+  {
+    cmd: "sculta draw --out blueprint.svg script.sculta",
+    note: "带尺寸标注的矢量工程蓝图（SVG 或 PDF）",
+  },
   {
     cmd: "sculta convert model.fbx -o web.glb,ar.usdz,cad.step",
     note: "20 种格式互转，单次多输出",
@@ -59,7 +68,7 @@ export const AGENT_ENTRY_POINTS = [
   {
     label: "LLM Agent Skill",
     path: "skills/sculta/SKILL.md",
-    note: "可直接挂载的 Agent 技能，含已冒烟测试的 Sculta-Pipe 配方（npx skills add wrong-nebula/sculta）",
+    note: "可直接挂载的 Agent 技能，含六个已冒烟测试的 Sculta-Pipe 配方（含多零件旁轴相机；npx skills add wrong-nebula/sculta）",
   },
   { label: "机器可读索引", path: "llms.txt", note: "自包含的语言速查与文档索引" },
   {

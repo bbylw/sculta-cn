@@ -17,6 +17,14 @@ import { useDocumentMeta } from "../lib/use-document-meta";
 type View = "quad" | "front" | "back" | "right" | "left" | "top" | "iso";
 type Mode = "png" | "svg";
 type Status = "loading" | "ready" | "error";
+type LintProfile = "general" | "mechanical" | "print" | "visual";
+
+const LINT_PROFILES: { id: LintProfile; label: string; note: string }[] = [
+  { id: "general", label: "general", note: "通用 CAD 预设" },
+  { id: "mechanical", label: "mechanical", note: "精密机械装配" },
+  { id: "print", label: "print", note: "3D 打印 DFM" },
+  { id: "visual", label: "visual", note: "主视觉道具：允许小型紧固件嵌入" },
+];
 
 const VIEWS: { id: View; label: string }[] = [
   { id: "quad", label: "4 视图" },
@@ -69,6 +77,7 @@ export default function Playground() {
   const [error, setError] = useState<string | null>(null);
   const [observation, setObservation] = useState<ScultaObservation | null>(null);
   const [lint, setLint] = useState<ScultaLintReport | null>(null);
+  const [lintProfile, setLintProfile] = useState<LintProfile>("general");
   const [pngUrl, setPngUrl] = useState<string | null>(null);
   const [svg, setSvg] = useState<string | null>(null);
 
@@ -129,7 +138,6 @@ export default function Playground() {
         return;
       }
       setError(null);
-      setLint(session.lint());
 
       if (targetMode === "svg") {
         setSvg(session.exportSceneSvg());
@@ -164,6 +172,17 @@ export default function Playground() {
     }, 260);
     return () => window.clearTimeout(timer);
   }, [code, evaluateScene, mode, status, view]);
+
+  // 求值成功或切换 lint 档位后刷新工艺检查
+  useEffect(() => {
+    const session = sessionRef.current;
+    if (status !== "ready" || !session || !observation?.ok) return;
+    try {
+      setLint(session.lint({ profile: lintProfile }));
+    } catch {
+      setLint(null);
+    }
+  }, [lintProfile, observation, status]);
 
   // 原生 <dialog> 放大灯箱：同步 showModal() 与 Safari light-dismiss 回退
   useEffect(() => {
@@ -686,18 +705,43 @@ export default function Playground() {
 
           {/* lint */}
           <div className="overflow-hidden border border-line bg-panel">
-            <div className="flex items-center justify-between border-b border-line bg-elevated/60 px-3 py-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-elevated/60 px-3 py-2">
               <span className="font-mono text-[11px] text-fg-dim">工艺 lint · 接触图</span>
-              <span
-                className={`inline-flex items-center gap-1 font-mono text-[11px] ${
-                  lint ? (lint.clean ? "text-ok" : "text-amber") : "text-fg-dim"
-                }`}
-              >
-                {lint?.clean ? <CheckCircle2 className="size-3" aria-hidden="true" /> : null}
-                <span>
-                  {lint ? (lint.clean ? "0 findings" : `${lint.findings.length} findings`) : "—"}
+              <div className="flex flex-wrap items-center gap-2">
+                <div
+                  role="group"
+                  aria-label="lint 档位"
+                  className="inline-flex items-center border border-line bg-panel"
+                >
+                  {LINT_PROFILES.map((item) => {
+                    const active = lintProfile === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        title={item.note}
+                        aria-pressed={active}
+                        onClick={() => setLintProfile(item.id)}
+                        className={`-ml-px border-l border-line px-2 py-0.5 font-mono text-[10.5px] transition-colors first:ml-0 first:border-l-0 ${
+                          active ? "bg-accent-soft text-accent" : "text-fg-dim hover:text-fg"
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span
+                  className={`inline-flex items-center gap-1 font-mono text-[11px] ${
+                    lint ? (lint.clean ? "text-ok" : "text-amber") : "text-fg-dim"
+                  }`}
+                >
+                  {lint?.clean ? <CheckCircle2 className="size-3" aria-hidden="true" /> : null}
+                  <span>
+                    {lint ? (lint.clean ? "0 findings" : `${lint.findings.length} findings`) : "—"}
+                  </span>
                 </span>
-              </span>
+              </div>
             </div>
             {lint && !lint.clean ? (
               <ul className="divide-y divide-line text-[13px]">

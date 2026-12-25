@@ -4,12 +4,29 @@ import { SCULTA_NPM_VERSION, SCULTA_SPEC } from "../../generated/sculta-spec";
 import { up } from "../../data/site";
 
 const TOPICS = [
-  { id: "deform", label: "deform", note: "solidify、deform、smooth_add / smooth_cut" },
-  { id: "curves", label: "curves", note: "bezier、nurbs、sweep、rect2d / fillet2d / cut2d" },
+  {
+    id: "patterns",
+    label: "patterns",
+    note: "多零件主视觉道具：轮廓实体、曲面贴合、材质拆分与视觉精修循环",
+  },
+  {
+    id: "deform",
+    label: "deform",
+    note: "solidify、deform（含 shear）、map_surface、smooth_add / smooth_cut",
+  },
+  {
+    id: "curves",
+    label: "curves",
+    note: "bezier、nurbs、sweep、rect2d / 逐角 fillet2d / cut2d、extrude2d plane=",
+  },
   { id: "uv", label: "uv", note: "unwrap、tangents、decimate、顶点色" },
   { id: "remesh", label: "remesh", note: "remesh、repair、bisect、load" },
   { id: "scene", label: "scene", note: "group、inst、assert、swing_clear" },
-  { id: "stdlib", label: "stdlib", note: "八个机加工宏：沉头孔、热熔螺母柱、卡扣、角撑、铰链、D 轴、O 圈槽" },
+  {
+    id: "stdlib",
+    label: "stdlib",
+    note: "八个机加工宏：沉头孔、热熔螺母柱、卡扣、角撑、铰链、D 轴、O 圈槽",
+  },
   { id: "limits", label: "limits", note: "语句、面数、范围与宏的硬上限" },
 ];
 

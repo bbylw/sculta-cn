@@ -2,6 +2,7 @@ import { DataTable } from "../../components/DataTable";
 import { Viewport } from "../../components/Viewport";
 import { BENCH_INTRO, BENCH_TABLES } from "../../data/benchmarks";
 import { up } from "../../data/site";
+import benchmarksImg from "../../../assets/readme-benchmarks.png";
 
 export default function Benchmarks() {
   return (
@@ -10,7 +11,7 @@ export default function Benchmarks() {
 
       <Viewport
         className="my-6"
-        src="/upstream/benchmarks.png"
+        src={benchmarksImg}
         alt="项目 README 中的 12 模型基准结果图"
         meta="README 配图"
         caption="README 的基准结果图：12 个模型的 IoU 与 token 降幅，以及 67 组配对试验的汇总。"

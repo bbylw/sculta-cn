@@ -31,13 +31,14 @@ export const MCP_CONFIG = `{
 
 export const CLI_COMMANDS = `sculta spec                                                # ~485-token language reference
 sculta spec --topic stdlib                                  # lazy mechanical macro catalog (0 base-schema tokens)
-sculta eval --strict --critique --out out.glb script.sculta # transactional eval + 0-tok clean critique
+sculta spec --topic patterns                                # multi-part hero prop patterns & visual refinement
+sculta eval --strict --critique --profile visual --scene --out out.glb script.sculta # transactional eval + visual-profile critique
 sculta inspect part.usdz                                    # invariants + compiled CAD facts (17 mesh/2D formats)
 sculta convert model.fbx -o web.glb,ar.usdz,cad.step,preview.png  # 20-format converter, one pass
 sculta convert logo.svg --extrude 5 -o sign.3mf             # 2D SVG/DXF -> watertight 3D extrusion
-sculta lint --json --profile print script.sculta            # Layer A geometric lint + contact graph
+sculta lint --json --profile print script.sculta            # Layer A geometric lint + contact graph (general|mechanical|print|visual)
 sculta render --mode section --out cutaway.png script.sculta # diagnostic modes: shaded|section|wire|scale
-sculta draw --out blueprint.svg script.sculta               # dimensioned vector engineering blueprint`;
+sculta draw --out blueprint.svg script.sculta               # dimensioned vector engineering blueprint (SVG or PDF)`;
 
 export const NPM_INSTALL = `npm install sculta-3d          # JS/TS ESM + WASM library + CLI + MCP server
 npx -y sculta-3d eval --strict --out part.glb script.sculta

@@ -75,15 +75,12 @@ export default function Agents() {
 
       <h2 id="planner">跨引擎目标规划器</h2>
       <p>
-        规划器是一个独立项目：它从目标输出反向推导，选出需要的生产者，并复用六个引擎之间共享的前置步骤。Sculta 只负责实体与 CAD 一支，网格可以继续交给渲染、拓扑与绑定。
+        规划器是一个独立项目：它从目标输出反向推导，选出需要的生产者，并复用六个引擎之间共享的前置步骤。Sculta
+        只负责实体与 CAD 一支，网格可以继续交给渲染、拓扑与绑定。
       </p>
       <p>
         参考：
-        <a
-          href="https://github.com/wrong-nebula/planner"
-          target="_blank"
-          rel="noreferrer"
-        >
+        <a href="https://github.com/wrong-nebula/planner" target="_blank" rel="noreferrer">
           目标规划器指南
         </a>
       </p>
@@ -110,15 +107,48 @@ export default function Agents() {
         </table>
       </div>
 
+      <h2 id="workflow">两种工作流模式</h2>
+      <p>
+        Agent 会按任务复杂度选择迭代深度：精确尺寸的 CAD
+        零件直接参数化批量求值；没有尺寸的开放式多零件道具则进入视觉精修循环。
+      </p>
+      <ul>
+        <li>
+          <strong>模式 A —— 精确规格 CAD 零件</strong>（给出尺寸或公差）：用持久标量、
+          <code>def f(a=1) = expr</code> 宏与带过滤的推导式，在 1–2 次 <code>eval</code>{" "}
+          里批量完成，校验 <code>WT=ok NM=0 B=0</code>、<code>size</code> 与 <code>vol</code>{" "}
+          后渲染一次预览。
+        </li>
+        <li>
+          <strong>模式 B —— 开放式多零件主视觉道具</strong>（工具、手表、相机、载具等）：先加载{" "}
+          <code>sculta spec --topic patterns</code>（或 MCP{" "}
+          <code>{'inspect({ topic: "patterns" })'}</code>），用逐角半径的{" "}
+          <code>fillet2d([(x,z,r),...])</code> + <code>extrude2d(..., plane="xz"|"yz")</code> 轮廓、
+          <code>map_surface(...)</code> 曲面细节、<code>revolve</code> / <code>loft</code> /{" "}
+          <code>sweep</code> 与不同 <code>mat(...)</code> 材质拆出功能子零件，再跑 2–3 轮{" "}
+          <code>--strict --critique --profile visual --scene --view quad --size 1024</code>{" "}
+          的渲染与定点修补。
+        </li>
+      </ul>
+      <p>
+        <code>--profile visual</code>{" "}
+        保留接触图，同时允许小型紧固件、镜片等嵌入件重叠而不报阻塞警告； 若 <code>--critique</code>{" "}
+        没有输出任何 <code>lint[...]</code> 行，说明 lint 已经干净，无需再单独跑{" "}
+        <code>sculta lint</code>。
+      </p>
+
       <h2 id="mcp">MCP 服务器配置</h2>
       <p>
         把 Sculta 的 MCP 服务器（<code>sculta-mcp</code> / <code>npx -p sculta-3d sculta-mcp</code>
         ）加入任意 MCP 客户端。它提供 4 个工具 —— <code>eval</code>、<code>inspect</code>、
-        <code>tx</code>、<code>export</code> —— 合计 <strong>900 个 o200k token</strong>
+        <code>tx</code>、<code>export</code> —— 合计{" "}
+        <strong>3,842 B / ~1,265 个 o200k token</strong>
         ，并支持融合的 <code>eval(out=[])</code>、批量 <code>export(paths=[])</code>、命名{" "}
-        <code>view</code>、<code>inspect(part/lint)</code>、增量优先的 <code>observe()</code>
+        <code>view</code>、<code>inspect(part/lint/topic)</code>、增量优先的 <code>observe()</code>
         、过期同步 <code>sync:</code>，以及可选的 <code>--log</code> JSONL 会话日志（原生与 WASM
-        一致）。
+        一致）。按需专题包括 <code>patterns</code>、<code>deform</code>、<code>curves</code>、
+        <code>uv</code>、<code>remesh</code>、<code>scene</code>、<code>stdlib</code> 与{" "}
+        <code>limits</code>。
       </p>
       <CodeBlock code={MCP_CONFIG} lang="json" title="mcp.json" />
 

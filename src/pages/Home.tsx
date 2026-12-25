@@ -53,8 +53,8 @@ const COMPARE_ROWS: BarRow[] = [
   {
     label: "二进制 / 安装体积",
     a: { value: 953, text: "953 MB" },
-    b: { value: 1.7, text: "~1.7 MB" },
-    gain: "小 ~530×",
+    b: { value: 5.7, text: "~5.7–7.2 MB" },
+    gain: "小 ~130×–320×",
   },
   {
     label: "峰值内存 RSS",
@@ -332,10 +332,12 @@ function LanguagePlate() {
         </div>
 
         <p className="mt-4 max-w-[78ch] text-[12.5px] leading-relaxed text-fg-muted">
-          <code className="font-mono text-[11.5px] text-fg">sculta spec</code>{" "}
-          输出约 485 token 的完整语言参考；
-          <code className="font-mono text-[11.5px] text-fg">--topic stdlib</code>{" "}
-          另附一份零基础 schema 开销的机加工宏目录。
+          <code className="font-mono text-[11.5px] text-fg">sculta spec</code> 输出约 485 token
+          的完整语言参考；
+          <code className="font-mono text-[11.5px] text-fg">--topic stdlib</code> 另附一份零基础
+          schema 开销的机加工宏目录，
+          <code className="font-mono text-[11.5px] text-fg">--topic patterns</code>{" "}
+          则给出多零件主视觉道具的建模套路。
         </p>
       </div>
     </section>
@@ -407,7 +409,12 @@ function FilletFigure() {
           strokeWidth="0.9"
           strokeDasharray="3 4"
         />
-        <path d="M44 178 V186 M300 178 V186" stroke="currentColor" strokeOpacity="0.35" strokeWidth="0.9" />
+        <path
+          d="M44 178 V186 M300 178 V186"
+          stroke="currentColor"
+          strokeOpacity="0.35"
+          strokeWidth="0.9"
+        />
         <text
           x="172"
           y="192"
@@ -489,7 +496,12 @@ function KernelPlate() {
                 ))}
               </div>
               <div className="mt-4">
-                <CodeBlock code={CONTRACT_EXAMPLE} lang="sculta" title="contract.sculta" copy={false} />
+                <CodeBlock
+                  code={CONTRACT_EXAMPLE}
+                  lang="sculta"
+                  title="contract.sculta"
+                  copy={false}
+                />
               </div>
             </article>
           ) : null}
@@ -500,8 +512,9 @@ function KernelPlate() {
               <h3 className="display-3 mt-2">机加工宏，按需加载</h3>
               <p className="mt-2 text-[13.5px] leading-relaxed text-fg-muted">
                 <code className="font-mono text-[12px] text-fg">sculta spec --topic stdlib</code>{" "}
-                给出八个已通过严格水密校验的 <code className="font-mono text-[12px] text-fg">def</code>{" "}
-                宏，基础 schema 开销为零。
+                给出八个已通过严格水密校验的{" "}
+                <code className="font-mono text-[12px] text-fg">def</code> 宏，基础 schema
+                开销为零。
               </p>
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -526,7 +539,7 @@ function RenderPlate() {
           index="05"
           latin="Render"
           title="同一个引擎，四种看法。"
-          lede="棚拍着色、剖面剖切、网格线框与正交标尺都由软件光栅器直接生成：没有 GPU，没有外部渲染器，PNG 约 2.8 ms。"
+          lede="棚拍着色、剖面剖切、网格线框与正交标尺都由软件光栅器直接生成：没有 GPU，没有外部渲染器，512 px 四视图约 2.8 ms，1024 px 约 4.9 ms（Apple Silicon）。"
         />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -628,7 +641,7 @@ function AgentsPlate() {
           index="08"
           latin="Agents"
           title="智能体拿到的，是四个工具。"
-          lede="MCP、CLI、Agent Skills 与 GBNF 受限解码共用同一套语言；eval、inspect、tx、export 共 900 token schema。"
+          lede="MCP、CLI、Agent Skills 与 GBNF 受限解码共用同一套语言；eval、inspect、tx、export 共 ~1,265 token schema（3,842 B）。"
           action={
             <Link to="/docs/agents" className="btn-secondary text-[13px]">
               接入指南
@@ -651,7 +664,9 @@ function AgentsPlate() {
                       <FileCode2 className="size-3.5 shrink-0 text-accent" aria-hidden="true" />
                       <span className="text-[13.5px] font-medium text-fg">{item.label}</span>
                     </span>
-                    <span className="truncate font-mono text-[10.5px] text-fg-dim">{item.path}</span>
+                    <span className="truncate font-mono text-[10.5px] text-fg-dim">
+                      {item.path}
+                    </span>
                   </a>
                 </li>
               ))}
@@ -700,7 +715,7 @@ function AgentsPlate() {
                 })}
               </div>
               <span className="hidden font-mono text-[10.5px] text-fg-dim sm:inline">
-                4 工具 · 900 token
+                4 工具 · ~1,265 token
               </span>
             </div>
 
@@ -754,7 +769,6 @@ function AgentsPlate() {
             )}
           </div>
         </div>
-
 
         <div className="mt-4 grid gap-4 border border-line bg-elevated/40 p-5 sm:p-6 lg:grid-cols-[minmax(0,42ch)_minmax(0,1fr)] lg:items-center lg:gap-10">
           <div>
@@ -866,7 +880,8 @@ function ClosingPlate() {
             替掉 953 MB 桌面栈。
           </h2>
           <p className="mt-4 max-w-[46ch] text-[14.5px] leading-relaxed opacity-75">
-            npx 一行即可运行，或从源码构建原生二进制。渲染、导出、lint 与格式转换都在同一个进程里完成。
+            npx 一行即可运行，或从源码构建原生二进制。渲染、导出、lint
+            与格式转换都在同一个进程里完成。
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
@@ -891,7 +906,7 @@ function ClosingPlate() {
 export function Home() {
   useDocumentMeta(
     "Sculta — 为 AI 智能体打造的纯 Rust 无头 3D 建模引擎",
-    "约 1.7 MB 的纯 Rust 无头 3D 多面体建模引擎，面向 AI 智能体：声明式 Sculta-Pipe 语言、严格流形 CSG 布尔、零 GPU 棚拍渲染、20 种格式转换与 MCP 服务器。",
+    "原生 ~5.7–7.2 MB / WASM 2.96 MB 的纯 Rust 无头 3D 多面体建模引擎，面向 AI 智能体：声明式 Sculta-Pipe 语言、严格流形 CSG 布尔、零 GPU 棚拍渲染、20 种格式转换与 MCP 服务器。",
   );
 
   return (

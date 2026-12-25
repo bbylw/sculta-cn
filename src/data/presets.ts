@@ -8,7 +8,7 @@ export type Preset = {
   code: string;
 };
 
-/** 试玩页与首页示例共用的预设脚本（已用真实引擎验证：零警告、lint 干净）。 */
+/** 试玩页与首页示例共用的预设脚本（已用真实引擎验证：零警告；除 camera 在 visual 档外，general 档 lint 均干净）。 */
 export const PRESETS = presetsJson as Preset[];
 
 export const PRESET_BY_ID = new Map(PRESETS.map((preset) => [preset.id, preset]));

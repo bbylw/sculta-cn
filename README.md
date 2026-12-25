@@ -1,6 +1,6 @@
 # Sculta
 
-**面向 AI 智能体的纯 Rust 无头 3D 多面体建模引擎：~1.7 MB 原生 / ~0.8 MB WASM，自带 CLI、WASM 库与 MCP 服务器。**
+**面向 AI 智能体的紧凑纯 Rust 无头 3D 多面体建模引擎 —— 原生 CLI、~2.96 MB WASM 与 4 工具 MCP 服务器。**
 
 <p align="center">
   <img src="assets/readme-hero.png" alt="支架零件的剖面诊断渲染" width="72%" />
@@ -13,18 +13,18 @@ Sculta 用一个纯 Rust 二进制替掉无头 Blender 的建模、布尔与棚�
 | **冷启动求值 + GLB 导出** | 1,306.8 ms | **15.3 ms**（8 模型套件，批量法兰 `3.9 ms`） | **~77×–89× 更快** |
 | **完成 token（12 模型平均）** | 294,661 | **84,551** | **少 3.49×**（最高 **15.5×**） |
 | **通过率（12 模型 / 9 实验室）** | 79.1%（`bpy`） | **95.5% – 100%** | **+16.4 个百分点** |
-| **二进制 / 安装体积** | 953 MB | **~1.7–1.8 MB** 原生（**~0.8–0.99 MB** WASM） | **小 ~530×** |
+| **二进制 / 安装体积** | 953 MB | **~5.7–7.2 MB** 原生（**2.96 MB** `wasm-opt -Oz` WASM） | **小 ~130×–320×** |
 | **峰值内存 RSS** | 223 MB | **~6–14 MB**（macOS `6.1 MB` / Linux `13.5 MB`） | **省 ~16×–36×** |
-| **MCP 工具 schema 预算** | — | **900 个 `o200k` token**（4 个工具，原生 = WASM） | 融合式单轮 `eval+out[]` |
+| **MCP 工具 schema 预算** | — | **4 个工具 / 3,842 B**（~1,265 个 `o200k` token，原生 = WASM） | 融合式单轮 `eval+out[]` |
 
 ---
 
 ## 能力
 
-- **声明式 `Sculta-Pipe` 语言：** 用管道串起基本体与操作（`box | bevel | shell | cut`），用语义选择器（`vertical`、`top_rim`、`bottom_rim`、`outer_rim`、`top`、`sides`）指认边面，完全不依赖脆弱的整数顶点索引。
-- **快速、水密的纯 Rust 内核：** 双精度多面体网格内核（水密流形多边形与三角形）、BVH 局部化布尔（多孔图案自动分批并回退）、**2D 参数草图基元与平面布尔**（`rect2d`、`circle2d`、`ellipse2d`、`slot2d`、`regpoly2d`、`fillet2d`、`chamfer2d`、`offset2d`、`union2d`、`cut2d`、`intersect2d` → `extrude2d`）、**C¹ 平滑 SDF 布尔融合**（`smooth_add`、`smooth_cut`、`smooth_intersect`，任意布尔都能加圆角，并保证 `WT=ok NM=0 B=0` 与材质保留）、**拓扑保持的网格修补**（`| repair()` 与 `sculta convert --repair`：焊接、拆 T 型接点、剪非流形、修绕向、封洞，同时不破坏 CAD 硬边）、Link-Condition 共面网格简化、保环倒角、shell / solidify、折痕感知 Catmull-Clark 细分、`pipe`、`loft`（`segs` 8..128）、螺旋 `thread`、`sweep`、`text3d`，以及 `pattern_linear` / `pattern_radial`。
+- **声明式 `Sculta-Pipe` 语言：** 用管道串起基本体与操作（`box | bevel | shell | cut`），用语义选择器（`vertical`、`top_rim`、`bottom_rim`、`outer_rim`、`top`、`sides`）指认边面，并支持比较、条件表达式、带过滤的推导式、`deform` 剪切、变换提示以及编译后的宏 / 表达式快速路径 —— 完全不依赖脆弱的整数顶点索引。
+- **快速、水密的纯 Rust 内核：** 双精度多面体网格内核（水密流形多边形与三角形）、BVH4 加速的局部化布尔（可复用的分割缓冲、紧凑三角形焊接、经过认证的操作数不变量，多孔图案自动分批并回退）、**2D 参数草图基元与平面布尔**（`rect2d`、`circle2d`、`ellipse2d`、`slot2d`、`regpoly2d`、`fillet2d`、`chamfer2d`、`offset2d`、`union2d`、`cut2d`、`intersect2d` → `extrude2d`）、**C¹ 平滑 SDF 布尔融合**（`smooth_add`、`smooth_cut`、`smooth_intersect`，任意布尔都能加圆角，并保证 `WT=ok NM=0 B=0` 与材质保留）、**拓扑保持的网格修补**（`| repair()` 与 `sculta convert --repair`：焊接、拆 T 型接点、剪非流形、修绕向、封洞，同时不破坏 CAD 硬边）、Link-Condition 共面网格简化、保环倒角、shell / solidify、折痕感知 Catmull-Clark 细分、`pipe`、`loft`（`segs` 8..128）、螺旋 `thread`、`sweep`、`text3d`，以及 `pattern_linear` / `pattern_radial`。
 - **声明式 `assert` 空间与运动学契约、特征查询与确定性 lint：** 关系式摆放（`| on(base)`、`| align(axis, min|center|max, val)`）、内联 **`assert <expr> [, "msg"]`** 契约（`== != < <= > >=`，失败自动回滚并给出精确差值，CLI 退出码 `3`）、BVH 加速的 3D `clearance(a, b)`、无状态运动扫掠（**`swing_clear`**、**`slide_clear`**）、**`grounded(part, z=0)`**、**`connected([part])`**、2D `section(part, z)` / `section_loops` / `section_area`、`volume` / `size_x/y/z`、确定性的 `features(part)` 几何事实提取（平面、孔与凸台、对称性、`min`/`p01`/`med` 壁厚，按零件惰性缓存，可通过 `sculta inspect <mesh>` 或 MCP `inspect(part=...)` 获取）、Euler genus（`g`）诊断，以及 `sculta lint` / `--critique` / MCP `inspect({ lint: true })`（零 ML 权重的工艺检查 + 装配接触图：`INTERSECTING`、`CONTACT`、`NEAR_GAP`、`DISJOINT`；干净构建时产生 0 个额外 token）。
-- **零 GPU 渲染与蓝图：** 内置 4 视图（`quad`）或单视图（`front|back|right|left|top|iso`）棚拍 PNG 渲染器，采用无分支 SSAO-lite、深度轮廓与 L1 流式纯 Rust Deflate 压缩（~2.8 ms 出一张 `~20–75 KB` 的 PNG）；**诊断渲染模式**（`--mode shaded|section|wire|scale`：中面斜线剖切、哑光陶土线框叠加、正交标尺刻度与比例条）；另有带尺寸标注的 1200×900 矢量 SVG 工程蓝图（`sculta draw`）。
+- **零 GPU 渲染与蓝图：** 内置 4 视图（`quad`）或单视图（`front|back|right|left|top|iso`）棚拍 PNG 渲染器，带增量场景 / 预览失效、缓存的逐零件法线 / 拓扑 / 绘制命令、快速 64 位整数三角形光栅化（带精确 128 位回退）、跨度级着色与提前深度剔除、无分支 SSAO-lite + 深度轮廓、快速固定 Huffman 纯 Rust PNG 压缩（Apple Silicon 上 `1024px` 四视图预览约 4.9 ms）、可选的原生 `fastlibjpeg` 预览（`--features jpeg`）、**诊断渲染模式**（`--mode shaded|section|wire|scale`：中面斜线剖切、哑光陶土线框叠加、正交标尺刻度与比例条），以及带尺寸标注的 1200×900 矢量 SVG 与 PDF 工程蓝图（`sculta draw`）。
 - **通用 3D 与 2D↔3D 格式转换器、导入与导出：** 纯 Rust、零新增依赖，覆盖 **20 种格式**：`.glb`、`.gltf`（内嵌 data URI 与外部 `.bin`）、`.obj`（多零件 `o`/`g`）、`.stl`（二进制与 ASCII）、`.3mf`（OPC ZIP，Store 与 DEFLATE、`model/@unit`、组件、变换与材质）、`.ply`（ASCII、二进制 LE/BE 与颜色）、`.off`（`OFF`/`COFF`/`NOFF`/`4OFF`）、`.usda`（OpenUSD ASCII，含 Xform 层级与 `metersPerUnit`）、`.usdz`（Apple AR / Quick Look，64 字节对齐的非压缩 ZIP）、`.dae`（Collada 1.4/1.5）、`.amf`（纯 XML 与 ZIP）、`.x3d`、`.wrl`（VRML 2.0/97）、`.fbx`（纯 Rust 二进制 v7100–v7700+ 与 ASCII 导入器；`.fbx` 导出与 `.blend` 导入可选走本地 Blender 桥接）、`.vox`（MagicaVoxel v150 导入，`--voxel-res` 体素化导出）、`.dxf` 与 `.svg`（2D 轮廓经 `--extrude` 拉伸成水密 3D 实体并自动嵌套孔洞，3D 经 `--section` 切成 2D 剖面路径，另支持 3D `.dxf` 的 `3DFACE` 与正交 `.svg` 蓝图）、`.sculta` 脚本作为转换输入、`.step`/`.stp`（内核内置解析式 B-Rep AP214 导出，STEP 导入与转换走 `sculta-cad convert`）、`.png` 棚拍预览，以及通过本地 Blender 桥接的 `.blend`。包含自动单位换算（`--from-unit`/`--to-unit`）、Y-up ↔ Z-up 轴向转换（`--from-up`/`--to-up`）、`--ascii` STL/PLY 输出、节点原点与平滑默认值、多零件保留（`--merge` 可合并）与拓扑保持的 QEM 减面（`| decimate(0.5)`）。用 `units("mm")`（或 `sculta eval --unit mm`，默认米）声明模型单位，带单位的格式会自动携带。
 - **可选无头服务器（`sculta-server`）：** 独立、按需启用的 HTTP/1.1 worker crate（`cargo build --release -p sculta-server`，紧凑静态二进制，`< 5 MB` 的 `FROM scratch` `Dockerfile`），对核心 `sculta` CLI、`sculta-mcp` 与 `sculta` 的 npm/WASM 包零影响。
 
@@ -44,7 +44,7 @@ section(flange, 0.0)
 PIPE
 ```
 
-### 方式二 —— 构建原生 Rust 二进制（~1.7–1.8 MB）
+### 方式二 —— 构建原生 Rust 二进制
 
 需要 Rust 1.82+（用 `mise` 时先运行 `mise trust && mise install`）：
 
@@ -66,6 +66,17 @@ PIPE
 </p>
 
 ---
+
+### 可选的原生 JPEG 预览
+
+需要更小的着色预览时，可在 macOS 或 Linux（ARM64 或 x86-64）上带 C11 编译器构建 CLI 与 MCP 服务器。构建使用内置的 [fastlibjpeg 源码](crates/sculta-core/vendor/fastlibjpeg/README.md)。
+
+```bash
+cargo build --locked --release --features jpeg -p sculta-cli -p sculta-mcp
+echo 'part = sphere(1)' | ./target/release/sculta render --out preview.jpg --view iso
+```
+
+在 CLI 预览路径、MCP `eval.out` 或 MCP `export` 里使用 `.jpg` 或 `.jpeg`。MCP 会把同样的字节以内联 `image/jpeg` 返回。JPEG 使用质量 85 与 4:2:0 色度抽样；需要无损边缘与标注时请选 `.png`。默认构建与 WebAssembly 保持现有的 PNG 渲染器。
 
 ## 面向 AI 智能体
 
@@ -92,7 +103,7 @@ CAD 导出可以只用一个 Sculta 生产者，也可以把它的网格直接�
 
 ### MCP 服务器配置（`sculta-mcp` / `npx -p sculta-3d sculta-mcp`）
 
-把 Sculta 的 MCP 服务器（4 个工具：`eval`、`inspect`、`tx`、`export`，合计 **900 个 `o200k` token**，含融合式 `eval(out=[])`、批处理 `export(paths=[])`、具名 `view`、`inspect(part/lint)`、增量优先的 `observe()`、`sync:` 冗余标记与可选的 `--log` JSONL 会话日志，原生与 WASM 行为一致）接入任意 MCP 客户端：
+把 Sculta 的 MCP 服务器（4 个工具：`eval`、`inspect`、`tx`、`export`，合计 **3,842 B / ~1,265 个 `o200k` token**，含融合式 `eval(out=[])`、批处理 `export(paths=[])`、具名 `view`、`inspect(part/lint)`、增量优先的 `observe()`、`sync:` 冗余标记与可选的 `--log` JSONL 会话日志，原生与 WASM 行为一致）接入任意 MCP 客户端：
 
 ```json
 {
@@ -207,7 +218,7 @@ irm https://raw.githubusercontent.com/wrong-nebula/sculta/main/scripts/install.p
 
 ## Sculta 的运行环境（边缘、云、Agent VM 与离线沙箱）
 
-因为 `wasm/sculta.wasm` 是 **~0.8 MB 的零导入 WebAssembly 模块**（零 WASI、零顶层 `node:*` 导入），而静态 Linux 构建是 **~1.3 MB 的 LTO `musl` 二进制**（无 GPU，~6–14 MB 内存），Sculta 几乎随处可跑：
+因为 `wasm/sculta.wasm` 是 **2.96 MB 的零导入 WebAssembly 模块**（`wasm-opt -Oz` 之后；零 WASI、零顶层 `node:*` 导入），而静态 Linux 发布是自包含的 LTO `musl` 二进制（无 GPU，~6–14 MB 内存），Sculta 几乎随处可跑：
 
 | 环境 | 供应商 / 运行时 | 运行方式 |
 |---|---|---|
@@ -345,6 +356,22 @@ print(sculta.eval_pipe(
 | **Layer A `sculta lint`（28 模型 Track D 套件）** | — | **0% 假阳性 · 100% 召回** | 干净的 `--critique` 上 **0 额外 token** |
 
 完整日志与方法：[`docs/EXTENDED_BENCHMARK_REPORT.md`](docs/EXTENDED_BENCHMARK_REPORT.md) · [`docs/VERIFICATION_REPORT.md`](docs/VERIFICATION_REPORT.md) · [`bench/results/stress_matrix_100.json`](bench/results/stress_matrix_100.json)。
+
+### 5. `v0.5.0` 原生性能优化（46 轮，Apple Silicon）
+
+46 轮底层优化覆盖 `Sculta-Pipe` 求值器、BVH4 布尔内核、基本体与不变量构建、STEP/GLB 导出器以及软件 PNG/JPEG 渲染器；`v0.5.0` 在原生与 WASM 上保持确定性的水密几何与逐字节一致的渲染 / 导出结果：
+
+| 工作负载 | 基线 | **`v0.5.0`** | 提升 |
+|---|---:|---:|---:|
+| **`pipe_macro_128`**（脚本宏展开） | 1.806 ms | **0.286 ms** | **快 6.3×** |
+| **`pipe_grid_64`**（参数化网格脚本） | 0.581 ms | **0.173 ms** | **快 3.4×** |
+| **`prim_spheres_32`**（基本体 + 不变量） | 5.229 ms | **1.747 ms** | **快 3.0×** |
+| **`pipe_edit_loop`**（增量脚本编辑） | 0.209 ms | **0.082 ms** | **快 2.5×** |
+| **`sphere48_union`**（曲面 CSG 布尔） | 4.686 ms | **2.482 ms** | **快 1.9×** |
+| **`step_plate24` / `glb_plate24`**（STEP AP214 / GLB 导出） | — | **0.196 ms / 0.315 ms** | **快 1.5×–1.6×** |
+| **增量 16 零件 PNG 预览**（256–1024 px，ISO 与 quad） | 优化前渲染器 | **`4.905 ms`**（`1024px` quad） | **耗时减少 40%–65%** |
+
+*在 Apple Silicon（macOS）上以交替配对的 release 运行测得；Linux 与 WASM 构建共享可移植的 Rust 优化，但不把 macOS 计时当作 Linux 数据。*
 
 ---
 

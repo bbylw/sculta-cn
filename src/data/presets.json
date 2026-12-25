@@ -54,5 +54,12 @@
     "summary": "thread() 螺旋螺纹 + 六角头",
     "unit": "mm",
     "code": "units(\"mm\")\n\nbolt = cyl(7, 5, segs=6)\n  | add(thread(3.2, 4, 1.5, 8) | move(0, 0, -14))\n  | mat(\"zinc_dull\", color=(0.68, 0.67, 0.61), metallic=0.9, roughness=0.4)"
+  },
+  {
+    "id": "camera",
+    "title": "旁轴相机",
+    "summary": "逐角 fillet2d 轮廓 + extrude2d plane=\"xz\" + 多材质装配（visual 档 lint 干净）",
+    "unit": "mm",
+    "code": "units(\"mm\")\nw = 132.0\nd = 34.0\nh = 74.0\n\n_body_plan = fillet2d([(-w/2, -d/2, 9), (w/2, -d/2, 9), (w/2, d/2, 9), (-w/2, d/2, 9)], segs=8)\nbody_wrap = extrude2d(_body_plan, 7.0, h - 14.0)\n  | mat(\"vulcanite\", color=(0.11, 0.11, 0.12), metallic=0.05, roughness=0.82)\ntop_plate = extrude2d(_body_plan, h - 14.0, h)\n  | mat(\"satin_chrome\", color=(0.78, 0.80, 0.82), metallic=0.92, roughness=0.22)\nbase_plate = extrude2d(_body_plan, 0.0, 7.0)\n  | mat(\"satin_chrome\", color=(0.78, 0.80, 0.82), metallic=0.92, roughness=0.22)\n\nlens_barrel = revolve([\n  (18, 0), (27, 0), (27, 8), (24, 10), (24, 24), (26, 26), (26, 36), (22, 36), (22, 32), (18, 32)\n], segs=48)\n  | rot(90, 0, 0) | move(4, -d/2, h * 0.48)\n  | mat(\"black_anodized\", color=(0.09, 0.09, 0.10), metallic=0.82, roughness=0.34)\nlens_glass = sphere(17.5, segs=32, rings=16) | scale(1.0, 0.28, 1.0)\n  | move(4, -d/2 - 31.0, h * 0.48)\n  | mat(\"coated_glass\", color=(0.35, 0.52, 0.72, 0.42), metallic=0.05, roughness=0.06, transmission=0.85, ior=1.52)\n\n_crank_profile = fillet2d([(0, 0, 0), (16, 0, 1.5), (20, 6, 1.5), (17, 9, 1.5), (12, 4, 1.0), (0, 4, 0)], segs=4)\nrewind_crank = extrude2d(_crank_profile, -2.5, 2.5, plane=\"xz\")\n  | move(-48, 0, h)\n  | mat(\"satin_chrome\", color=(0.78, 0.80, 0.82), metallic=0.92, roughness=0.22)"
   }
 ]

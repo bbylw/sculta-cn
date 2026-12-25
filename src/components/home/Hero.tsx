@@ -30,7 +30,7 @@ type ModeId = (typeof MODES)[number]["id"];
 
 const HERO_STATS = [
   { value: "15.3 ms", label: "冷启动求值 + GLB 导出", note: "8 模型套件，批量法兰 3.9 ms" },
-  { value: "~1.7 MB", label: "原生二进制", note: "WASM ~0.8 MB · 内存 ~6–14 MB" },
+  { value: "~5.7–7.2 MB", label: "原生二进制", note: "WASM 2.96 MB · 内存 ~6–14 MB" },
   { value: "95.5–100%", label: "12 模型通过率", note: "原版无头 Blender 79.1%" },
   { value: "20", label: "种格式互转", note: "一条 convert 命令，单次多输出" },
 ];
@@ -75,7 +75,8 @@ function RenderStage() {
                 onKeyDown={(event) => {
                   let next: number | null = null;
                   if (event.key === "ArrowRight") next = (index + 1) % MODES.length;
-                  else if (event.key === "ArrowLeft") next = (index - 1 + MODES.length) % MODES.length;
+                  else if (event.key === "ArrowLeft")
+                    next = (index - 1 + MODES.length) % MODES.length;
                   else if (event.key === "Home") next = 0;
                   else if (event.key === "End") next = MODES.length - 1;
                   if (next === null) return;
@@ -128,7 +129,13 @@ function RenderStage() {
           className="pointer-events-none absolute inset-3 text-fg-dim/60"
           aria-hidden="true"
         >
-          <path d="M0 4V0h4M96 0h4v4M100 96v4h-4M4 100H0v-4" fill="none" stroke="currentColor" strokeWidth="0.3" vectorEffect="non-scaling-stroke" />
+          <path
+            d="M0 4V0h4M96 0h4v4M100 96v4h-4M4 100H0v-4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="0.3"
+            vectorEffect="non-scaling-stroke"
+          />
         </svg>
 
         <p className="pointer-events-none absolute bottom-3 left-3.5 font-mono text-[10.5px] tracking-[0.12em] text-fg-dim">
@@ -142,8 +149,8 @@ function RenderStage() {
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line bg-panel/70 px-3 py-2 font-mono text-[10.5px] tracking-[0.06em] text-fg-dim">
         <span>{active.note}</span>
         <span className="text-fg-muted">
-          {FINAL.verts.toLocaleString("en-US")} 顶点 · {FINAL.faces.toLocaleString("en-US")} 面 · genus{" "}
-          {FINAL.genus} · {FINAL.elapsedMs.toFixed(1)} ms
+          {FINAL.verts.toLocaleString("en-US")} 顶点 · {FINAL.faces.toLocaleString("en-US")} 面 ·
+          genus {FINAL.genus} · {FINAL.elapsedMs.toFixed(1)} ms
         </span>
       </div>
     </div>
@@ -178,8 +185,8 @@ export function Hero() {
             </h1>
 
             <p className="lede mt-6 max-w-[44ch]">
-              约 1.7 MB 的纯 Rust 无头多面体建模引擎。声明式管道语言、严格流形布尔、零 GPU
-              棚拍渲染与格式转换，一个二进制交给智能体。
+              紧凑的纯 Rust 无头多面体建模引擎：原生 ~5.7–7.2 MB、WASM 2.96
+              MB。声明式管道语言、严格流形布尔、零 GPU 棚拍渲染与格式转换，一个二进制交给智能体。
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -204,13 +211,15 @@ export function Hero() {
                 <dt className="font-mono text-[10px] tracking-[0.2em] text-fg-dim uppercase">
                   语言参考
                 </dt>
-                <dd className="mt-1 font-mono text-[13px] text-fg-muted">sculta spec · ~485 token</dd>
+                <dd className="mt-1 font-mono text-[13px] text-fg-muted">
+                  sculta spec · ~485 token
+                </dd>
               </div>
               <div>
                 <dt className="font-mono text-[10px] tracking-[0.2em] text-fg-dim uppercase">
                   MCP schema
                 </dt>
-                <dd className="mt-1 font-mono text-[13px] text-fg-muted">4 工具 · 900 token</dd>
+                <dd className="mt-1 font-mono text-[13px] text-fg-muted">4 工具 · ~1,265 token</dd>
               </div>
             </dl>
           </div>
@@ -230,7 +239,9 @@ export function Hero() {
                 {item.value}
               </dd>
               <dt className="mt-2 text-[12.5px] text-fg-muted">{item.label}</dt>
-              <p className="mt-1 font-mono text-[10.5px] leading-relaxed text-fg-dim">{item.note}</p>
+              <p className="mt-1 font-mono text-[10.5px] leading-relaxed text-fg-dim">
+                {item.note}
+              </p>
             </div>
           ))}
         </dl>

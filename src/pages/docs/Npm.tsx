@@ -17,7 +17,7 @@ export default function Npm() {
     <>
       <p>
         在 macOS、Linux、Windows 或 JavaScript / TypeScript 中，直接从 npm 安装或运行 Sculta
-        的零依赖 WebAssembly 引擎：
+        的零依赖 WebAssembly 引擎（2.96 MB，<code>wasm-opt -Oz</code> 之后）：
         <a href={SITE.npm} target="_blank" rel="noreferrer">
           npmjs.com/package/sculta-3d
         </a>
@@ -69,6 +69,13 @@ export default function Npm() {
         下载压缩包：<code>{"sculta-linux-{x86_64,aarch64}-musl.tar.gz"}</code>、
         <code>{"sculta-macos-{aarch64,x86_64}.tar.gz"}</code>、
         <code>sculta-windows-x86_64.zip</code>（以及对应的 <code>sculta-server-*</code> 压缩包）。
+      </p>
+      <p>
+        原生构建可选启用 <code>--features jpeg</code>（macOS / Linux，需要 C11 编译器）输出更小的
+        JPEG 预览：在 CLI 预览路径、MCP <code>eval.out</code> 或 <code>export</code> 里写{" "}
+        <code>.jpg</code> / <code>.jpeg</code> 即可，MCP 以内联 <code>image/jpeg</code> 返回。JPEG
+        使用质量 85 与 4:2:0 色度抽样；需要无损边缘与标注时请选 <code>.png</code>。默认构建与
+        WebAssembly 保持 PNG 渲染器。
       </p>
 
       <h2 id="workers">Cloudflare Workers</h2>

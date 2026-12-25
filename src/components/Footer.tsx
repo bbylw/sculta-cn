@@ -20,7 +20,7 @@ const PROJECT_LINKS = [
   },
 ] as const;
 
-const FACTS = ["Rust · WASM · MCP", "~1.7 MB 原生 / ~0.8 MB WASM", "GPL-3.0-or-later"];
+const FACTS = ["Rust · WASM · MCP", "~5.7–7.2 MB 原生 / 2.96 MB WASM", "GPL-3.0-or-later"];
 
 export function Footer() {
   const location = useLocation();
@@ -52,7 +52,7 @@ export function Footer() {
             </Link>
 
             <p className="mt-5 max-w-[52ch] text-[13.5px] leading-relaxed text-fg-muted">
-              面向 AI 智能体的纯 Rust 无头 3D 多面体建模引擎。原生 ~1.7 MB、WASM ~0.8 MB，内置零
+              面向 AI 智能体的纯 Rust 无头 3D 多面体建模引擎。原生 ~5.7–7.2 MB、WASM 2.96 MB，内置零
               GPU 渲染与 MCP 服务器。
             </p>
 

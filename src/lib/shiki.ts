@@ -22,7 +22,10 @@ const PAPER: ThemeRegistration = {
       scope: ["comment", "punctuation.definition.comment"],
       settings: { foreground: "#7d7565", fontStyle: "italic" },
     },
-    { scope: ["string", "string.quoted", "constant.character"], settings: { foreground: "#8a5230" } },
+    {
+      scope: ["string", "string.quoted", "constant.character"],
+      settings: { foreground: "#8a5230" },
+    },
     {
       scope: ["constant.numeric", "constant.language", "constant.other"],
       settings: { foreground: "#8a5230" },
@@ -56,7 +59,10 @@ const INK: ThemeRegistration = {
       scope: ["comment", "punctuation.definition.comment"],
       settings: { foreground: "#877f6f", fontStyle: "italic" },
     },
-    { scope: ["string", "string.quoted", "constant.character"], settings: { foreground: "#d8a97b" } },
+    {
+      scope: ["string", "string.quoted", "constant.character"],
+      settings: { foreground: "#d8a97b" },
+    },
     {
       scope: ["constant.numeric", "constant.language", "constant.other"],
       settings: { foreground: "#d8a97b" },

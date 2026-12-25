@@ -121,7 +121,11 @@ export function Header() {
               className="border border-line p-1.5 text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
               aria-label={theme === "dark" ? "切换到浅色主题" : "切换到深色主题"}
             >
-              {theme === "dark" ? <Sun className="size-4" aria-hidden="true" /> : <Moon className="size-4" aria-hidden="true" />}
+              {theme === "dark" ? (
+                <Sun className="size-4" aria-hidden="true" />
+              ) : (
+                <Moon className="size-4" aria-hidden="true" />
+              )}
             </button>
 
             <button
@@ -131,7 +135,11 @@ export function Header() {
               aria-label="展开导航"
               aria-expanded={menuOpen}
             >
-              {menuOpen ? <X className="size-4" aria-hidden="true" /> : <Menu className="size-4" aria-hidden="true" />}
+              {menuOpen ? (
+                <X className="size-4" aria-hidden="true" />
+              ) : (
+                <Menu className="size-4" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>

@@ -35,9 +35,7 @@ export function FormatMatrix() {
             <div key={group.name}>
               <div className="mb-1.5 flex items-baseline justify-between gap-3">
                 <p className="text-[13px] font-medium text-fg">
-                  <span className="mr-2 font-mono text-[10px] text-accent">
-                    0{groupIndex + 1}
-                  </span>
+                  <span className="mr-2 font-mono text-[10px] text-accent">0{groupIndex + 1}</span>
                   {group.name}
                 </p>
                 <p className="latin text-[12px] text-fg-dim">{group.latin}</p>
@@ -90,8 +88,9 @@ export function FormatMatrix() {
             <span className="mt-2 h-px w-4 shrink-0 bg-accent" aria-hidden="true" />
             <span>
               <strong className="font-medium text-fg">单位与轴向随文件走。</strong>
-              glTF 按米写、3MF 与 STEP 自带单位声明，<code className="font-mono text-[12px]">--from-unit</code>{" "}
-              与 <code className="font-mono text-[12px]">--to-up</code> 负责换算。
+              glTF 按米写、3MF 与 STEP 自带单位声明，
+              <code className="font-mono text-[12px]">--from-unit</code> 与{" "}
+              <code className="font-mono text-[12px]">--to-up</code> 负责换算。
             </span>
           </li>
           <li className="flex gap-3">
@@ -105,7 +104,8 @@ export function FormatMatrix() {
             <span className="mt-2 h-px w-4 shrink-0 bg-accent" aria-hidden="true" />
             <span>
               <strong className="font-medium text-fg">导入先修补。</strong>
-              <code className="font-mono text-[12px]">--repair</code> 焊接顶点、拆 T 型接点、修绕向，并保留 CAD 硬边。
+              <code className="font-mono text-[12px]">--repair</code> 焊接顶点、拆 T
+              型接点、修绕向，并保留 CAD 硬边。
             </span>
           </li>
         </ul>
